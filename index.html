@@ -934,6 +934,49 @@
   .sueno-inputs input[type=number]{ padding:12px 10px; min-width:84px; }
   .sueno-inputs input[type=date]{ flex:1 1 100%; }
   #miniTendenciasWidget + .section-divider{ border-top:none; padding-top:0; margin-top:26px; }
+
+  /* ---- Rediseño · Registro ---- */
+  .reg-filtros{ display:flex; gap:8px; margin:2px 0 14px; overflow-x:auto; scrollbar-width:none; }
+  .reg-filtro{ flex:none; min-height:38px; padding:0 15px; border-radius:999px; border:1px solid var(--line-2); background:var(--surface); color:var(--text-soft); font:500 13px 'Inter',sans-serif; cursor:pointer; }
+  .reg-filtro.activo{ background:var(--text); border-color:var(--text); color:var(--bg); }
+  .reg-mes-tit{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); margin:0 4px 8px; }
+  .reg-mes, .sess-metrics{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .reg-mes{ gap:1px; background:var(--line); border-radius:18px; overflow:hidden; margin-bottom:6px; border:1px solid var(--line); }
+  .reg-mes > div{ background:var(--surface); padding:12px 14px; display:flex; flex-direction:column; gap:3px; }
+  .reg-mes .k, .sess-metrics .k{ font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#8C95A8; }
+  .reg-mes .v{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:19px; }
+  .sess-dia{ font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--text-dim); margin:20px 4px 10px; }
+  .sess-card{ --disc:var(--text-dim); --disc-bg:var(--surface-2); }
+  .sess-card.disc-running{ --disc:var(--teal); --disc-bg:#1F3A36; }
+  .sess-card.disc-cycling{ --disc:var(--amber); --disc-bg:#3A3020; }
+  .sess-card.disc-gym{ --disc:var(--violet); --disc-bg:#272C4A; }
+  .sess-head{ display:flex; align-items:center; gap:12px; }
+  .sess-ico{ width:44px; height:44px; border-radius:14px; background:var(--disc-bg); color:var(--disc); display:flex; align-items:center; justify-content:center; flex:none; }
+  .sess-ico i[data-ic]{ width:22px; height:22px; margin:0; }
+  .sess-tit{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+  .sess-tit strong{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; }
+  .sess-sub{ font-size:12px; color:var(--text-dim); }
+  .sess-tss{ flex:none; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; color:var(--disc); border:1px solid var(--disc-bg); border-radius:999px; padding:5px 10px; white-space:nowrap; }
+  .sess-tags{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+  .sess-tags:not(:has(*)){ display:none; }
+  .sess-tags .sensor-warn-tag{ margin-left:0; }
+  .sess-metrics{ gap:8px; margin-top:14px; }
+  .sess-metrics > div{ display:flex; flex-direction:column; gap:2px; min-width:0; }
+  .sess-metrics .v{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sess-card .meteo-tag{ margin-top:10px; }
+  .sess-card .registro-tag{ font-family:'Inter',sans-serif; font-size:12.5px; color:var(--text-soft); margin-top:10px; }
+  .sess-card .registro-tag.pendiente{ color:var(--text-dim); }
+  .sess-expand-hint{ margin-top:12px; font-family:'Inter',sans-serif; font-size:12px; color:var(--text-dim); }
+  .sess-detail{ margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+  .sess-acciones{ display:flex; gap:8px; margin-bottom:14px; }
+  .sess-acciones button{ min-height:40px; padding:0 12px; border-radius:12px; border:1px solid var(--line-2); background:var(--surface-2); color:var(--text); font:500 13px 'Inter',sans-serif; display:inline-flex; align-items:center; cursor:pointer; }
+  .sess-acciones .edit-btn{ flex:1; justify-content:center; }
+  .sess-acciones .del-x{ color:var(--red); width:40px; padding:0; justify-content:center; }
+  .sess-acciones .del-x i[data-ic]{ margin:0; }
+  .sess-detail > .sess-detail-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); border-radius:14px; overflow:hidden; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:#8C95A8; margin-top:4px; }
+  .sess-detail > .sess-detail-grid > div{ background:var(--surface-2); padding:10px; display:flex; flex-direction:column; gap:3px; }
+  .sess-detail > .sess-detail-grid b{ font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--text); }
+  .sess-card .sg-wrap, .sess-card .zonas-sesion-wrap > *, .sess-card .desacople-wrap, .sess-card .mini-mapa-wrap{ margin-bottom:12px; }
 </style>
 </head>
 <body>
@@ -10720,7 +10763,7 @@ async function llamarClaude(apiKey, userMsg) {
 
 // Icono SVG (máscara CSS, ver i[data-ic]) para la disciplina de una sesión
 function iconoDisciplinaSvg(tipo) {
-  return { running: 'zapatilla', cycling: 'bici', gym: 'pesa' }[categoriaDisciplina(tipo)] || 'rayo';
+  return { running: 'correr', cycling: 'bici', gym: 'pesa' }[categoriaDisciplina(tipo)] || 'rayo';
 }
 
 // ---------- Zonas de FC y potencia ----------
@@ -12381,14 +12424,62 @@ function renderHeaderRio() {
   el.insertAdjacentHTML('beforeend', generarSvgRioCabecera());
 }
 
+// ---- Registro: filtro por disciplina, resumen del mes y cabeceras de día ----
+let registroFiltro = 'todo';
+const FILTROS_REGISTRO = [['todo', 'Todo'], ['running', 'Carrera'], ['cycling', 'Bici'], ['gym', 'Gym']];
+function etiquetaDiaRegistro(fecha) {
+  const d = new Date(fecha + 'T00:00:00');
+  const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+  const dif = Math.round((hoy - d) / 86400000);
+  const dia = d.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
+  const mes = d.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
+  const base = `${dia} ${d.getDate()} ${mes}${d.getFullYear() !== hoy.getFullYear() ? ' ' + d.getFullYear() : ''}`;
+  return (dif === 0 ? 'Hoy · ' : dif === 1 ? 'Ayer · ' : '') + base;
+}
+function htmlFiltroRegistro(todasSinFiltro) {
+  const hoy = new Date();
+  const prefijoMes = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}`;
+  const delMes = todasSinFiltro.filter(s => s.fecha.startsWith(prefijoMes) && (registroFiltro === 'todo' || categoriaDisciplina(s.tipo) === registroFiltro));
+  const min = delMes.reduce((a, s) => a + (s.datos_suunto.duracion_min || 0), 0);
+  const km = delMes.reduce((a, s) => a + (s.datos_suunto.distancia_km || 0), 0);
+  const tss = delMes.reduce((a, s) => a + (tssEfectivo(s).valor || 0), 0);
+  const hayEstimado = delMes.some(s => tssEfectivo(s).estimado);
+  const mesNombre = hoy.toLocaleDateString('es-ES', { month: 'long' });
+  return `
+    <div class="reg-filtros" role="group" aria-label="Filtrar sesiones">
+      ${FILTROS_REGISTRO.map(([v, l]) => `<button type="button" class="reg-filtro${registroFiltro === v ? ' activo' : ''}" data-filtro="${v}">${l}</button>`).join('')}
+    </div>
+    <div class="reg-mes-tit">${mesNombre} · ${delMes.length} ${delMes.length === 1 ? 'sesión' : 'sesiones'}</div>
+    <div class="reg-mes">
+      <div><span class="k">Tiempo</span><span class="v">${Math.floor(min / 60)} h ${String(Math.round(min % 60)).padStart(2, '0')}′</span></div>
+      <div><span class="k">Distancia</span><span class="v">${Math.round(km).toLocaleString('es-ES')} km</span></div>
+      <div><span class="k">TSS</span><span class="v">${hayEstimado ? '~' : ''}${Math.round(tss).toLocaleString('es-ES')}</span></div>
+    </div>`;
+}
+function engancharFiltroRegistro(el) {
+  el.querySelectorAll('.reg-filtro').forEach(btn => {
+    btn.addEventListener('click', () => {
+      registroFiltro = btn.dataset.filtro;
+      sesionesVisiblesCount = SESIONES_POR_PAGINA;
+      renderSesiones();
+    });
+  });
+}
+
 function renderSesiones() {
-  const todas = loadSesionesMeta().slice().sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora));
+  const todasSinFiltro = loadSesionesMeta().slice().sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora));
+  const todas = registroFiltro === 'todo' ? todasSinFiltro : todasSinFiltro.filter(s => categoriaDisciplina(s.tipo) === registroFiltro);
   const el = document.getElementById('sessionList');
-  if (!todas.length) {
+  if (!todasSinFiltro.length) {
     el.innerHTML = '<p class="hint">No hay sesiones guardadas todavía. Sube un .fit para empezar.</p>';
     return;
   }
   const sesiones = todas.slice(0, sesionesVisiblesCount);
+  if (!todas.length) {
+    el.innerHTML = htmlFiltroRegistro(todasSinFiltro) + '<p class="hint" style="padding:0 4px;">No hay sesiones de este tipo.</p>';
+    engancharFiltroRegistro(el);
+    return;
+  }
 
   // EPOC alto = notablemente por encima de TU propia media reciente, no un
   // valor absoluto fijo (la escala de EPOC varía mucho de una persona a
@@ -12405,10 +12496,31 @@ function renderSesiones() {
   const sesionesConEpoc = sesionesConEpocRecientes.length >= EPOC_MIN_MUESTRAS ? sesionesConEpocRecientes : sesionesConEpocTodas;
   const epocMediaGlobal = sesionesConEpoc.length >= EPOC_MIN_MUESTRAS ? mediaDe(sesionesConEpoc.map(s => s.datos_suunto.epoc)) : null;
 
-  el.innerHTML = sesiones.map(s => {
+  let diaAnterior = null;
+  el.innerHTML = htmlFiltroRegistro(todasSinFiltro) + sesiones.map(s => {
     const rm = s.registro_manual, rod = s.rodilla;
+    const cat = categoriaDisciplina(s.tipo);
+    const cabeceraDia = s.fecha !== diaAnterior ? `<div class="sess-dia">${etiquetaDiaRegistro(s.fecha)}</div>` : '';
+    diaAnterior = s.fecha;
+    const dsu = s.datos_suunto;
+    const kmTxt = dsu.distancia_km ? `${Number(dsu.distancia_km).toFixed(dsu.distancia_km >= 100 ? 0 : 1).replace('.', ',')} km` : null;
+    const durTxt = formatoDuracionRegistro(dsu.duracion_min, cat);
+    const metricas = [];
+    if (cat === 'running') {
+      metricas.push({ k: 'Distancia', v: kmTxt || durTxt });
+      metricas.push(dsu.distancia_km ? { k: 'Ritmo', v: formatoRitmo(calcularRitmoMinKm(dsu.duracion_min, dsu.distancia_km)) } : { k: 'Duración', v: durTxt });
+      metricas.push({ k: 'FC media', v: dsu.fc_media != null ? `${dsu.fc_media} ppm` : '—' });
+    } else if (cat === 'cycling') {
+      metricas.push({ k: 'Distancia', v: kmTxt || durTxt });
+      metricas.push(dsu.potencia_normalizada ? { k: 'NP', v: `${dsu.potencia_normalizada} W` } : { k: 'Vel. media', v: dsu.distancia_km ? `${(calcularVelocidadMediaKmh(dsu.duracion_min, dsu.distancia_km) ?? 0).toFixed(1).replace('.', ',')} km/h` : '—' });
+      metricas.push(dsu.ascenso_m != null ? { k: 'Desnivel', v: `${Math.round(dsu.ascenso_m).toLocaleString('es-ES')} m` } : { k: 'FC media', v: dsu.fc_media != null ? `${dsu.fc_media} ppm` : '—' });
+    } else {
+      metricas.push({ k: 'Duración', v: durTxt });
+      metricas.push({ k: 'RPE', v: rm.rpe != null ? `${rm.rpe} / 10` : '—' });
+      metricas.push({ k: 'FC media', v: dsu.fc_media != null ? `${dsu.fc_media} ppm` : '—' });
+    }
     const tieneRegistro = rm.rpe != null || rm.sensacion || rm.zona_trabajada;
-    const sensacionIcono = { buena: 'Sensación buena · ', regular: 'Sensación regular · ', mala: 'Sensación mala · ' }[rm.sensacion] || '';
+    const sensacionIcono = { buena: 'Sensación buena', regular: 'Sensación regular', mala: 'Sensación mala' }[rm.sensacion] || '';
     const tssInfo = tssEfectivo(s);
     const tssHtml = tssInfo.valor == null
       ? '—'
@@ -12417,48 +12529,41 @@ function renderSesiones() {
         : tssInfo.valor;
     const epocAlto = epocMediaGlobal != null && s.datos_suunto.epoc > 0 && s.datos_suunto.epoc >= epocMediaGlobal * EPOC_UMBRAL_MULTIPLICADOR;
     return `
-    <div class="sess-card ${epocAlto ? 'sess-epoc-alto' : ''}" data-id="${s.id}">
-      <div class="sess-top">
-        <div>
-          <span class="sess-icon"><i data-ic=${iconoDisciplinaSvg(s.tipo)}></i></span>
+    ${cabeceraDia}<div class="sess-card disc-${cat} ${epocAlto ? 'sess-epoc-alto' : ''}" data-id="${s.id}">
+      <div class="sess-head">
+        <div class="sess-ico"><i data-ic=${iconoDisciplinaSvg(s.tipo)}></i></div>
+        <div class="sess-tit">
           <strong>${nombreTipo(s.tipo)}</strong>
-          <span class="hint"> · ${s.fecha} ${s.hora}</span>
+          <span class="sess-sub">${s.hora}${s.origen === 'suunto_fit' ? ' · Suunto' : s.origen === 'rouvy' ? ' · Rouvy' : s.origen === 'manual_sin_reloj' ? ' · a mano' : ''}</span>
+        </div>
+        <div class="sess-tss">${tssHtml}<span> TSS</span></div>
+      </div>
+      <div class="sess-tags">
           ${epocAlto ? `<span class="sensor-warn-tag" title="EPOC ${s.datos_suunto.epoc} — al menos ${EPOC_UMBRAL_MULTIPLICADOR}x tu media reciente (${Math.round(epocMediaGlobal)}, últimos ${VENTANA_ESTIMACION_DIAS} días o todo tu histórico si no hay suficientes). Esfuerzo metabólicamente muy exigente."><i data-ic=llama></i>EPOC alto</span>` : ''}
           ${s.sensor_potencia_ausente ? `<span class="sensor-warn-tag" title="Ningún registro trajo potencia > 0 — probablemente el potenciómetro no estaba emparejado esta sesión"><i data-ic=aviso></i>Sin potencia</span>` : ''}
           ${!s.sensor_potencia_ausente && s.sensor_cadencia_ausente ? `<span class="sensor-warn-tag" title="Ningún registro trajo cadencia > 0 — probablemente el sensor de cadencia no estaba emparejado esta sesión"><i data-ic=aviso></i>Sin cadencia</span>` : ''}
           ${esCarreraOTest(s) ? `<span class="sensor-warn-tag carrera-tag" title="Carrera o test: cuenta para tu TSB óptimo${s.es_carrera == null ? ' (marcada automáticamente por RPE ≥ ' + TSBOPT_RPE_AUTO + '; cámbialo con ✎)' : ''}"><i data-ic=bandera></i>Carrera</span>` : ''}
           ${s.es_virtual ? `<span class="sensor-warn-tag" title="Sesión de Rouvy en rodillo: la ruta es virtual (sin mapa, sin tiempo, sin tramos). Distancia, desnivel, potencia, FC y cadencia cuentan en tus estadísticas."><i data-ic=casa></i>Rouvy</span>` : ''}
           ${s.es_interior && !s.es_virtual ? `<span class="sensor-warn-tag" title="Sin coordenadas GPS — sesión de interior (rodillo/cinta). Potencia/FC/cadencia se usan igual en curva de potencia, durability y espejo."><i data-ic=casa></i>Interior</span>` : ''}
-        </div>
-        <div style="display:flex; gap:6px;">
-          ${categoriaDisciplina(s.tipo) === 'running' ? `<button class="del-btn balance-btn" data-id="${s.id}" title="Importar balance de apoyo desde JSON de Suunto"><i data-ic=balanza></i></button>` : ''}
-          ${s.datos_suunto.epoc == null ? `<button class="del-btn epoc-btn" data-id="${s.id}" title="Importar EPOC desde JSON de Suunto (útil sobre todo en bici/gym, donde el .fit no siempre lo trae)"><i data-ic=bateria></i></button>` : ''}
-          <button class="del-btn edit-btn" data-id="${s.id}" title="Editar registro">✎</button>
-          <button class="del-btn del-x" data-id="${s.id}">✕</button>
-        </div>
       </div>
-      <div class="sess-hero">${tssHtml}<span class="unit">TSS</span></div>
-      <div class="sess-stats">
-        <span>PTE <b>${s.datos_suunto.pte ?? '—'}</b></span>
-        <span>FC <b>${s.datos_suunto.fc_media ?? '—'}</b></span>
-        ${s.datos_suunto.potencia_normalizada ? `<span>NP <b>${s.datos_suunto.potencia_normalizada}W</b></span>` : ''}
-        ${s.datos_suunto.distancia_km ? `<span>Dist <b>${s.datos_suunto.distancia_km}km</b></span>` : ''}
-        ${categoriaDisciplina(s.tipo) === 'running' && s.datos_suunto.distancia_km
-          ? `<span>Ritmo <b>${formatoRitmo(calcularRitmoMinKm(s.datos_suunto.duracion_min, s.datos_suunto.distancia_km))}</b></span>`
-          : ''}
-        ${categoriaDisciplina(s.tipo) === 'cycling' && s.datos_suunto.distancia_km
-          ? `<span>Vel <b>${(calcularVelocidadMediaKmh(s.datos_suunto.duracion_min, s.datos_suunto.distancia_km) ?? 0).toFixed(1)} km/h</b></span>`
-          : ''}
+      <div class="sess-metrics">
+        ${metricas.map(m => `<div><span class="k">${m.k}</span><span class="v">${m.v}</span></div>`).join('')}
       </div>
       ${lineaMeteoHtml(s)}
       ${s.es_virtual && s.ruta_virtual ? `<div class="tramo-tag"><i data-ic=virtual></i>${s.ruta_virtual}</div>` : ''}
       ${s.prueba_fija ? `<div class="tramo-tag"><i data-ic=matraz></i>Prueba fija ${s.prueba_fija.vatios_objetivo} W · FC ${s.prueba_fija.fc_media} · deriva ${s.prueba_fija.deriva_ppm != null ? (s.prueba_fija.deriva_ppm > 0 ? '+' : '') + s.prueba_fija.deriva_ppm : '—'} ppm</div>` : ''}
       ${s.tramo_id ? `<div class="tramo-tag"><i data-ic=pin></i>${(loadTramos().find(t => t.id === s.tramo_id) || {}).nombre || 'tramo'}</div>` : ''}
       ${tieneRegistro
-        ? `<div class="registro-tag">${sensacionIcono} ${rm.zona_trabajada || ''} ${rm.rpe != null ? '· RPE ' + rm.rpe : ''}${rm.carga_articular ? ' · <i data-ic=rodilla></i>' + rm.carga_articular : ''}${rod.dolor_0_10 ? ' · <i data-ic=rodilla></i>' + rod.dolor_0_10 + '/10' : ''}</div>`
-        : `<div class="registro-tag pendiente">Sin registro manual — toca ✎ para añadirlo</div>`}
+        ? `<div class="registro-tag">${[sensacionIcono, rm.zona_trabajada, rm.rpe != null ? 'RPE ' + rm.rpe : ''].filter(Boolean).join(' · ')}${rm.carga_articular ? ' · <i data-ic=rodilla></i>' + rm.carga_articular : ''}${rod.dolor_0_10 ? ' · <i data-ic=rodilla></i>' + rod.dolor_0_10 + '/10' : ''}</div>`
+        : `<div class="registro-tag pendiente">Sin registro manual — ábrela y toca Editar registro</div>`}
       <div class="sess-expand-hint"><span class="sess-expand-arrow">▾</span> detalles</div>
       <div class="sess-detail">
+        <div class="sess-acciones">
+          <button class="edit-btn" data-id="${s.id}" type="button"><i data-ic=lapiz></i>Editar</button>
+          ${categoriaDisciplina(s.tipo) === 'running' ? `<button class="balance-btn" data-id="${s.id}" type="button" title="Importar balance de apoyo desde JSON de Suunto"><i data-ic=balanza></i>Balance</button>` : ''}
+          ${s.datos_suunto.epoc == null ? `<button class="epoc-btn" data-id="${s.id}" type="button" title="Importar EPOC desde JSON de Suunto (útil sobre todo en bici/gym, donde el .fit no siempre lo trae)"><i data-ic=bateria></i>EPOC</button>` : ''}
+          <button class="del-x" data-id="${s.id}" type="button" aria-label="Borrar sesión"><i data-ic=papelera></i></button>
+        </div>
         ${s.tiene_track ? `<div class="mini-mapa-wrap" data-cargado="0"><p class="hint">${s.es_interior ? '<i data-ic=casa></i>Sesión de interior — toca para ver desacople/espejo (no hay mapa, sin GPS)' : 'Toca para cargar el mapa del recorrido…'}</p></div>` : ''}
         ${s.tiene_track ? `<div class="sg-wrap"></div><div class="zonas-sesion-wrap"></div>` : ''}
         ${s.tiene_track && categoriaDisciplina(s.tipo) === 'running' ? `<div class="desacople-wrap"></div>` : ''}
@@ -12474,7 +12579,7 @@ function renderSesiones() {
           <div>Cadencia media <b>${s.datos_suunto.cadencia_media ?? '—'}</b></div>
           <div>Calorías <b>${s.datos_suunto.calorias ?? '—'}</b></div>
           <div>Ascenso <b>${s.datos_suunto.ascenso_m != null ? s.datos_suunto.ascenso_m + 'm' : '—'}</b></div>
-          <div>Origen <b>${s.origen === 'suunto_fit' ? 'Suunto (.fit)' : s.origen === 'rouvy' ? 'Rouvy (.fit)' : s.origen}</b></div>
+          <div>Origen <b>${s.origen === 'suunto_fit' ? 'Suunto (.fit)' : s.origen === 'rouvy' ? 'Rouvy (.fit)' : s.origen === 'manual_sin_reloj' ? 'A mano' : s.origen}</b></div>
           <div>Track GPS <b>${s.es_interior ? 'No (interior)' : s.tiene_track ? 'Sí' : 'No'}</b></div>
         </div>
         ${detalleVientoHtml(s)}
@@ -12489,7 +12594,7 @@ function renderSesiones() {
 
   el.querySelectorAll('.sess-card').forEach(card => {
     card.addEventListener('click', async (e) => {
-      if (e.target.closest('.edit-btn') || e.target.closest('.del-x')) return;
+      if (e.target.closest('.edit-btn') || e.target.closest('.del-x') || e.target.closest('.sess-acciones')) return;
       if (e.target.closest('.sg-wrap')) return; // deslizar por el gráfico no pliega la ficha
       const abriendo = !card.classList.contains('open');
       card.classList.toggle('open');
@@ -12687,6 +12792,7 @@ function renderSesiones() {
     });
   });
   const btnCargarMas = document.getElementById('cargarMasSesionesBtn');
+  engancharFiltroRegistro(el);
   if (btnCargarMas) btnCargarMas.addEventListener('click', () => {
     sesionesVisiblesCount += SESIONES_POR_PAGINA;
     renderSesiones();
