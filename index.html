@@ -984,6 +984,31 @@
   .rio-detalle strong{ font-family:'Space Grotesk',sans-serif; font-size:14px; }
   .rio-rango{ margin:10px 0 2px; }
   .info-toggle{ width:28px; height:28px; border-color:var(--line-2); flex:none; }
+
+  /* ---- Rediseño · explicaciones plegadas ---- */
+  .card > h3 > .info-toggle{ margin-left:auto; }
+  .info-toggle.abierto{ color:var(--text); border-color:var(--text); }
+  .card > h3 + .info-collapse{ margin:2px 0 10px; }
+
+  /* ---- Rediseño · Rutas ---- */
+  .gpx-cargar{ display:flex; width:100%; margin:12px 0 8px; cursor:pointer; }
+  #gpxRutaCompletaResultado .pmc-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; background:var(--line); border-radius:14px; overflow:hidden; }
+  #gpxRutaCompletaResultado .pmc-grid > div{ background:var(--surface-2); padding:12px; }
+  #gpxRutaCompletaResultado .pmc-grid > div:first-child{ grid-column:1 / -1; padding:16px; }
+  #gpxRutaCompletaResultado .pmc-grid > div:first-child .val{ font-size:44px; line-height:1; letter-spacing:-.03em; }
+  #gpxResultado .record-item{ border-top:none; background:var(--surface-2); border-radius:14px 14px 0 0; padding:12px 14px; margin-top:10px; }
+  #gpxResultado .gpx-estimar-btn{ width:100% !important; margin:0 0 10px !important; border-radius:0 0 14px 14px; min-height:42px; background:var(--line-2); color:var(--text); font-size:13.5px; }
+  .simulador-seccion-titulo{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.12em; }
+
+  /* ---- Rediseño · Ajustes ---- */
+  .cifra-fila{ display:flex; align-items:baseline; gap:6px; margin:4px 0 14px; }
+  .cifra-input, .umbral-input{ background:transparent !important; border:none !important; border-bottom:1px solid var(--line-2) !important; border-radius:0 !important;
+    font-family:'Space Grotesk',sans-serif !important; font-weight:600; font-size:34px !important; letter-spacing:-.02em; padding:2px 0 !important; min-height:0 !important; width:120px !important; box-shadow:none !important; }
+  .cifra-input:focus, .umbral-input:focus{ border-bottom-color:var(--teal) !important; }
+  .cifra-unidad{ font-size:16px; color:var(--text-dim); }
+  #panel-ajustes .section-divider:first-child{ margin-top:6px; }
+  .cifra-input, .umbral-input{ width:104px !important; }
+  .cifra-input::placeholder, .umbral-input::placeholder{ font-size:20px; font-weight:500; }
 </style>
 </head>
 <body>
@@ -1191,21 +1216,13 @@
     </div>
 
     <div class="tab-panel" id="panel-ajustes">
-      <div class="card">
-        <h3><i data-ic=destello></i>API key de Anthropic</h3>
-        <p class="hint" style="margin-bottom:10px;">Se guarda solo en este dispositivo (localStorage), igual que en tus otras apps. Nunca sale de aquí salvo hacia la propia API de Anthropic. Cualquiera con acceso físico a este móvil/navegador podría leerla desde las herramientas de desarrollador — no la guardes en un dispositivo compartido.</p>
-        <input type="password" id="apiKeyInput" placeholder="sk-ant-...">
-        <div style="display:flex; gap:8px;">
-          <button class="primary-btn" id="saveApiKeyBtn" style="margin-bottom:0;">Guardar</button>
-          <button class="primary-btn" id="clearApiKeyBtn" style="margin-bottom:0; background:var(--surface-2); color:var(--red); border:1px solid var(--line);">Borrar</button>
-        </div>
-        <div id="apiKeyStatus" class="status"></div>
-      </div>
-
+      <div class="section-divider"><span class="dot"></span> Umbrales</div>
       <div class="card">
         <h3><i data-ic=bici></i>FTP configurado</h3>
         <p class="hint" style="margin-bottom:10px;">El de tu último test real (o el que uses en Rouvy/Intervals.icu). Se usa como referencia para comparar contra el FTP estimado por la curva de potencia en Estadísticas. Ojo: el TSS de bici no sale de aquí, lo calcula tu Garmin (o Rouvy) con el FTP que tenga configurado él — abajo ves si está al día.</p>
-        <input type="number" id="ftpConfiguradoInput" placeholder="Ej. 215" min="0" step="1">
+        <div class="cifra-fila">
+          <input type="number" id="ftpConfiguradoInput" class="cifra-input" placeholder="215" min="0" step="1" aria-label="FTP en vatios"><span class="cifra-unidad">W</span>
+        </div>
         <div style="display:flex; gap:8px;">
           <button class="primary-btn" id="saveFtpConfiguradoBtn" style="margin-bottom:0;">Guardar</button>
           <button class="primary-btn" id="clearFtpConfiguradoBtn" style="margin-bottom:0; background:var(--surface-2); color:var(--red); border:1px solid var(--line);">Borrar</button>
@@ -1213,13 +1230,12 @@
         <div id="ftpConfiguradoStatus" class="status"></div>
         <div id="ftpChequeoWidget"></div>
       </div>
-
       <div class="card">
         <h3><i data-ic=corazon></i>Umbral de FC (zonas)</h3>
         <p class="hint">Las zonas de FC salen de tu umbral: por defecto, tu mejor FC media de 20 min seguidos en los últimos 90 días, por separado en carrera y bici. Si en ese tiempo no has hecho ningún esfuerzo duro y largo, sale bajo: fíjalo a mano con el de tu último test.</p>
         <div id="umbralFcAjustes"></div>
       </div>
-
+      <div class="section-divider"><span class="dot"></span> Material</div>
       <div class="card">
         <h3><i data-ic=zapatilla></i>Zapatillas</h3>
         <p class="hint" style="margin-bottom:10px;">Kilometraje acumulado por zapatilla. Aviso al acercarse a 700 km, el umbral habitual de desgaste en asfalto.</p>
@@ -1230,18 +1246,6 @@
         <button class="primary-btn" id="anadirZapatillaBtn">+ Añadir zapatilla</button>
         <div id="zapatillasListado"></div>
       </div>
-
-      <div class="card">
-        <h3><i data-ic=balanza></i>Pesos guardados</h3>
-        <p class="hint" style="margin-bottom:10px;">Tu peso puede variar según la época de temporada — guarda varios y elige cuál usar al simular un puerto, en vez de un valor único fijo.</p>
-        <div class="zapatilla-inputs">
-          <input type="text" id="pesoEtiquetaInput" placeholder="Etiqueta (ej. Pretemporada, En forma)">
-          <input type="number" id="pesoKgInput" placeholder="Kg" min="0" step="0.1">
-        </div>
-        <button class="primary-btn" id="anadirPesoBtn">+ Añadir peso</button>
-        <div id="pesosListado"></div>
-      </div>
-
       <div class="card">
         <h3><i data-ic=bici></i>Bicis guardadas</h3>
         <p class="hint" style="margin-bottom:10px;">Peso de cada bici (para las simulaciones de puerto) y desgaste de sus piezas. Los km salen de tus sesiones de bici: las que no tienen bici asignada cuentan para la de por defecto. En rodillo solo suman las piezas marcadas para ello; las sesiones de rodillo sin distancia no suman.</p>
@@ -1252,7 +1256,17 @@
         <button class="primary-btn" id="anadirBiciBtn">+ Añadir bici</button>
         <div id="bicisListado"></div>
       </div>
-
+      <div class="card">
+        <h3><i data-ic=balanza></i>Pesos guardados</h3>
+        <p class="hint" style="margin-bottom:10px;">Tu peso puede variar según la época de temporada — guarda varios y elige cuál usar al simular un puerto, en vez de un valor único fijo.</p>
+        <div class="zapatilla-inputs">
+          <input type="text" id="pesoEtiquetaInput" placeholder="Etiqueta (ej. Pretemporada, En forma)">
+          <input type="number" id="pesoKgInput" placeholder="Kg" min="0" step="0.1">
+        </div>
+        <button class="primary-btn" id="anadirPesoBtn">+ Añadir peso</button>
+        <div id="pesosListado"></div>
+      </div>
+      <div class="section-divider"><span class="dot"></span> Datos e IA</div>
       <div class="card">
         <h3><i data-ic=portapapeles></i>Backup de datos</h3>
         <p class="hint" style="margin-bottom:10px;">Todo vive en este móvil (localStorage + IndexedDB). Si borras datos, cambias de móvil o pasas a la versión PWA, lo pierdes. El backup guarda todo (sesiones, tracks, sueño, pesos, bicis, ajustes…) excepto la API key, que tendrás que volver a pegar.</p>
@@ -1270,12 +1284,21 @@
         <button class="primary-btn" id="completarMeteoBtn">Completar tiempo</button>
         <div id="completarMeteoStatus" class="status"></div>
       </div>
+      <div class="card">
+        <h3><i data-ic=destello></i>API key de Anthropic</h3>
+        <p class="hint" style="margin-bottom:10px;">Se guarda solo en este dispositivo (localStorage), igual que en tus otras apps. Nunca sale de aquí salvo hacia la propia API de Anthropic. Cualquiera con acceso físico a este móvil/navegador podría leerla desde las herramientas de desarrollador — no la guardes en un dispositivo compartido.</p>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-...">
+        <div style="display:flex; gap:8px;">
+          <button class="primary-btn" id="saveApiKeyBtn" style="margin-bottom:0;">Guardar</button>
+          <button class="primary-btn" id="clearApiKeyBtn" style="margin-bottom:0; background:var(--surface-2); color:var(--red); border:1px solid var(--line);">Borrar</button>
+        </div>
+        <div id="apiKeyStatus" class="status"></div>
+      </div>
       <div class="card" style="text-align:center;">
         <h3 style="text-align:center;">Wattly</h3>
         <p class="hint">© 2026 Javi García · Licencia CC BY-NC 4.0 · Uso libre no comercial con atribución</p>
         <p class="hint">App personal de análisis de rendimiento multideporte</p>
       </div>
-    </div>
   </main>
 
   <!-- Navegación inferior: al alcance del pulgar en la app instalada -->
@@ -2477,7 +2500,8 @@ function renderAnalisisGpx() {
     <div class="card">
       <h3><i data-ic=montana></i>Analiza un puerto/etapa <span class="beta-tag">beta</span></h3>
       <p class="hint">Sube un GPX de una ruta — perfil de elevación, detección de puertos, y estimación de tiempo por puerto cruzando tu curva de potencia, tu durability real y la fatiga acumulada de los km previos de la propia ruta. Guarda la ruta para volver a analizarla más adelante, sin resubir el archivo, y ver cómo cambia la estimación con tu forma física del momento.</p>
-      <input type="file" id="gpxFileInput" accept=".gpx" style="margin-top:8px;">
+      <label for="gpxFileInput" class="primary-btn gpx-cargar"><i data-ic=sube></i>Cargar GPX</label>
+      <input type="file" id="gpxFileInput" accept=".gpx" style="display:none;">
       <div id="gpxStatus" class="status"></div>
       <div class="simulador-inputs" style="margin-top:8px;">
         <select id="gpxPesoSelect">${opcionesPeso}</select>
@@ -12019,6 +12043,50 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => cambiarTab(btn.dataset.tab));
 });
 pintarCabecera('debrief');
+// ---- Rediseño: explicaciones largas plegadas tras un botón «?» ----
+// En Stats, Rutas y Ajustes, el párrafo explicativo que va justo debajo del
+// título de una tarjeta se oculta si es largo y se abre con «?». Solo toca
+// párrafos sin id ni controles dentro (los que cambian de texto en vivo o
+// llevan botones se quedan como están), y nunca borra nada: solo lo oculta.
+function plegarExplicaciones(raiz) {
+  raiz.querySelectorAll('.card').forEach(card => {
+    if (card.dataset.plegado) return;
+    card.dataset.plegado = '1';
+    if (card.querySelector('.info-toggle')) return;
+    const cab = card.querySelector(':scope > h3');
+    if (!cab) return;
+    const p = cab.nextElementSibling;
+    if (!p || !p.matches('p.hint') || p.id || p.hidden || p.querySelector('button, input, select, a, label')) return;
+    if (p.textContent.trim().length < 110) return;
+    p.hidden = true;
+    p.classList.add('info-collapse');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'info-toggle';
+    btn.textContent = '?';
+    btn.setAttribute('aria-label', 'Ver explicación');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      p.hidden = !p.hidden;
+      btn.setAttribute('aria-expanded', String(!p.hidden));
+      btn.classList.toggle('abierto', !p.hidden);
+    });
+    cab.appendChild(btn);
+  });
+}
+['panel-estadisticas', 'panel-rutas', 'panel-ajustes'].forEach(id => {
+  const raiz = document.getElementById(id);
+  if (!raiz) return;
+  let pendiente = false;
+  new MutationObserver(() => {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(() => { pendiente = false; plegarExplicaciones(raiz); });
+  }).observe(raiz, { childList: true, subtree: true });
+  plegarExplicaciones(raiz);
+});
+
 
 // Wrapped ya no es pestaña: se abre desde el final de Stats. La pestaña
 // Stats sigue marcada mientras está abierto, porque es de donde vienes.
