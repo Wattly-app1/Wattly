@@ -8,8 +8,8 @@
   "id": "/Wattly/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#14171F",
-  "theme_color": "#14171F",
+  "background_color": "#0C0F14",
+  "theme_color": "#0C0F14",
   "icons": [
     {
       "src": "icon-192.png",

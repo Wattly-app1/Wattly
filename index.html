@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Wattly</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#14171F">
+<meta name="theme-color" content="#0C0F14">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#14171F; --surface:#1E2330; --surface-2:#262C3B; --line:#313849;
-    --text:#E8E4DA; --text-dim:#A8AFBE; --red:#C1483E; --teal:#4C8C82; --amber:#D6A354;
+    --bg:#0C0F14; --surface:#161A22; --surface-2:#1B2029; --line:#2A3140;
+    --text:#ECE8DF; --text-dim:#9AA3B5; --red:#D45A4F; --teal:#6CC3B4; --amber:#E0B060;
   }
   *{box-sizing:border-box; margin:0; padding:0;}
   html,body{height:100%;}
@@ -189,7 +189,7 @@
   th{ text-align:left; color:var(--text-dim); font-weight:500; padding:6px 4px; border-bottom:1px solid var(--line); font-size:10px; text-transform:uppercase; }
   td{ padding:7px 4px; border-bottom:1px solid var(--surface-2); font-family:'JetBrains Mono',monospace; color:var(--amber); }
   td:first-child{ color:var(--text); font-family:'Inter',sans-serif; }
-  tr.fila-record td{ background:rgba(214,163,84,.08); }
+  tr.fila-record td{ background:rgba(224,176,96,.08); }
   tr.fila-record td:first-child{ color:var(--amber); font-weight:600; }
   .mejor-marca-linea{ color:var(--text); }
   .mejor-marca-linea.nueva{ color:var(--teal); }
@@ -201,7 +201,7 @@
   .modal input{ margin-bottom:12px; }
   .modal-actions{ display:flex; gap:8px; }
   .modal-actions button{ flex:1; padding:10px; border-radius:8px; border:none; font-size:13px; cursor:pointer; }
-  #saveTramoBtn{ background:var(--teal); color:#0F1420; font-weight:600; }
+  #saveTramoBtn{ background:var(--teal); color:#0C0F14; font-weight:600; }
   #skipTramoBtn{ background:transparent; border:1px solid var(--line) !important; color:var(--text-dim); }
 
   .mode-toggle{ display:flex; background:var(--surface); border-radius:10px; padding:3px; gap:3px; margin-bottom:14px; }
@@ -223,7 +223,7 @@
   #objetivoRow{ display:none; margin:4px 0 10px; }
 
   .primary-btn{
-    width:100%; padding:13px; background:var(--teal); color:#0F1420; border:none;
+    width:100%; padding:13px; background:var(--teal); color:#0C0F14; border:none;
     border-radius:10px; font-weight:600; font-size:14px; cursor:pointer; margin-bottom:6px;
   }
 
@@ -310,7 +310,7 @@
     padding:8px 13px; background:var(--surface-2); border:1px solid var(--line);
     border-radius:999px; font-size:12.5px; color:var(--text-dim); cursor:pointer; user-select:none;
   }
-  .chip.selected{ color:var(--text); border-color:var(--teal); background:rgba(76,140,130,.15); }
+  .chip.selected{ color:var(--text); border-color:var(--teal); background:rgba(108,195,180,.15); }
 
   .field-label{ font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:.04em; margin-bottom:6px; display:block; }
   .range-row{ display:flex; align-items:center; gap:10px; margin-bottom:6px; }
@@ -326,7 +326,7 @@
 
   .racha-chip{
     display:inline-block; margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:12px;
-    color:var(--amber); background:rgba(214,163,84,.1); border:1px solid var(--amber);
+    color:var(--amber); background:rgba(224,176,96,.1); border:1px solid var(--amber);
     border-radius:999px; padding:7px 13px;
   }
   .fase-chip{ margin-top:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,.08); font-size:12px; }
@@ -379,7 +379,7 @@
   .wrapped-dot.active{ background:var(--teal); }
   .wrapped-nav{
     position:absolute; top:50%; transform:translateY(-50%); width:32px; height:32px; border-radius:50%;
-    background:rgba(20,23,31,.75); border:1px solid var(--line); color:var(--text);
+    background:rgba(12,15,20,.75); border:1px solid var(--line); color:var(--text);
     display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:16px; z-index:2;
   }
   .wrapped-nav-prev{ left:6px; }
@@ -391,10 +391,10 @@
   }
   .sensor-warn-tag{
     font-size:10px; font-family:'JetBrains Mono',monospace; color:var(--amber);
-    border:1px solid rgba(214,163,84,.4); background:rgba(214,163,84,.1); border-radius:6px; padding:2px 6px; margin-left:6px; vertical-align:middle;
+    border:1px solid rgba(224,176,96,.4); background:rgba(224,176,96,.1); border-radius:6px; padding:2px 6px; margin-left:6px; vertical-align:middle;
   }
   .sensor-warn-tag.positivo{
-    color:var(--teal); border-color:rgba(76,140,130,.4); background:rgba(76,140,130,.1);
+    color:var(--teal); border-color:rgba(108,195,180,.4); background:rgba(108,195,180,.1);
   }
   .riesgo-fila{ display:flex; align-items:center; gap:10px; margin-bottom:9px; }
   .riesgo-etiqueta{ width:150px; flex-shrink:0; font-size:12.5px; color:var(--text-dim); }
@@ -413,9 +413,9 @@
 
   .heatmap-svg{ width:100%; height:auto; display:block; }
   .heat-lvl-0{ fill:var(--surface-2); }
-  .heat-lvl-1{ fill:rgba(76,140,130,.35); }
-  .heat-lvl-2{ fill:rgba(76,140,130,.58); }
-  .heat-lvl-3{ fill:rgba(76,140,130,.8); }
+  .heat-lvl-1{ fill:rgba(108,195,180,.35); }
+  .heat-lvl-2{ fill:rgba(108,195,180,.58); }
+  .heat-lvl-3{ fill:rgba(108,195,180,.8); }
   .heat-lvl-4{ fill:var(--teal); }
   .heatmap-legend{ display:flex; align-items:center; gap:8px; margin-top:10px; font-size:11px; }
 
@@ -427,10 +427,10 @@
   .debrief-hist-badges{ display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
   .debrief-hist-meta{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-dim); }
   .debrief-hist-badge{ font-size:10px; padding:2px 8px; border-radius:999px; font-family:'JetBrains Mono',monospace; text-transform:uppercase; }
-  .debrief-hist-badge.analyst{ color:var(--teal); background:rgba(76,140,130,.15); }
-  .debrief-hist-badge.forecast{ color:var(--amber); background:rgba(214,163,84,.15); }
-  .debrief-hist-badge.weekly{ color:var(--teal); background:rgba(76,140,130,.15); }
-  .debrief-hist-badge.critico{ color:var(--red); background:rgba(193,72,62,.15); }
+  .debrief-hist-badge.analyst{ color:var(--teal); background:rgba(108,195,180,.15); }
+  .debrief-hist-badge.forecast{ color:var(--amber); background:rgba(224,176,96,.15); }
+  .debrief-hist-badge.weekly{ color:var(--teal); background:rgba(108,195,180,.15); }
+  .debrief-hist-badge.critico{ color:var(--red); background:rgba(212,90,79,.15); }
   .debrief-hist-body{ display:none; margin-top:10px; font-size:13px; line-height:1.5; }
   .debrief-hist-body p + p{ margin-top:8px; }
   .debrief-hist-item.open .debrief-hist-body{ display:block; }
@@ -563,7 +563,7 @@
   .aviso-backup{
     display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
     padding:10px 14px; margin-bottom:14px; border-radius:12px; font-size:12.5px; line-height:1.4;
-    border:1px solid var(--amber); background:rgba(214,163,84,.08); color:var(--text);
+    border:1px solid var(--amber); background:rgba(224,176,96,.08); color:var(--text);
   }
   .aviso-backup .link-btn{ color:var(--amber); white-space:nowrap; }
   #avisoMantenimientoWidget + .section-divider{ margin-top:0; padding-top:0; border-top:none; }
@@ -620,7 +620,7 @@
   .scrub-capa{ position:absolute; inset:0; pointer-events:none; z-index:3; }
   .scrub-linea{ position:absolute; width:1px; background:var(--text); opacity:.55; transform:translateX(-.5px); }
   .scrub-punto{ position:absolute; width:8px; height:8px; margin:-4px 0 0 -4px; border-radius:50%; background:var(--text); box-shadow:0 0 0 2px var(--bg); }
-  .scrub-etiqueta{ position:absolute; background:rgba(20,23,31,.94); border:1px solid var(--line); border-radius:8px; padding:5px 8px;
+  .scrub-etiqueta{ position:absolute; background:rgba(12,15,20,.94); border:1px solid var(--line); border-radius:8px; padding:5px 8px;
     font-family:'JetBrains Mono',monospace; font-size:10.5px; line-height:1.45; color:var(--text-dim); white-space:nowrap; box-shadow:0 4px 12px rgba(0,0,0,.35); }
   .scrub-etiqueta b{ color:var(--text); font-weight:500; }
   .sg-wrap{ margin:2px 0 12px; }
@@ -646,7 +646,7 @@
   /* ---- Entrega 2: monotonía y mini-tendencias ---- */
   .monotonia-linea{ display:flex; flex-direction:column; gap:2px; margin-top:10px; padding:8px 10px; border-radius:9px; background:var(--surface-2); }
   .monotonia-linea b{ color:var(--text); font-family:'JetBrains Mono',monospace; font-weight:500; }
-  .monotonia-linea.down{ border:1px solid rgba(193,72,62,.55); }
+  .monotonia-linea.down{ border:1px solid rgba(212,90,79,.55); }
   .tend-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:4px; }
   .tend-card{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:11px 12px 9px; display:flex; flex-direction:column; gap:2px; min-width:0; position:relative; }
   .tend-nombre{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); }
@@ -714,7 +714,7 @@
   header .eyebrow{ margin-bottom:12px; }
   main{ padding-bottom:calc(84px + env(safe-area-inset-bottom)); }
   .bottom-nav{ position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:460px; z-index:8;
-    display:flex; background:rgba(24,28,38,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    display:flex; background:rgba(27,32,41,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
     border-top:1px solid var(--line); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); }
   .bottom-nav .tab-btn{ flex:1; display:flex; flex-direction:column; align-items:center; gap:3px; padding:6px 2px 4px;
     border:none; border-radius:10px; font-size:11px; letter-spacing:0; color:var(--text-dim); }
@@ -725,7 +725,7 @@
   /* ---- Entrega 4: mantenimiento de la bici ---- */
   .bici-bloque{ border-top:1px solid var(--line); padding-top:6px; margin-top:10px; }
   .bici-bloque:first-child{ border-top:none; margin-top:4px; }
-  .bici-defecto-tag{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--teal); border:1px solid rgba(76,140,130,.5); border-radius:6px; padding:1px 5px; margin-left:6px; vertical-align:1px; }
+  .bici-defecto-tag{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--teal); border:1px solid rgba(108,195,180,.5); border-radius:6px; padding:1px 5px; margin-left:6px; vertical-align:1px; }
   .comp-item{ padding:10px 0 10px 10px; border-left:2px solid var(--surface-2); margin-left:2px; }
   .comp-meta{ font-size:11px; margin:-2px 0 8px; }
   .comp-item .zapatilla-item-actions{ flex-wrap:wrap; gap:6px; }
@@ -734,17 +734,216 @@
   .comp-anadir summary{ cursor:pointer; list-style:none; color:var(--teal); font-size:13px; padding:6px 0; }
   .comp-anadir summary::-webkit-details-marker{ display:none; }
   .comp-anadir .comp-presets{ margin:6px 0 10px; }
-  .aviso-mant.pasada{ border-color:rgba(193,72,62,.6); }
+  .aviso-mant.pasada{ border-color:rgba(212,90,79,.6); }
   .aviso-mant i[data-ic]{ color:var(--amber); }
+
+  /* ================================================================
+     REDISEÑO «INSTRUMENTO» (dic 2026) — capa final que manda sobre
+     todo lo anterior. Paleta más profunda, tarjetas grandes y planas,
+     controles con estilo propio y navegación flotante.
+     ================================================================ */
+  :root{
+    --bg:#0C0F14; --surface:#161A22; --surface-2:#1B2029; --line:#232A37; --line-2:#2A3140;
+    --text:#ECE8DF; --text-dim:#9AA3B5; --text-soft:#C9CDD6;
+    --teal:#6CC3B4; --amber:#E0B060; --red:#D45A4F; --violet:#A9B4FF;
+    --r-card:22px; --r-ctl:12px;
+  }
+  body{ background:var(--bg); }
+  ::selection{ background:rgba(108,195,180,.35); }
+
+  /* Cabecera: título grande de pantalla, no fija */
+  header{ position:relative; background:transparent; border-bottom:none; padding:calc(28px + env(safe-area-inset-top)) 24px 6px; }
+  header .header-river{ display:none; }
+  header .eyebrow{ margin-bottom:8px; font-size:11px; letter-spacing:.14em; }
+  .page-title{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:34px; letter-spacing:-.02em; line-height:1; margin:0 0 4px; }
+  main{ padding:14px 16px calc(110px + env(safe-area-inset-bottom)); }
+
+  /* Tarjetas */
+  .card{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); padding:18px; margin-bottom:14px; box-shadow:none; }
+  .card h3{ font-size:16px; font-weight:600; letter-spacing:-.01em; margin-bottom:8px; display:flex; align-items:center; flex-wrap:wrap; gap:2px; }
+  .card-h3-row h3{ margin-bottom:0; }
+  .hint{ font-size:13px; line-height:1.5; }
+  .card .card, .card .debrief-hist-item{ background:var(--surface-2); }
+
+  /* Separadores de sección: etiqueta mono sin línea, más aire */
+  .section-divider{ border-top:none; margin:30px 4px 12px; padding-top:0; letter-spacing:.14em; }
+  .section-divider .dot{ display:none; }
+  .stats-seccion{ border-top:none; margin-top:10px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-card); padding:0 16px; }
+  .stats-seccion summary{ padding:18px 2px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16px; letter-spacing:-.01em; text-transform:none; color:var(--text); }
+  .stats-seccion summary::after{ content:''; width:8px; height:8px; border-right:2px solid var(--text-dim); border-bottom:2px solid var(--text-dim); transform:rotate(-45deg); transition:transform .15s; }
+  .stats-seccion[open] summary::after{ transform:rotate(45deg); }
+  .stats-seccion[open]{ padding-bottom:4px; background:transparent; border-color:transparent; padding-left:0; padding-right:0; }
+  .stats-seccion[open] summary{ padding-left:6px; padding-right:6px; }
+
+  /* Herramientas plegables como filas-tarjeta */
+  .tool-details{ background:var(--surface); border:1px solid var(--line); border-radius:18px; margin-bottom:10px; padding:0 14px; }
+  .tool-details summary{ min-height:56px; padding:8px 0; font-size:15px; }
+  .tool-details summary::before{ display:none; }
+  .tool-details summary::after{ content:''; margin-left:auto; width:8px; height:8px; border-right:2px solid var(--text-dim); border-bottom:2px solid var(--text-dim); transform:rotate(-45deg); transition:transform .15s; flex:none; }
+  .tool-details[open] summary::after{ transform:rotate(45deg); }
+  .tool-details[open]{ padding-bottom:4px; }
+
+  /* Etiquetas beta y avisos de sensor, más discretas */
+  .beta-tag{ border:none; background:var(--surface-2); color:var(--text-dim); border-radius:999px; padding:2px 8px; font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; }
+
+  /* Controles de formulario con estilo propio (adiós al select blanco) */
+  input[type=file], input[type=text], input[type=password], input[type=number], input[type=date], input[type=time], select, textarea, .umbral-input{
+    min-height:46px; padding:12px 14px; background:var(--surface-2); border:1px solid var(--line-2); border-radius:var(--r-ctl);
+    color:var(--text); font-family:'Inter',sans-serif; font-size:14px; color-scheme:dark; box-sizing:border-box;
+  }
+  input[type=date], input[type=time], select{ width:100%; margin-bottom:12px; }
+  select{ -webkit-appearance:none; appearance:none; padding-right:36px; background-repeat:no-repeat; background-position:right 14px center; background-size:10px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239AA3B5' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  select option{ background:var(--surface-2); color:var(--text); }
+  input:focus, select:focus, textarea:focus{ outline:none; border-color:var(--teal); box-shadow:0 0 0 3px rgba(108,195,180,.18); }
+  input::placeholder, textarea::placeholder{ color:#6E778A; }
+  input[type=checkbox], input[type=radio], input[type=range]{ accent-color:var(--teal); }
+  .carrera-inputs, .simulador-inputs, .sueno-inputs, .zapatilla-inputs{ flex-wrap:wrap; gap:8px; }
+  .carrera-inputs input[type=text]{ flex:1 1 100%; }
+  .carrera-inputs input[type=date], .carrera-inputs select{ flex:1 1 40%; margin-bottom:0; width:auto; }
+  .field-label{ font-family:'JetBrains Mono',monospace; font-size:10.5px; letter-spacing:.1em; }
+
+  /* Botones */
+  .primary-btn{ min-height:48px; border-radius:var(--r-ctl); background:var(--teal); color:#0C0F14; font-size:14.5px; display:inline-flex; align-items:center; justify-content:center; gap:2px; }
+  .primary-btn:active, .importar-op:active, .tab-btn:active{ transform:scale(.98); }
+  .primary-btn:disabled{ opacity:.5; }
+  .link-btn{ text-decoration:none; font-size:13px; }
+  .copy-btn, .zapatilla-item-actions button{ border-radius:10px; min-height:36px; }
+  .del-btn{ width:32px; height:32px; border-radius:10px; border-color:var(--line-2); }
+  .volver-btn{ font-size:13px; }
+
+  /* Segmentados y chips */
+  .mode-toggle, .stats-period{ background:var(--bg); border:1px solid var(--line); border-radius:var(--r-ctl); padding:3px; }
+  .mode-btn, .stats-period-btn{ border-radius:9px; min-height:34px; }
+  .mode-btn.active, .stats-period-btn.active{ background:var(--line-2); box-shadow:none; color:var(--text); }
+  .sg-toggle{ background:var(--bg); border:1px solid var(--line); border-radius:10px; }
+  .chip{ background:var(--surface); border-color:var(--line-2); color:var(--text-soft); padding:9px 14px; min-height:38px; display:inline-flex; align-items:center; }
+  .chip.selected{ background:var(--text); border-color:var(--text); color:var(--bg); }
+  .chip.selected i[data-ic]{ color:var(--bg); }
+  .acwr-chip{ background:transparent; }
+  .critico-toggle{ background:var(--surface); border:1px solid var(--line); border-radius:var(--r-ctl); min-height:46px; }
+
+  /* Tarjetas héroe genéricas: sin borde lateral */
+  .card-hero, .card-hero.up, .card-hero.warn, .card-hero.down{ border-left:1px solid var(--line); }
+  .hero-eyebrow{ font-size:11px; letter-spacing:.14em; }
+  .hero-num{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:48px; letter-spacing:-.03em; }
+
+  /* ---- Héroe de forma (Hoy) ---- */
+  .forma-hero{ padding:22px 20px 20px; display:flex; flex-direction:column; gap:16px; }
+  .fh-top{ display:flex; justify-content:space-between; align-items:center; }
+  .fh-top .hero-eyebrow{ margin:0; }
+  .fh-pill{ font-size:12px; font-weight:600; border-radius:999px; padding:4px 11px; background:var(--line-2); color:var(--text); }
+  .fh-pill.up{ background:var(--teal); color:var(--bg); }
+  .fh-pill.warn{ background:var(--amber); color:var(--bg); }
+  .fh-pill.down{ background:var(--red); color:var(--bg); }
+  .fh-main{ display:flex; align-items:flex-end; gap:16px; }
+  .fh-num{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:84px; line-height:.82; letter-spacing:-.045em; color:var(--text); white-space:nowrap; }
+  .fh-num.up{ color:var(--teal); } .fh-num.warn{ color:var(--amber); } .fh-num.down{ color:var(--red); }
+  .fh-side{ display:flex; flex-direction:column; gap:3px; font-size:13.5px; line-height:1.4; color:var(--text-soft); padding-bottom:2px; min-width:0; }
+  .fh-side .up{ color:var(--teal); } .fh-side .warn{ color:var(--amber); } .fh-side .down{ color:var(--red); }
+  .fh-banda{ position:relative; display:flex; gap:3px; height:10px; }
+  .fh-seg{ border-radius:2px; }
+  .fh-seg:first-child{ border-radius:5px 2px 2px 5px; } .fh-seg:nth-child(4){ border-radius:2px 5px 5px 2px; }
+  .fh-seg.down{ background:#4A2522; } .fh-seg.warn{ background:#4A3B22; } .fh-seg.neutral{ background:var(--line-2); } .fh-seg.up{ background:#1F4640; }
+  .fh-marca{ position:absolute; top:-5px; width:4px; height:20px; margin-left:-2px; border-radius:2px; background:var(--text); box-shadow:0 0 0 3px var(--surface); }
+  .fh-banda-lbl{ display:flex; justify-content:space-between; margin-top:-8px; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; color:#8C95A8; }
+  .fh-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1px; background:var(--line); border-radius:14px; overflow:hidden; }
+  .fh-grid > div{ background:var(--surface-2); padding:12px; display:flex; flex-direction:column; gap:3px; }
+  .fh-grid .label{ font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.1em; color:var(--text-dim); }
+  .fh-grid .val{ font-family:'Space Grotesk',sans-serif; font-size:22px; font-weight:600; }
+  .fh-grid .sub{ font-size:11px; color:var(--text-dim); }
+  .fh-grid .up{ color:var(--teal); } .fh-grid .warn{ color:var(--amber); } .fh-grid .down{ color:var(--red); }
+  .forma-hero .stats-period{ margin:0; }
+  .forma-hero .pmc-svg{ margin-top:0; }
+
+  /* Qué hacer hoy: tarjeta teñida según el nivel del día */
+  .qhh-card{ border-width:1px; }
+  .qhh-card.qhh-normal{ background:#13201F; border-color:#21423D; }
+  .qhh-card.qhh-ligero{ background:#1E1A12; border-color:#3A3020; }
+  .qhh-card.qhh-descanso{ background:#211517; border-color:#45262A; }
+  .qhh-nivel{ font-size:20px; line-height:1.2; display:flex; align-items:center; gap:8px; }
+  .qhh-disciplina{ font-family:'Inter',sans-serif; font-size:15px; color:var(--text); }
+  .qhh-motivos{ font-size:13px; }
+
+  /* Últimos 7 días */
+  .sem-barras{ display:flex; align-items:flex-end; gap:8px; height:104px; margin:6px 0 14px; }
+  .sem-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; gap:5px; height:100%; }
+  .sem-bar{ width:100%; border-radius:6px; background:#3A4458; }
+  .sem-col.vacio .sem-bar{ background:var(--line); }
+  .sem-col.hoy .sem-bar{ background:var(--teal); }
+  .sem-v{ font-family:'JetBrains Mono',monospace; font-size:9.5px; color:var(--text-dim); min-height:12px; }
+  .sem-d{ font-family:'JetBrains Mono',monospace; font-size:10px; color:#8C95A8; }
+  .sem-col.hoy .sem-d, .sem-col.hoy .sem-v{ color:var(--text); }
+  .pmc-grid .val, .stats-summary-grid .val, .pv-resumen .valor, .simulador-comparativa .valor{ font-family:'Space Grotesk',sans-serif; font-weight:600; }
+
+  /* Mini-tendencias y rejillas de métricas */
+  .tend-card{ background:var(--surface); border-color:var(--line); border-radius:18px; padding:14px; }
+  .stats-summary-grid > div, .polar-resumen > div, .pv-resumen > div, .simulador-comparativa > div, .aclimatacion-comparativa > div{ background:var(--surface-2); border-radius:14px; }
+
+  /* Registro: tarjetas de sesión */
+  .sess-card{ border-radius:20px; border:1px solid var(--line); border-left:1px solid var(--line); padding:16px; margin-bottom:12px; }
+  .sess-card.sess-epoc-alto{ border-color:#3A3020; border-left-color:#3A3020; }
+  .sess-icon i[data-ic]{ width:22px; height:22px; color:var(--text); }
+  .sess-hero{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:28px; letter-spacing:-.02em; }
+  .sess-stats{ gap:6px 14px; }
+  .sess-stats b{ color:var(--text); }
+  .mini-mapa-wrap{ background:#11151C; border-radius:14px; }
+  .desacople-card, .monotonia-linea, .plan-fila{ background:var(--surface-2); border-radius:12px; }
+  .importar-op{ border-radius:16px; background:var(--surface-2); min-height:88px; }
+  .importar-op:first-child{ border-color:rgba(108,195,180,.6); }
+
+  /* Debrief */
+  #debriefOutput{ border-radius:var(--r-card); }
+  .debrief-hist-item{ border-radius:16px; }
+
+  /* Modales */
+  .modal-overlay{ background:rgba(6,8,12,.72); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); }
+  .modal{ border:1px solid var(--line-2); border-radius:24px; padding:22px; }
+  .modal-actions button{ min-height:46px; border-radius:var(--r-ctl); }
+
+  /* Wrapped: sin degradado */
+  .wrapped-card{ background:var(--surface); border-color:var(--line); }
+
+  /* Tablas */
+  th{ font-family:'JetBrains Mono',monospace; letter-spacing:.06em; border-bottom-color:var(--line-2); }
+  td{ border-bottom-color:var(--line); }
+
+  /* Navegación inferior flotante */
+  .bottom-nav{ left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom)); transform:none; width:auto; max-width:436px; margin:0 auto;
+    background:rgba(27,32,41,.94); border:1px solid var(--line-2); border-radius:24px; padding:6px; box-shadow:0 10px 30px rgba(0,0,0,.45); }
+  .bottom-nav .tab-btn{ border-radius:18px; padding:8px 2px 6px; gap:4px; font-family:'Inter',sans-serif; font-weight:500; min-height:52px; }
+  .bottom-nav .tab-btn i[data-ic]{ width:21px; height:21px; }
+  .bottom-nav .tab-btn.active{ background:var(--teal); color:var(--bg); font-weight:600; }
+  .bottom-nav .tab-btn.active i[data-ic]{ color:var(--bg); }
+
+  /* Puntos de color (sustituyen a los emoji 🔴🟡🟢) */
+  .dot-ic{ display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:.45em; vertical-align:.05em; flex:none; }
+
+  /* Iconos nuevos */
+  i[data-ic=correr]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='13' cy='3.6' r='1.7'/%3E%3Cpath d='M12 6.5L9.5 11.2M7.5 8l3.8-1.4 2.6 2.4 2.4.2M9.5 11.2l2.8 2.4-1 3.9M9.5 11.2l-2 3.1-3.5.4'/%3E%3C/svg%3E");}
+  i[data-ic=papelera]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 5.5h13M8 5.5V3.5h4v2M5 5.5l.8 11h8.4l.8-11M8.3 8.5v5.5M11.7 8.5v5.5'/%3E%3C/svg%3E");}
+  i[data-ic=hoja]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 16c0-7 4.5-11 12-12 0 7.5-4 12-11 12zM4 16l6-6'/%3E%3C/svg%3E");}
+  i[data-ic=cruz]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7.5 3h5v4.5H17v5h-4.5V17h-5v-4.5H3v-5h4.5z'/%3E%3C/svg%3E");}
+  i[data-ic=gota]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 2.5c3 4 5 6.6 5 9.3a5 5 0 0 1-10 0c0-2.7 2-5.3 5-9.3z'/%3E%3C/svg%3E");}
+  i[data-ic=check]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.3'/%3E%3Cpath d='M6.8 10.2l2.2 2.2 4.2-4.6'/%3E%3C/svg%3E");}
+  i[data-ic=guardar]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 3.5h9.5L16.5 6.5v10h-12.5zM7 3.5v4h6v-4M7 16.5v-5h6v5'/%3E%3C/svg%3E");}
+  i[data-ic=movil]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5.5' y='2.5' width='9' height='15' rx='2'/%3E%3Cpath d='M9 14.5h2'/%3E%3C/svg%3E");}
+  i[data-ic=lapiz]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 3.5l3.5 3.5-9 9H4v-3.5zM11 5.5l3.5 3.5'/%3E%3C/svg%3E");}
+  .resumen-semanal-card .pmc-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:14px; }
+  .resumen-semanal-card .pmc-grid .hint{ display:block; font-size:11.5px; margin-top:2px; }
+  .sueno-inputs input[type=number]{ padding:12px 10px; min-width:84px; }
+  .sueno-inputs input[type=date]{ flex:1 1 100%; }
+  #miniTendenciasWidget + .section-divider{ border-top:none; padding-top:0; margin-top:26px; }
 </style>
 </head>
 <body>
 <div class="device">
   <header>
-    <div class="eyebrow"><span class="dot"></span> WATTLY · JAVI</div>
+    <div class="eyebrow" id="headerFecha">WATTLY</div>
+    <h1 class="page-title" id="headerTitulo">Hoy</h1>
     <svg class="header-river" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0,5 C40,1 80,9 120,4 C160,0 200,8 240,3 C280,0 320,7 360,3 C380,1 390,4 400,3" fill="none" stroke="#4C8C82" stroke-width="1.1"/>
-      <path d="M0,7 C40,3 80,10 120,6 C160,2 200,9 240,5 C280,2 320,8 360,4 C380,2 390,6 400,5" fill="none" stroke="#D6A354" stroke-width="1.1" opacity=".65"/>
+      <path d="M0,5 C40,1 80,9 120,4 C160,0 200,8 240,3 C280,0 320,7 360,3 C380,1 390,4 400,3" fill="none" stroke="#6CC3B4" stroke-width="1.1"/>
+      <path d="M0,7 C40,3 80,10 120,6 C160,2 200,9 240,5 C280,2 320,8 360,4 C380,2 390,6 400,5" fill="none" stroke="#E0B060" stroke-width="1.1" opacity=".65"/>
     </svg>
   </header>
 
@@ -755,15 +954,15 @@
         <h3><i data-ic=mas></i>Añadir sesión</h3>
         <div class="importar-opciones">
           <label class="importar-op" for="fileInput">
-            <span class="importar-op-tit">⌚ Archivo .FIT</span>
+            <span class="importar-op-tit"><i data-ic=crono></i>Archivo .FIT</span>
             <span class="importar-op-desc">Desde el reloj o el Edge, con GPS y sensores</span>
           </label>
           <button class="importar-op" id="soloJsonBtn" type="button">
-            <span class="importar-op-tit">📄 Solo JSON</span>
+            <span class="importar-op-tit"><i data-ic=portapapeles></i>Solo JSON</span>
             <span class="importar-op-desc">Sin GPS: gimnasio, estiramientos…</span>
           </button>
           <button class="importar-op" id="abrirManualSesionBtn" type="button">
-            <span class="importar-op-tit">✍️ A mano</span>
+            <span class="importar-op-tit"><i data-ic=lapiz></i>A mano</span>
             <span class="importar-op-desc">Sin reloj de por medio</span>
           </button>
         </div>
@@ -858,10 +1057,10 @@
       <div id="avisoBackupWidget"></div>
       <div id="avisoFtpWidget"></div>
       <div id="avisoMantenimientoWidget"></div>
-      <div class="section-divider"><span class="dot"></span> Estado actual</div>
+      <div id="formaWidget"></div>
       <div id="queHacerHoyWidget"></div>
       <div id="resumenSemanalWidget"></div>
-      <div id="formaWidget"></div>
+      <div id="formaExtrasWidget"></div>
       <div id="acwrRendimientoWidget"></div>
       <div id="radarEstadoWidget"></div>
       <div id="construirFormaWidget"></div>
@@ -908,7 +1107,7 @@
       </div>
       <label class="critico-toggle">
         <input type="checkbox" id="criticoCheckbox">
-        <span>🔴 Lectura crítica (fuerza la interpretación más preocupante defendible con tus datos)</span>
+        <span><span class="dot-ic" style="background:var(--red)"></span>Lectura crítica (fuerza la interpretación más preocupante defendible con tus datos)</span>
       </label>
       <div id="objetivoRow" class="hint"></div>
       <button class="primary-btn" id="generarBtn">Generar debrief</button>
@@ -935,7 +1134,7 @@
           <input type="date" id="wrappedInicioInput">
           <input type="date" id="wrappedFinInput">
         </div>
-        <button class="primary-btn" id="generarWrappedBtn">✨ Generar</button>
+        <button class="primary-btn" id="generarWrappedBtn"><i data-ic=destello></i>Generar</button>
         <div id="wrappedStatus" class="status"></div>
       </div>
       <div id="wrappedCarousel"></div>
@@ -1013,7 +1212,7 @@
         <div id="backupStatus" class="status"></div>
         <p class="hint" id="ultimoBackupEstado" style="margin-top:4px;"></p>
         <p class="hint" id="almacenamientoEstado" style="margin-top:8px;"></p>
-        <button class="primary-btn" id="instalarAppBtn" style="display:none; margin-top:8px;">📲 Instalar Wattly en el móvil</button>
+        <button class="primary-btn" id="instalarAppBtn" style="display:none; margin-top:8px;"><i data-ic=movil></i>Instalar Wattly en el móvil</button>
       </div>
       <div class="card">
         <h3><i data-ic=nube></i>Tiempo real de las sesiones</h3>
@@ -1084,12 +1283,12 @@
 
       <span class="field-label">Zona trabajada</span>
       <div class="chip-group" data-group="zona">
-        <div class="chip" data-value="piernas">🦵 Piernas</div>
-        <div class="chip" data-value="tren_superior">💪 Tren sup.</div>
-        <div class="chip" data-value="full_body">🔁 Full body</div>
-        <div class="chip" data-value="running">🏃 Running</div>
-        <div class="chip" data-value="bici">🚴 Bici</div>
-        <div class="chip" data-value="descanso_activo">🌿 Descanso activo</div>
+        <div class="chip" data-value="piernas"><i data-ic=rodilla></i>Piernas</div>
+        <div class="chip" data-value="tren_superior"><i data-ic=pesa></i>Tren sup.</div>
+        <div class="chip" data-value="full_body"><i data-ic=repetir></i>Full body</div>
+        <div class="chip" data-value="running"><i data-ic=correr></i>Running</div>
+        <div class="chip" data-value="bici"><i data-ic=bici></i>Bici</div>
+        <div class="chip" data-value="descanso_activo"><i data-ic=hoja></i>Descanso activo</div>
       </div>
 
       <div id="zapatillaFieldWrap" style="display:none;">
@@ -1105,7 +1304,7 @@
       <div id="carreraTestFieldWrap" style="display:none;">
         <span class="field-label">¿Carrera o test?</span>
         <div class="chip-group" data-group="es_carrera">
-          <div class="chip" data-value="si">🏁 Carrera o test</div>
+          <div class="chip" data-value="si"><i data-ic=bandera></i>Carrera o test</div>
           <div class="chip" data-value="no">Entreno</div>
         </div>
         <p class="hint" style="margin:4px 0 0;">Esfuerzo a tope en una distancia: se usa para calcular tu TSB óptimo.</p>
@@ -1120,16 +1319,16 @@
 
       <span class="field-label">Sensación general</span>
       <div class="chip-group" data-group="sensacion">
-        <div class="chip" data-value="buena">😌 Buena</div>
-        <div class="chip" data-value="regular">😐 Regular</div>
-        <div class="chip" data-value="mala">😩 Mala</div>
+        <div class="chip" data-value="buena">Sensación buena · Buena</div>
+        <div class="chip" data-value="regular">Sensación regular · Regular</div>
+        <div class="chip" data-value="mala">Sensación mala · Mala</div>
       </div>
 
       <span class="field-label">Impacto articular de la sesión</span>
       <div class="chip-group" data-group="carga_articular">
-        <div class="chip" data-value="bajo">🟢 Bajo</div>
-        <div class="chip" data-value="medio">🟡 Medio</div>
-        <div class="chip" data-value="alto">🔴 Alto</div>
+        <div class="chip" data-value="bajo"><span class="dot-ic" style="background:var(--teal)"></span>Bajo</div>
+        <div class="chip" data-value="medio"><span class="dot-ic" style="background:var(--amber)"></span>Medio</div>
+        <div class="chip" data-value="alto"><span class="dot-ic" style="background:var(--red)"></span>Alto</div>
       </div>
 
       <input type="text" id="notaLibreInput" placeholder="Nota libre (ej: series pesadas, buen día)">
@@ -1155,7 +1354,7 @@
 
       <div class="modal-actions">
         <button id="cerrarRegistroBtn">Cerrar</button>
-        <button id="guardarRegistroBtn" style="background:var(--teal); color:#0F1420; font-weight:600;">Guardar</button>
+        <button id="guardarRegistroBtn" style="background:var(--teal); color:#0C0F14; font-weight:600;">Guardar</button>
       </div>
     </div>
   </div>
@@ -1167,9 +1366,9 @@
 
       <span class="field-label">Disciplina</span>
       <div class="chip-group" data-group="manual-tipo">
-        <div class="chip" data-value="training">🏋️ Gimnasio</div>
-        <div class="chip" data-value="running">🏃 Running</div>
-        <div class="chip" data-value="cycling">🚴 Bici</div>
+        <div class="chip" data-value="training"><i data-ic=pesa></i>Gimnasio</div>
+        <div class="chip" data-value="running"><i data-ic=correr></i>Running</div>
+        <div class="chip" data-value="cycling"><i data-ic=bici></i>Bici</div>
       </div>
 
       <span class="field-label">Fecha</span>
@@ -1188,7 +1387,7 @@
 
       <div class="modal-actions">
         <button id="cerrarManualSesionBtn">Cerrar</button>
-        <button id="guardarManualSesionBtn" style="background:var(--teal); color:#0F1420; font-weight:600;">Guardar</button>
+        <button id="guardarManualSesionBtn" style="background:var(--teal); color:#0C0F14; font-weight:600;">Guardar</button>
       </div>
     </div>
   </div>
@@ -1388,8 +1587,8 @@ function renderZapatillas() {
         <div class="zapatilla-item-actions">
           ${z.retirada
             ? `<button data-accion="reactivar" data-id="${z.id}">↩ Reactivar</button>`
-            : `<button data-accion="retirar" data-id="${z.id}">🏁 Retirar</button>`}
-          <button data-accion="borrar" data-id="${z.id}" class="danger">🗑 Borrar</button>
+            : `<button data-accion="retirar" data-id="${z.id}"><i data-ic=bandera></i>Retirar</button>`}
+          <button data-accion="borrar" data-id="${z.id}" class="danger"><i data-ic=papelera></i>Borrar</button>
         </div>
       </div>
     `;
@@ -1429,7 +1628,7 @@ function renderPesos() {
   el.innerHTML = pesos.map(p => `
     <div class="record-item">
       <span class="record-label">${p.etiqueta} <span class="hint">(${p.fecha})</span></span>
-      <span class="record-val">${p.kg} kg <button class="del-btn peso-del-btn" data-id="${p.id}" title="Borrar">🗑️</button></span>
+      <span class="record-val">${p.kg} kg <button class="del-btn peso-del-btn" data-id="${p.id}" title="Borrar"><i data-ic=papelera></i></button></span>
     </div>
   `).join('');
   el.querySelectorAll('.peso-del-btn').forEach(btn => {
@@ -1755,7 +1954,7 @@ function buildSesionFromFit(messages) {
 
   // Marca de interior: si hay puntos válidos pero NINGUNO con coordenadas,
   // es una sesión de rodillo/cinta — se guarda explícito para poder
-  // mostrarlo en la UI (badge "🏠 Interior") en vez de un mapa vacío sin
+  // mostrarlo en la UI (badge "Interior") en vez de un mapa vacío sin
   // explicación, y para poder excluir estas sesiones de análisis que sí
   // necesiten GPS de verdad (desnivel, terreno) el día que los haya.
   // Plataformas virtuales (Rouvy y similares): el .fit trae coordenadas,
@@ -2257,14 +2456,14 @@ function renderAnalisisGpx() {
           <span class="record-label">Puerto ${i + 1}: ${p.distanciaKm} km al ${p.pendienteMediaPct}% (máx. ${p.pendienteMaxPct}%)</span>
           <span class="record-val" style="font-size:12px;">${p.desnivelM}m · ${categorizarPuerto(p.distanciaKm, p.pendienteMediaPct)}</span>
         </div>
-        <button class="primary-btn gpx-estimar-btn" data-idx="${i}" style="width:auto; margin:4px 0 10px;">⏱️ Estimar tiempo</button>
+        <button class="primary-btn gpx-estimar-btn" data-idx="${i}" style="width:auto; margin:4px 0 10px;"><i data-ic=crono></i>Estimar tiempo</button>
         <div class="gpx-estimacion-resultado" data-idx="${i}"></div>
       `).join('') : `<p class="hint">No se ha detectado ningún tramo de subida sostenida (≥${PUERTO_PENDIENTE_MIN_PCT}%, ≥${PUERTO_DIST_MIN_M / 1000}km) en esta ruta.</p>`;
 
       const guardarHtml = !opts.nombreRutaGuardada ? `
         <div class="simulador-inputs" style="margin-top:12px;">
           <input type="text" id="gpxNombreGuardarInput" placeholder="Nombre de la ruta (ej. Alto de Zarapicos)">
-          <button class="primary-btn" id="gpxGuardarBtn" style="width:auto;">💾 Guardar ruta</button>
+          <button class="primary-btn" id="gpxGuardarBtn" style="width:auto;"><i data-ic=guardar></i>Guardar ruta</button>
         </div>
       ` : '';
 
@@ -2273,9 +2472,9 @@ function renderAnalisisGpx() {
         <div class="simulador-seccion-titulo">Puertos detectados</div>
         ${puertosHtml}
         <p class="hint" style="margin-top:8px;">Categorización orientativa (coeficiente km × pendiente media) — no es el criterio oficial de ningún organizador de carreras.</p>
-        <div class="simulador-seccion-titulo" style="margin-top:16px;">📍 Ruta completa</div>
+        <div class="simulador-seccion-titulo" style="margin-top:16px;"><i data-ic=pin></i>Ruta completa</div>
         <p class="hint">A diferencia de "Estimar tiempo" por puerto (que asume esfuerzo cerca del máximo), esto simula toda la ruta a ritmo de crucero — tu potencia real en subida/llano y tu velocidad histórica en bajada, con la fatiga degradando el ritmo progresivamente a lo largo de todo el recorrido.</p>
-        <button class="primary-btn gpx-estimar-ruta-btn" style="width:auto; margin-top:6px;">📍 Estimar ruta completa</button>
+        <button class="primary-btn gpx-estimar-ruta-btn" style="width:auto; margin-top:6px;"><i data-ic=pin></i>Estimar ruta completa</button>
         <div id="gpxRutaCompletaResultado"></div>
         ${guardarHtml}
       `;
@@ -2314,7 +2513,7 @@ function renderAnalisisGpx() {
               ${correccion.aplicada ? `<p class="hint" style="margin-top:6px; color:var(--teal);">Corregido ${correccion.sesgoAplicadoPct > 0 ? '+' : ''}${correccion.sesgoAplicadoPct}% según tu histórico de calibración ${correccion.origen === 'terreno' ? `en terreno ${terreno}` : 'general'} (${correccion.n} comparaciones) — sin corregir: ${formatoDuracionHhMm(r.tiempoTotalMin)}.</p>` : ''}
               <p class="hint" style="margin-top:8px;">${r.kjReferenciaDisponible ? `Esta ruta te va a costar ~${r.fraccionFatigaPct}% de lo que gastas en una salida larga típica tuya — el ${r.margenPct}% restante es tu margen respecto a tu tolerancia habitual, no una reserva de energía real medida.` : 'Sin referencia de kJ típico todavía (hace falta más historial de salidas largas) — el margen de energía no se puede calcular, el resto de números sí son válidos.'}</p>
               <p class="hint" style="margin-top:4px;">Subida: ${r.kjSubidaTotal}kJ a ${r.potSubida.potenciaW}W de crucero · Llano: ${r.kjLlanoTotal}kJ a ${r.potLlano.potenciaW}W · Bajada: sin trabajo mecánico contabilizado (aproximación). ${textoFisicaSimulador(r.fisica)}</p>
-              ${r.cubosAproximados.length ? `<p class="hint" style="margin-top:4px; color:var(--amber);">⚠️ Sin muestra propia en bajadas ${r.cubosAproximados.join(' ni ')} — se usó la velocidad del cubo más cercano que sí tenías, menos fiable en esos tramos.</p>` : ''}
+              ${r.cubosAproximados.length ? `<p class="hint" style="margin-top:4px; color:var(--amber);"><i data-ic=aviso></i>Sin muestra propia en bajadas ${r.cubosAproximados.join(' ni ')} — se usó la velocidad del cubo más cercano que sí tenías, menos fiable en esos tramos.</p>` : ''}
             `;
           }
         } catch (err) {
@@ -2322,7 +2521,7 @@ function renderAnalisisGpx() {
           resultadoEl.innerHTML = `<p class="hint" style="color:var(--red);">Error estimando la ruta: ${err.message}</p>`;
         } finally {
           btn.disabled = false;
-          btn.textContent = '📍 Estimar ruta completa';
+          btn.innerHTML = '<i data-ic=pin></i>Estimar ruta completa';
         }
       });
 
@@ -2375,8 +2574,8 @@ function renderAnalisisGpx() {
                 ${textoRodilloCalleEstimacion(r) ? `<p class="hint" style="margin-top:4px;">${textoRodilloCalleEstimacion(r)}</p>` : ''}
                 ${r.contextoPF ? `<p class="hint" style="margin-top:4px;">${textoContextoPruebaFija(r.contextoPF)}</p>` : ''}
                 <div class="gemelo-puerto" data-idx="${idx}"></div>
-                ${r.frescuraCorto?.obsoleta ? `<p class="hint" style="margin-top:4px; color:var(--amber);">⚠️ Tu último esfuerzo corto registrado (${r.frescuraCorto.duracionUltimoEsfuerzoCorto}) fue hace ${r.frescuraCorto.semanas} semanas — el W' de este modelo puede no reflejar tu capacidad anaeróbica actual.</p>` : ''}
-                ${r.frescuraDurability?.obsoleta ? `<p class="hint" style="margin-top:4px; color:var(--amber);">⚠️ Tu última sesión larga registrada fue hace ${r.frescuraDurability.semanas} semanas — la degradación por fatiga aplicada puede no reflejar tu resistencia actual.</p>` : ''}
+                ${r.frescuraCorto?.obsoleta ? `<p class="hint" style="margin-top:4px; color:var(--amber);"><i data-ic=aviso></i>Tu último esfuerzo corto registrado (${r.frescuraCorto.duracionUltimoEsfuerzoCorto}) fue hace ${r.frescuraCorto.semanas} semanas — el W' de este modelo puede no reflejar tu capacidad anaeróbica actual.</p>` : ''}
+                ${r.frescuraDurability?.obsoleta ? `<p class="hint" style="margin-top:4px; color:var(--amber);"><i data-ic=aviso></i>Tu última sesión larga registrada fue hace ${r.frescuraDurability.semanas} semanas — la degradación por fatiga aplicada puede no reflejar tu resistencia actual.</p>` : ''}
               `;
               pintarGemeloPuerto(resultadoEl.querySelector('.gemelo-puerto'), perfil, puertos[idx], duracionMostrada);
             }
@@ -2385,7 +2584,7 @@ function renderAnalisisGpx() {
             resultadoEl.innerHTML = `<p class="hint" style="color:var(--red);">Error estimando: ${err.message}</p>`;
           } finally {
             btn.disabled = false;
-            btn.textContent = '⏱️ Estimar tiempo';
+            btn.innerHTML = '<i data-ic=crono></i>Estimar tiempo';
           }
         });
       });
@@ -2404,7 +2603,7 @@ function renderAnalisisGpx() {
         <span class="record-label">${r.nombre} <span class="hint">(guardada ${r.fecha})</span></span>
         <span class="record-val" style="font-size:12px;">
           <button class="primary-btn gpx-cargar-ruta-btn" data-id="${r.id}" style="width:auto; padding:4px 10px;">Analizar</button>
-          <button class="del-btn gpx-borrar-ruta-btn" data-id="${r.id}" title="Borrar">🗑️</button>
+          <button class="del-btn gpx-borrar-ruta-btn" data-id="${r.id}" title="Borrar"><i data-ic=papelera></i></button>
         </span>
       </div>
     `).join('');
@@ -2891,7 +3090,7 @@ function calcularTsbOptimo(sesiones) {
   const marcadas = sesiones.filter(esCarreraOTest)
     .filter(s => s.datos_suunto?.distancia_km >= TSBOPT_DIST_MIN_KM && s.datos_suunto?.duracion_min > 0);
   if (!marcadas.length) {
-    return { disponible: false, n: 0, motivo: `No tienes carreras ni tests marcados. Marca "🏁 Carrera o test" al editar una sesión de running (✎ en Registro); las de RPE ≥ ${TSBOPT_RPE_AUTO} ya cuentan por defecto.` };
+    return { disponible: false, n: 0, motivo: `No tienes carreras ni tests marcados. Marca "Carrera o test" al editar una sesión de running (✎ en Registro); las de RPE ≥ ${TSBOPT_RPE_AUTO} ya cuentan por defecto.` };
   }
   const pmc = calcularPMC(sesiones);
   const tsbPorFecha = {};
@@ -3098,7 +3297,7 @@ function renderPrediccionCarrera(pmcSerie = null, tsbProyectadoCarrera = null) {
   const r = calcularPrediccionRiegel(sesiones, distGuardada, pmcSerie, tsbProyectadoCarrera);
 
   if (!r.disponible) {
-    el.innerHTML = `<p class="hint" style="margin-top:8px;">🔮 ${r.motivo}</p>`;
+    el.innerHTML = `<p class="hint" style="margin-top:8px;"><i data-ic=proyeccion></i>${r.motivo}</p>`;
     return;
   }
 
@@ -3147,7 +3346,7 @@ function renderPrediccionCarrera(pmcSerie = null, tsbProyectadoCarrera = null) {
   const mc = calcularProyeccionMonteCarlo(sesiones, distGuardada, pmcSerie, tsbProyectadoCarrera);
   const montecarloHtml = mc.disponible ? `
       <div style="margin-top:12px; border-top:1px dashed var(--line); padding-top:10px;">
-        <div style="font-size:11px; color:var(--text-dim); margin-bottom:4px;">🎲 Banda de probabilidad (bootstrap sobre tu propio error histórico)</div>
+        <div style="font-size:11px; color:var(--text-dim); margin-bottom:4px;"><i data-ic=proyeccion></i>Banda de probabilidad (bootstrap sobre tu propio error histórico)</div>
         <div class="carrera-proyeccion-row">
           <span>Rango probable (70%)</span>
           <span class="val">${formatoDuracionHhMm(mc.p15)} – ${formatoDuracionHhMm(mc.p85)}</span>
@@ -3159,18 +3358,18 @@ function renderPrediccionCarrera(pmcSerie = null, tsbProyectadoCarrera = null) {
         <div style="margin-top:8px;">${generarSvgHistogramaMonteCarlo(mc)}</div>
         <p class="hint" style="margin-top:6px;">${MONTECARLO_N_SIMULACIONES.toLocaleString('es')} simulaciones, remuestreando ${mc.nErrores} comparaciones reales de "qué habría predicho el modelo entonces vs. qué hiciste realmente" — tu propia variabilidad, no una genérica. Con pocas comparaciones históricas (como ahora) la banda es orientativa; se estrechará según registres más esfuerzos reales.</p>
       </div>
-    ` : `<p class="hint" style="margin-top:8px;">🎲 ${mc.motivo}</p>`;
+    ` : `<p class="hint" style="margin-top:8px;"><i data-ic=proyeccion></i>${mc.motivo}</p>`;
 
   el.innerHTML = `
     <div class="carrera-proyeccion" style="margin-top:10px;">
-      <div style="font-size:11px; color:var(--text-dim); margin-bottom:4px;">🔮 Predicción de marca (fórmula de Riegel)</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:4px;"><i data-ic=proyeccion></i>Predicción de marca (fórmula de Riegel)</div>
       ${rangoHtml}
       ${ajusteHtml}
       ${montecarloHtml}
     </div>
     <p class="hint" style="margin-top:6px;">Asume que tu forma se mantiene igual hasta la carrera — es una referencia estadística, no una predicción fisiológica tuya.</p>
     <div class="carrera-proyeccion" style="margin-top:12px; border-top:1px dashed var(--line); padding-top:10px;">
-      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;">⚡ ¿Qué potencia necesito para ese objetivo? (running, en llano)</div>
+      <div style="font-size:11px; color:var(--text-dim); margin-bottom:6px;"><i data-ic=rayo></i>¿Qué potencia necesito para ese objetivo? (running, en llano)</div>
       <div class="simulador-inputs">
         <input type="number" id="tiempoObjetivoPotenciaInput" placeholder="Tiempo objetivo (min)" min="1" step="0.1">
       </div>
@@ -3397,9 +3596,9 @@ function lineaMeteoHtml(s) {
   const m = s.meteo;
   if (!m) return '';
   const partes = [];
-  if (m.temp_c != null) partes.push(`🌡 ${Math.round(m.temp_c)}°${m.sensacion_c != null && Math.abs(m.sensacion_c - m.temp_c) >= 2 ? ` (sens. ${Math.round(m.sensacion_c)}°)` : ''}`);
-  if (m.humedad_pct != null) partes.push(`💧 ${m.humedad_pct}%`);
-  if (m.viento_kmh != null) partes.push(`💨 ${Math.round(m.viento_kmh)} km/h ${cardinalDe(m.viento_dir)}`);
+  if (m.temp_c != null) partes.push(`<i data-ic=termometro></i>${Math.round(m.temp_c)}°${m.sensacion_c != null && Math.abs(m.sensacion_c - m.temp_c) >= 2 ? ` (sens. ${Math.round(m.sensacion_c)}°)` : ''}`);
+  if (m.humedad_pct != null) partes.push(`<i data-ic=gota></i>${m.humedad_pct}%`);
+  if (m.viento_kmh != null) partes.push(`<i data-ic=viento></i>${Math.round(m.viento_kmh)} km/h ${cardinalDe(m.viento_dir)}`);
   return partes.length ? `<div class="meteo-tag" title="Tiempo real de Open-Meteo en la zona y hora de la sesión (resolución de varios km, horaria)">${partes.join(' · ')}</div>` : '';
 }
 
@@ -3407,7 +3606,7 @@ function detalleVientoHtml(s) {
   const v = s.meteo && s.meteo.viento_rel;
   if (!v) return '';
   const neto = v.neto_kmh > 0 ? `+${v.neto_kmh} km/h de cara` : v.neto_kmh < 0 ? `${Math.abs(v.neto_kmh)} km/h a favor` : 'neutro';
-  return `<p class="hint" style="margin-top:6px;">💨 Viento sobre tu marcha: <b>${v.pct_cara}%</b> del tiempo de cara, <b>${v.pct_favor}%</b> a favor · neto ${neto}. <span style="opacity:.75">(Viento a 10 m de altura de Open-Meteo: sirve para comparar salidas, no como cifra exacta.)</span></p>`;
+  return `<p class="hint" style="margin-top:6px;"><i data-ic=viento></i>Viento sobre tu marcha: <b>${v.pct_cara}%</b> del tiempo de cara, <b>${v.pct_favor}%</b> a favor · neto ${neto}. <span style="opacity:.75">(Viento a 10 m de altura de Open-Meteo: sirve para comparar salidas, no como cifra exacta.)</span></p>`;
 }
 const ACLIMATACION_MIN_SESIONES_CALOR = 6; // mínimo de sesiones calientes con desacople calculable para comparar "antes" vs "ahora"
 
@@ -3723,9 +3922,9 @@ async function pintarGemeloPuerto(el, perfil, puerto, duracionEstimadaMin) {
       return `${etiqueta}: tu mejor fue <b>${formatoDuracionHhMm(m.tiempoSeg / 60)}</b> a ${m.pw ?? '—'} W (${m.fecha}, ${grupo.intentos.length} ${grupo.intentos.length === 1 ? 'intento' : 'intentos'}) — ${Math.abs(dif) < 1 ? 'casi igual que la estimación' : `${Math.abs(dif)} min ${dif > 0 ? 'más lento' : 'más rápido'} que la estimación`}.`;
     };
     const partes = [];
-    if (calle) partes.push(linea(calle, '⛰️ En la calle'));
-    if (rouvy) partes.push(linea(rouvy, '🏠 En Rouvy'));
-    el.innerHTML = `<p class="hint" style="margin-top:6px;">🔁 Ya conoces este puerto (mismo perfil). ${partes.join(' ')}${rouvy && !calle ? ' En Rouvy el tiempo depende de su propia física, así que compara mejor los vatios que el reloj.' : ''}</p>`;
+    if (calle) partes.push(linea(calle, '<i data-ic=montana></i>En la calle'));
+    if (rouvy) partes.push(linea(rouvy, '<i data-ic=casa></i>En Rouvy'));
+    el.innerHTML = `<p class="hint" style="margin-top:6px;"><i data-ic=repetir></i>Ya conoces este puerto (mismo perfil). ${partes.join(' ')}${rouvy && !calle ? ' En Rouvy el tiempo depende de su propia física, así que compara mejor los vatios que el reloj.' : ''}</p>`;
   } catch (err) {
     console.error('Gemelos de puerto:', err);
     el.innerHTML = '';
@@ -4437,8 +4636,8 @@ function mejorPotenciaEnTramo(tramo, duracionSeg) {
 }
 
 const CP_LABELS_DISCIPLINA = {
-  cycling: { emoji: '🚴', nombre: 'bici', nombrePlural: 'de bici', refCorta: 'FTP', refLarga: 'FTP (Functional Threshold Power)' },
-  running: { emoji: '🏃', nombre: 'running', nombrePlural: 'de running', refCorta: 'CP running', refLarga: 'potencia crítica de running' }
+  cycling: { emoji: '', nombre: 'bici', nombrePlural: 'de bici', refCorta: 'FTP', refLarga: 'FTP (Functional Threshold Power)' },
+  running: { emoji: '', nombre: 'running', nombrePlural: 'de running', refCorta: 'CP running', refLarga: 'potencia crítica de running' }
 };
 
 // entorno: null (todo) | 'interior' | 'exterior'. factorInterior: tu potencia
@@ -5361,11 +5560,11 @@ function textoRodilloCalleEstimacion(r) {
   if (!r.nRecordsRodillo) return '';
   const cuantos = `${r.nRecordsRodillo} de los ${r.nRecords} récords de tu curva de potencia son de rodillo`;
   if (rc && rc.aplicar) {
-    return `🏠→⛰️ ${cuantos}: se han pasado a su equivalente en la calle con tu diferencia medida (en rodillo rindes un ${Math.abs(rc.diferenciaPct)}% ${rc.diferenciaPct < 0 ? 'menos' : 'más'}).`;
+    return `<i data-ic=casa></i>→<i data-ic=montana></i>${cuantos}: se han pasado a su equivalente en la calle con tu diferencia medida (en rodillo rindes un ${Math.abs(rc.diferenciaPct)}% ${rc.diferenciaPct < 0 ? 'menos' : 'más'}).`;
   }
-  if (rc && rc.disponible && !rc.relevante) return `🏠 ${cuantos}; tu diferencia rodillo/calle es pequeña (${rc.diferenciaPct > 0 ? '+' : ''}${rc.diferenciaPct}%), así que se usan tal cual.`;
-  if (rc && rc.disponible) return `🏠 ${cuantos} y se usan tal cual: tu diferencia rodillo/calle (${rc.diferenciaPct > 0 ? '+' : ''}${rc.diferenciaPct}%) aún no es fiable${!rc.coherente ? ` (varía ${rc.dispersionPct} puntos según la duración)` : ' (fuera de lo razonable)'}.`;
-  return `🏠 ${cuantos} y se usan tal cual: no se ha podido medir tu diferencia rodillo/calle. ${rc?.motivo || ''}`;
+  if (rc && rc.disponible && !rc.relevante) return `<i data-ic=casa></i>${cuantos}; tu diferencia rodillo/calle es pequeña (${rc.diferenciaPct > 0 ? '+' : ''}${rc.diferenciaPct}%), así que se usan tal cual.`;
+  if (rc && rc.disponible) return `<i data-ic=casa></i>${cuantos} y se usan tal cual: tu diferencia rodillo/calle (${rc.diferenciaPct > 0 ? '+' : ''}${rc.diferenciaPct}%) aún no es fiable${!rc.coherente ? ` (varía ${rc.dispersionPct} puntos según la duración)` : ' (fuera de lo razonable)'}.`;
+  return `<i data-ic=casa></i>${cuantos} y se usan tal cual: no se ha podido medir tu diferencia rodillo/calle. ${rc?.motivo || ''}`;
 }
 
 function textoContextoPruebaFija(c) {
@@ -5373,7 +5572,7 @@ function textoContextoPruebaFija(c) {
   const sentido = c.delta <= -2 ? `ha bajado <b>${Math.abs(c.delta)} ppm</b>: es probable que hoy rindas algo más de lo que dice el modelo`
     : c.delta >= 2 ? `ha subido <b>${c.delta} ppm</b>: puede que hoy rindas algo menos (o que la última prueba pillara fatiga, calor o mal descanso)`
     : `está prácticamente igual (${c.delta > 0 ? '+' : ''}${c.delta} ppm, dentro del ruido normal)`;
-  return `🧪 Tu CP sale sobre todo de tu récord del ${c.fechaRecord}. Desde la prueba de ${PRUEBA_FIJA_W} W más cercana a esa fecha (${c.fechaRef}) hasta la última (${c.fechaUlt}), tu pulso ${sentido}. Es contexto, no entra en el cálculo: no hay forma fiable de convertir pulsaciones en vatios.${c.cadDistinta ? ' ⚠️ Las dos pruebas se hicieron a cadencias distintas, así que la comparación es menos fiable.' : ''}`;
+  return `<i data-ic=matraz></i>Tu CP sale sobre todo de tu récord del ${c.fechaRecord}. Desde la prueba de ${PRUEBA_FIJA_W} W más cercana a esa fecha (${c.fechaRef}) hasta la última (${c.fechaUlt}), tu pulso ${sentido}. Es contexto, no entra en el cálculo: no hay forma fiable de convertir pulsaciones en vatios.${c.cadDistinta ? ' <i data-ic=aviso></i>Las dos pruebas se hicieron a cadencias distintas, así que la comparación es menos fiable.' : ''}`;
 }
 
 // --- Orquestador: estima el tiempo real de un puerto concreto de la ruta ---
@@ -5966,7 +6165,7 @@ function renderAcwrRendimientoWidget() {
       <h3><i data-ic=objetivo></i>Zona de progreso (ACWR de rendimiento)</h3>
       <p class="hint">¿En qué rango de carga (ACWR) has estado justo antes de tus sesiones más eficientes? No es un umbral de seguridad — es un patrón de TU histórico, no una garantía de repetir el resultado.</p>
       <div class="stats-period" style="margin-top:8px;">
-        ${disciplinasDisponibles.map((d, i) => `<button class="stats-period-btn acwr-rend-disc-btn ${i === 0 ? 'active' : ''}" data-disc="${d}">${d === 'running' ? '🏃 Running' : '🚴 Bici'}</button>`).join('')}
+        ${disciplinasDisponibles.map((d, i) => `<button class="stats-period-btn acwr-rend-disc-btn ${i === 0 ? 'active' : ''}" data-disc="${d}">${d === 'running' ? '<i data-ic=correr></i>Running' : '<i data-ic=bici></i>Bici'}</button>`).join('')}
       </div>
       <button class="primary-btn acwr-rend-btn" style="margin-top:8px; width:auto;" data-disc="${disciplinasDisponibles[0]}">Calcular</button>
       <div class="acwr-rend-resultado"></div>
@@ -6145,7 +6344,7 @@ function renderSemanaQueFuncionaWidget() {
 
   el.innerHTML = `
     <div class="stats-period">
-      ${disciplinasDisponibles.map((d, i) => `<button class="stats-period-btn semana-func-disc-btn ${i === 0 ? 'active' : ''}" data-disc="${d}">${d === 'running' ? '🏃 Running' : '🚴 Bici'}</button>`).join('')}
+      ${disciplinasDisponibles.map((d, i) => `<button class="stats-period-btn semana-func-disc-btn ${i === 0 ? 'active' : ''}" data-disc="${d}">${d === 'running' ? '<i data-ic=correr></i>Running' : '<i data-ic=bici></i>Bici'}</button>`).join('')}
     </div>
     <button class="primary-btn semana-func-btn" style="margin-top:8px; width:auto;" data-disc="${disciplinasDisponibles[0]}">Calcular</button>
     <div class="semana-func-resultado"></div>
@@ -6580,7 +6779,7 @@ async function compararSesiones(idA, idB) {
     { etiqueta: 'Sensación térmica', a: sA.meteo?.sensacion_c != null ? sA.meteo.sensacion_c + '°C' : '—', b: sB.meteo?.sensacion_c != null ? sB.meteo.sensacion_c + '°C' : '—' },
     { etiqueta: 'Humedad', a: sA.meteo?.humedad_pct != null ? sA.meteo.humedad_pct + '%' : '—', b: sB.meteo?.humedad_pct != null ? sB.meteo.humedad_pct + '%' : '—' },
     { etiqueta: 'Viento neto (bici)', a: sA.meteo?.viento_rel ? (sA.meteo.viento_rel.neto_kmh > 0 ? '+' : '') + sA.meteo.viento_rel.neto_kmh + ' km/h' : '—', b: sB.meteo?.viento_rel ? (sB.meteo.viento_rel.neto_kmh > 0 ? '+' : '') + sB.meteo.viento_rel.neto_kmh + ' km/h' : '—' },
-    { etiqueta: '🦵 Dolor de rodilla', a: sA.rodilla.dolor_0_10 ?? '—', b: sB.rodilla.dolor_0_10 ?? '—', destacada: true }
+    { etiqueta: 'Dolor de rodilla', a: sA.rodilla.dolor_0_10 ?? '—', b: sB.rodilla.dolor_0_10 ?? '—', destacada: true }
   ];
 
   const radar = calcularRadarComparador(sA, sB, pmcA, pmcB, desacopleA, desacopleB, sesiones);
@@ -7448,8 +7647,8 @@ function renderTechoSesionWidget() {
       <h3><i data-ic=montana></i>Techo de sesión <span class="beta-tag">beta</span></h3>
       <p class="hint">En qué minuto empieza a romperse tu ritmo/potencia de forma sostenida en tus sesiones largas — complementa a Durability, que mide cuánto cae, no cuándo. Solo con sesiones ${lbl.nombrePlural} de ${minMin}+ min; en running el ritmo se corrige por pendiente para que una cuesta no cuente como ruptura falsa.</p>
       <div class="stats-period">
-        <button class="stats-period-btn ${techoSesionDisciplinaActual === 'cycling' ? 'active' : ''}" data-disciplina="cycling">🚴 Bici</button>
-        <button class="stats-period-btn ${techoSesionDisciplinaActual === 'running' ? 'active' : ''}" data-disciplina="running">🏃 Running</button>
+        <button class="stats-period-btn ${techoSesionDisciplinaActual === 'cycling' ? 'active' : ''}" data-disciplina="cycling"><i data-ic=bici></i>Bici</button>
+        <button class="stats-period-btn ${techoSesionDisciplinaActual === 'running' ? 'active' : ''}" data-disciplina="running"><i data-ic=correr></i>Running</button>
       </div>
       <button class="primary-btn" id="calcularTechoSesionBtn" style="margin-top:10px;">Calcular</button>
       <div id="techoSesionResultado" class="simulador-resultado"></div>
@@ -8014,7 +8213,7 @@ function categoriaDisciplina(tipo) {
   return 'otros';
 }
 function nombreCategoriaDisciplina(cat) {
-  return { running: '🏃 Running', cycling: '🚴 Bici', gym: '💪 Gym', otros: '⚙️ Otros' }[cat] || cat;
+  return { running: 'Running', cycling: 'Bici', gym: 'Gym', otros: 'Otros' }[cat] || cat;
 }
 function construirSeriesTssPorDisciplina(sesiones) {
   const porDia = { running: {}, cycling: {}, gym: {}, otros: {} };
@@ -8214,7 +8413,7 @@ function calcularFaseEntrenamiento(sesiones) {
   if (fechaCarreraStr) {
     const diasRestantes = Math.round((new Date(fechaCarreraStr + 'T00:00:00') - new Date(fechaLocalStr(new Date()) + 'T00:00:00')) / 86400000);
     if (diasRestantes >= 0 && diasRestantes <= TAPER_MAX_DIAS_SIMULACION) {
-      return { fase: 'taper', emoji: '🏁', nombre: 'Taper', detalle: `carrera en ${diasRestantes} día${diasRestantes === 1 ? '' : 's'}` };
+      return { fase: 'taper', emoji: '<i data-ic=bandera></i>', nombre: 'Taper', detalle: `carrera en ${diasRestantes} día${diasRestantes === 1 ? '' : 's'}` };
     }
   }
 
@@ -8222,7 +8421,7 @@ function calcularFaseEntrenamiento(sesiones) {
   const ordenadas = sesiones.slice().sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora));
   const ultima = ordenadas[0];
   if (ultima?.rodilla?.dolor_0_10 != null && ultima.rodilla.dolor_0_10 >= RIESGO_DOLOR_UMBRAL) {
-    return { fase: 'recuperacion', emoji: '🩹', nombre: 'Recuperación', detalle: 'dolor reciente' };
+    return { fase: 'recuperacion', emoji: '<i data-ic=cruz></i>', nombre: 'Recuperación', detalle: 'dolor reciente' };
   }
 
   // Construcción / pico / recuperación por tendencia de CTL (hoy vs. hace ~28 días)
@@ -8235,9 +8434,9 @@ function calcularFaseEntrenamiento(sesiones) {
 
   if (ctlHoy != null && ctlHace28d != null && ctlHace28d > 0) {
     const cambioRelativo = (ctlHoy - ctlHace28d) / ctlHace28d;
-    if (cambioRelativo >= 0.10) return { fase: 'construccion', emoji: '🏗️', nombre: 'Construcción', detalle: 'CTL subiendo' };
-    if (cambioRelativo <= -0.10) return { fase: 'recuperacion', emoji: '🩹', nombre: 'Recuperación', detalle: 'CTL bajando' };
-    return { fase: 'pico', emoji: '⛰️', nombre: 'Pico', detalle: 'forma estable' };
+    if (cambioRelativo >= 0.10) return { fase: 'construccion', emoji: '<i data-ic=sube></i>', nombre: 'Construcción', detalle: 'CTL subiendo' };
+    if (cambioRelativo <= -0.10) return { fase: 'recuperacion', emoji: '<i data-ic=cruz></i>', nombre: 'Recuperación', detalle: 'CTL bajando' };
+    return { fase: 'pico', emoji: '<i data-ic=montana></i>', nombre: 'Pico', detalle: 'forma estable' };
   }
 
   return null;
@@ -8915,8 +9114,8 @@ function predecirRiesgoHoy(sesiones) {
   return {
     disponible: true,
     probabilidades: [
-      { nombre: '🏃 Si haces running', prob: running },
-      { nombre: '🚴💪 Si haces bici o gym', prob: resto }
+      { nombre: 'Si haces running', prob: running },
+      { nombre: 'Si haces bici o gym', prob: resto }
     ],
     precision: info.precision,
     baseline: info.baseline,
@@ -9059,14 +9258,30 @@ function renderResumenSemanal() {
     : r.deltaTssPct < -5 ? `<span class="val warn">▼ ${r.deltaTssPct}%</span>`
     : `<span class="val" style="color:var(--text-dim);">≈ ${r.deltaTssPct > 0 ? '+' : ''}${r.deltaTssPct}%</span>`;
 
+  // Barras de TSS de los últimos 7 días (hoy a la derecha), de la misma
+  // serie diaria del PMC, que ya incluye los días sin sesión con TSS 0.
+  const serie7 = calcularPMC(sesiones).serie.slice(-7);
+  const max7 = Math.max(1, ...serie7.map(d => d.tss || 0));
+  const LETRAS_DIA = ['D', 'L', 'M', 'X', 'J', 'V', 'S'];
+  const barras7 = serie7.length ? `
+      <div class="sem-barras" role="img" aria-label="TSS de cada uno de los últimos 7 días">
+        ${serie7.map((d, i) => {
+          const v = d.tss || 0;
+          const esHoy = i === serie7.length - 1;
+          const h = v > 0 ? Math.max(6, Math.round(v / max7 * 64)) : 4;
+          return `<div class="sem-col${esHoy ? ' hoy' : ''}${v > 0 ? '' : ' vacio'}"><span class="sem-v">${v > 0 ? Math.round(v) : ''}</span><div class="sem-bar" style="height:${h}px"></div><span class="sem-d">${LETRAS_DIA[new Date(d.fecha + 'T00:00:00').getDay()]}</span></div>`;
+        }).join('')}
+      </div>` : '';
+
   el.innerHTML = `
     <div class="card resumen-semanal-card">
-      <h3><i data-ic=calendario></i>Esta semana</h3>
+      <h3><i data-ic=calendario></i>Últimos 7 días</h3>
+      ${barras7}
       <div class="pmc-grid">
         <div><span class="label">TSS (7d)</span><span class="val">${r.tssEstaSemana}</span>${tendenciaTss ? ` <span class="hint">vs. semana anterior ${tendenciaTss}</span>` : ''}</div>
         <div><span class="label">Sesiones</span><span class="val">${r.nSesionesSemana}</span></div>
         <div><span class="label">ACWR</span><span class="val ${r.acwrInfo.clase}">${r.acwr ?? '—'}</span></div>
-        <div><span class="label">Racha sin dolor</span><span class="val">🔥 ${r.racha ? r.racha.actual : '—'}${r.racha ? 'd' : ''}</span></div>
+        <div><span class="label">Racha sin dolor</span><span class="val"><i data-ic=llama></i>${r.racha ? r.racha.actual : '—'}${r.racha ? 'd' : ''}</span></div>
       </div>
       ${r.dolorMedioSemana != null ? `<p class="hint" style="margin-top:6px;">Dolor medio de la semana: ${r.dolorMedioSemana}/10</p>` : ''}
     </div>
@@ -9089,11 +9304,11 @@ function renderResumenSemanal() {
 // récord" se consume en silencio y el usuario nunca se entera.
 const LS_RECORDS_KEY = 'em_records_personales';
 const DEFINICION_RECORDS = [
-  { key: 'racha_sin_dolor', label: 'Racha sin dolor', unidad: 'días', emoji: '🔥' },
-  { key: 'ctl_pico', label: 'Pico de forma (CTL)', unidad: '', emoji: '📈' },
-  { key: 'tss_semanal_max', label: 'TSS semanal más alto', unidad: '', emoji: '💥' },
-  { key: 'distancia_running_max', label: 'Carrera más larga', unidad: 'km', emoji: '🏃' },
-  { key: 'distancia_cycling_max', label: 'Salida más larga en bici', unidad: 'km', emoji: '🚴' }
+  { key: 'racha_sin_dolor', label: 'Racha sin dolor', unidad: 'días', emoji: '<i data-ic=llama></i>' },
+  { key: 'ctl_pico', label: 'Pico de forma (CTL)', unidad: '', emoji: '<i data-ic=sube></i>' },
+  { key: 'tss_semanal_max', label: 'TSS semanal más alto', unidad: '', emoji: '<i data-ic=rayo></i>' },
+  { key: 'distancia_running_max', label: 'Carrera más larga', unidad: 'km', emoji: '<i data-ic=correr></i>' },
+  { key: 'distancia_cycling_max', label: 'Salida más larga en bici', unidad: 'km', emoji: '<i data-ic=bici></i>' }
 ];
 
 function cargarRecordsGuardados() {
@@ -9361,7 +9576,7 @@ function renderQueHacerHoyWidget() {
   const faseHtml = fase ? `<p class="hint fase-chip">${fase.emoji} Fase: ${fase.nombre} · ${fase.detalle}</p>` : '';
   const racha = sesiones.length ? calcularRachaSinDolor(sesiones) : null;
   const rachaHtml = racha
-    ? `<div class="racha-chip">🔥 ${racha.actual} ${racha.actual === 1 ? 'día' : 'días'} sin dolor relevante${racha.record > racha.actual ? ` · récord ${racha.record}` : ''}</div>`
+    ? `<div class="racha-chip"><i data-ic=llama></i>${racha.actual} ${racha.actual === 1 ? 'día' : 'días'} sin dolor relevante${racha.record > racha.actual ? ` · récord ${racha.record}` : ''}</div>`
     : '';
 
   if (!r.disponible) {
@@ -9370,13 +9585,13 @@ function renderQueHacerHoyWidget() {
   }
 
   const nivelMeta = {
-    descanso: { emoji: '🔴', texto: 'Descanso' },
-    ligero: { emoji: '🟡', texto: 'Sesión ligera' },
-    normal: { emoji: '🟢', texto: 'Entrena con normalidad' }
-  }[r.nivel] || { emoji: '⚪', texto: 'Sin recomendación' };
+    descanso: { emoji: '<span class="dot-ic" style="background:var(--red)"></span>', texto: 'Descanso' },
+    ligero: { emoji: '<span class="dot-ic" style="background:var(--amber)"></span>', texto: 'Sesión ligera' },
+    normal: { emoji: '<span class="dot-ic" style="background:var(--teal)"></span>', texto: 'Entrena con normalidad' }
+  }[r.nivel] || { emoji: '<span class="dot-ic" style="background:var(--text-dim)"></span>', texto: 'Sin recomendación' };
 
   const disciplinaHtml = r.nivel === 'descanso'
-    ? `<div class="qhh-disciplina">🛌 Descanso o movilidad muy suave (15–20 min)</div>`
+    ? `<div class="qhh-disciplina"><i data-ic=luna></i>Descanso o movilidad muy suave (15–20 min)</div>`
     : r.disciplina
       ? `<div class="qhh-disciplina">${nombreCategoriaDisciplina(r.disciplina.cat)}</div>`
       : `<p class="hint">Sin historial suficiente por disciplina todavía.</p>`;
@@ -9430,8 +9645,8 @@ function medianaDe(valores) {
 
 function nombreZona(zona) {
   const map = {
-    piernas: '🦵 Piernas', tren_superior: '💪 Tren sup.', full_body: '🔁 Full body',
-    running: '🏃 Running', bici: '🚴 Bici', descanso_activo: '🌿 Descanso activo'
+    piernas: 'Piernas', tren_superior: 'Tren sup.', full_body: 'Full body',
+    running: 'Running', bici: 'Bici', descanso_activo: 'Descanso activo'
   };
   return map[zona] || zona;
 }
@@ -9877,7 +10092,7 @@ function renderEstancamientoWidget() {
           <div><span class="label">CTL (carga)</span><span class="val ${claseCtl}">${r.ctlDeltaPct != null ? (r.ctlDeltaPct > 0 ? '+' : '') + r.ctlDeltaPct + '%' : '—'}</span></div>
         </div>
         <div style="margin-top:8px;">${filasHtml}</div>
-        ${r.estancado ? `<p class="hint" style="margin-top:8px; color:var(--amber);">⚠️ Tu carga ha subido pero ${r.indicadoresPlanos} de ${r.nIndicadores} indicador${r.nIndicadores === 1 ? '' : 'es'} de rendimiento ${r.indicadoresPlanos === 1 ? 'está' : 'están'} planos — puede que el volumen extra no se esté traduciendo en más rendimiento, o que necesites variar el tipo de estímulo.</p>` : `<p class="hint" style="margin-top:8px;">Sin señal de estancamiento por ahora — tu carga y tus indicadores se mueven de forma razonable.</p>`}
+        ${r.estancado ? `<p class="hint" style="margin-top:8px; color:var(--amber);"><i data-ic=aviso></i>Tu carga ha subido pero ${r.indicadoresPlanos} de ${r.nIndicadores} indicador${r.nIndicadores === 1 ? '' : 'es'} de rendimiento ${r.indicadoresPlanos === 1 ? 'está' : 'están'} planos — puede que el volumen extra no se esté traduciendo en más rendimiento, o que necesites variar el tipo de estímulo.</p>` : `<p class="hint" style="margin-top:8px;">Sin señal de estancamiento por ahora — tu carga y tus indicadores se mueven de forma razonable.</p>`}
       </div>
     `;
   });
@@ -11296,7 +11511,7 @@ function htmlMonotoniaHoy(sesiones) {
   if (a.monotonia == null) texto = 'Monotonía —';
   else texto = `Monotonía <b>${String(a.monotonia).replace('.', ',')}</b> · Strain <b>${a.strain}</b>`;
   let nota;
-  if (r.estado === 'alto') nota = `⚠️ Strain en tu 10 % más alto del año (≥ ${r.p90}): semana cargada y sin días fáciles.`;
+  if (r.estado === 'alto') nota = `<i data-ic=aviso></i>Strain en tu 10 % más alto del año (≥ ${r.p90}): semana cargada y sin días fáciles.`;
   else if (r.estado === 'sin_ref') nota = `Sin referencia propia todavía (${r.nRef} de ${STRAIN_SEMANAS_REF_MIN} semanas con carga).`;
   else nota = `Tu aviso salta a partir de ${r.p90}${r.medianaMono != null ? ` · tu monotonía habitual ${String(r.medianaMono).replace('.', ',')}` : ''}.`;
   return `<div class="monotonia-linea ${clase}">
@@ -11716,10 +11931,10 @@ let sesionIdParaBalance = null;
 let sesionIdParaEpoc = null;
 
 function iconoTipo(tipo) {
-  if (tipo === 'cycling') return '🚴';
-  if (tipo === 'running') return '🏃';
-  if (tipo === 'training' || tipo === 'fitness_equipment' || tipo === 'strength_training') return '💪';
-  return '⚙️';
+  if (tipo === 'cycling') return '<i data-ic=bici></i>';
+  if (tipo === 'running') return '<i data-ic=correr></i>';
+  if (tipo === 'training' || tipo === 'fitness_equipment' || tipo === 'strength_training') return '<i data-ic=pesa></i>';
+  return '<i data-ic=ajustes></i>';
 }
 
 function nombreTipo(tipo) {
@@ -11730,7 +11945,20 @@ function nombreTipo(tipo) {
   return map[tipo] || tipo;
 }
 
+const TITULOS_TAB = { debrief: 'Hoy', registro: 'Registro', rutas: 'Rutas', estadisticas: 'Stats', ajustes: 'Ajustes', wrapped: 'Wrapped' };
+function pintarCabecera(tab) {
+  const t = document.getElementById('headerTitulo');
+  if (t) t.textContent = TITULOS_TAB[tab] || 'Wattly';
+  const f = document.getElementById('headerFecha');
+  if (f) {
+    const hoy = new Date();
+    const dia = hoy.toLocaleDateString('es-ES', { weekday: 'short' }).replace('.', '');
+    const mes = hoy.toLocaleDateString('es-ES', { month: 'short' }).replace('.', '');
+    f.textContent = `${dia} · ${hoy.getDate()} ${mes}`.toUpperCase();
+  }
+}
 function cambiarTab(tab) {
+  pintarCabecera(tab);
   const cambia = !document.querySelector(`.tab-btn.active[data-tab="${tab}"]`);
   if (cambia) window.scrollTo(0, 0); // cada pestaña empieza arriba
   document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
@@ -11740,11 +11968,13 @@ function cambiarTab(tab) {
 document.querySelectorAll('.tab-btn').forEach(btn => {
   btn.addEventListener('click', () => cambiarTab(btn.dataset.tab));
 });
+pintarCabecera('debrief');
 
 // Wrapped ya no es pestaña: se abre desde el final de Stats. La pestaña
 // Stats sigue marcada mientras está abierto, porque es de donde vienes.
 function abrirWrapped() {
   cambiarTab('estadisticas');
+  pintarCabecera('wrapped');
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-wrapped'));
   window.scrollTo(0, 0);
 }
@@ -11782,8 +12012,8 @@ async function avisarSiTramoNotable(tramo) {
       avisoEl.className = n.tipo === 'mejor' ? 'sensor-warn-tag positivo' : 'sensor-warn-tag';
       avisoEl.style.cssText = 'display:block; margin-top:6px; margin-left:0; white-space:normal; line-height:1.4;';
       avisoEl.innerHTML = n.tipo === 'mejor'
-        ? `🚀 En "${tramo.nombre}", fuiste notablemente más rápido ${rango} frente a tus salidas anteriores ahí.`
-        : `⚠️ En "${tramo.nombre}", fuiste notablemente más lento ${rango} frente a tus salidas anteriores ahí.`;
+        ? `<i data-ic=rayo></i>En "${tramo.nombre}", fuiste notablemente más rápido ${rango} frente a tus salidas anteriores ahí.`
+        : `<i data-ic=aviso></i>En "${tramo.nombre}", fuiste notablemente más lento ${rango} frente a tus salidas anteriores ahí.`;
       ancla.insertAdjacentElement('afterend', avisoEl);
       ancla = avisoEl;
     });
@@ -11827,13 +12057,13 @@ document.getElementById('fileInput').addEventListener('change', (e) => {
         document.getElementById('nameModal').style.display = 'flex';
         renderSesiones(); renderTramos(); renderForma(); renderEstadisticas(); renderZapatillas(); renderHeaderRio();
       } else {
-        statusEl.textContent = `Guardada · ${nombreTipo(sesionMeta.tipo)}${sesionMeta.es_virtual ? ' · 🏠 Rouvy' + (sesionMeta.ruta_virtual ? ` (${sesionMeta.ruta_virtual})` : '') : sesionMeta.es_interior ? ' · 🏠 Interior' : track.length ? '' : ' (sin GPS)'}`;
+        statusEl.textContent = `Guardada · ${nombreTipo(sesionMeta.tipo)}${sesionMeta.es_virtual ? ' · Rouvy' + (sesionMeta.ruta_virtual ? ` (${sesionMeta.ruta_virtual})` : '') : sesionMeta.es_interior ? ' · Interior' : track.length ? '' : ' (sin GPS)'}`;
         statusEl.className = 'status ok';
         renderSesiones(); renderTramos(); renderForma(); renderEstadisticas(); renderZapatillas(); renderHeaderRio();
         abrirRegistroModal(sesionMeta.id);
       }
       if (posibleDuplicado) {
-        statusEl.textContent += ` · ⚠️ Ojo: ya tenías una sesión de ${nombreTipo(posibleDuplicado.tipo)} el ${posibleDuplicado.fecha} a las ${posibleDuplicado.hora}. Si es la misma, borra una para no contar la carga dos veces.`;
+        statusEl.textContent += ` · Ojo: ya tenías una sesión de ${nombreTipo(posibleDuplicado.tipo)} el ${posibleDuplicado.fecha} a las ${posibleDuplicado.hora}. Si es la misma, borra una para no contar la carga dos veces.`;
         statusEl.className = 'status err';
       }
 
@@ -12130,9 +12360,9 @@ function generarSvgRioCabecera() {
     return `<svg class="header-river" viewBox="0 0 400 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0,5 L400,5" stroke="var(--line)" stroke-width="1" fill="none"/></svg>`;
   }
   const config = {
-    running: { color: '#4C8C82', d: 'M0,5 C40,1 80,9 120,4 C160,0 200,8 240,3 C280,0 320,7 360,3 C380,1 390,4 400,3' },
-    cycling: { color: '#D6A354', d: 'M0,7 C40,3 80,10 120,6 C160,2 200,9 240,5 C280,2 320,8 360,4 C380,2 390,6 400,5' },
-    gym: { color: '#C1483E', d: 'M0,3 C40,6 80,1 120,5 C160,8 200,2 240,6 C280,9 320,3 360,6 C380,8 390,5 400,6' }
+    running: { color: '#6CC3B4', d: 'M0,5 C40,1 80,9 120,4 C160,0 200,8 240,3 C280,0 320,7 360,3 C380,1 390,4 400,3' },
+    cycling: { color: '#E0B060', d: 'M0,7 C40,3 80,10 120,6 C160,2 200,9 240,5 C280,2 320,8 360,4 C380,2 390,6 400,5' },
+    gym: { color: '#D45A4F', d: 'M0,3 C40,6 80,1 120,5 C160,8 200,2 240,6 C280,9 320,3 360,6 C380,8 390,5 400,6' }
   };
   const paths = ['gym', 'cycling', 'running'] // orden de dibujo: running queda siempre más visible arriba
     .filter(cat => p[cat] > 0.02)
@@ -12178,7 +12408,7 @@ function renderSesiones() {
   el.innerHTML = sesiones.map(s => {
     const rm = s.registro_manual, rod = s.rodilla;
     const tieneRegistro = rm.rpe != null || rm.sensacion || rm.zona_trabajada;
-    const sensacionIcono = { buena: '😌', regular: '😐', mala: '😩' }[rm.sensacion] || '';
+    const sensacionIcono = { buena: 'Sensación buena · ', regular: 'Sensación regular · ', mala: 'Sensación mala · ' }[rm.sensacion] || '';
     const tssInfo = tssEfectivo(s);
     const tssHtml = tssInfo.valor == null
       ? '—'
@@ -12225,11 +12455,11 @@ function renderSesiones() {
       ${s.prueba_fija ? `<div class="tramo-tag"><i data-ic=matraz></i>Prueba fija ${s.prueba_fija.vatios_objetivo} W · FC ${s.prueba_fija.fc_media} · deriva ${s.prueba_fija.deriva_ppm != null ? (s.prueba_fija.deriva_ppm > 0 ? '+' : '') + s.prueba_fija.deriva_ppm : '—'} ppm</div>` : ''}
       ${s.tramo_id ? `<div class="tramo-tag"><i data-ic=pin></i>${(loadTramos().find(t => t.id === s.tramo_id) || {}).nombre || 'tramo'}</div>` : ''}
       ${tieneRegistro
-        ? `<div class="registro-tag">${sensacionIcono} ${rm.zona_trabajada || ''} ${rm.rpe != null ? '· RPE ' + rm.rpe : ''}${rm.carga_articular ? ' · 🦴 ' + rm.carga_articular : ''}${rod.dolor_0_10 ? ' · 🦵 ' + rod.dolor_0_10 + '/10' : ''}</div>`
+        ? `<div class="registro-tag">${sensacionIcono} ${rm.zona_trabajada || ''} ${rm.rpe != null ? '· RPE ' + rm.rpe : ''}${rm.carga_articular ? ' · <i data-ic=rodilla></i>' + rm.carga_articular : ''}${rod.dolor_0_10 ? ' · <i data-ic=rodilla></i>' + rod.dolor_0_10 + '/10' : ''}</div>`
         : `<div class="registro-tag pendiente">Sin registro manual — toca ✎ para añadirlo</div>`}
       <div class="sess-expand-hint"><span class="sess-expand-arrow">▾</span> detalles</div>
       <div class="sess-detail">
-        ${s.tiene_track ? `<div class="mini-mapa-wrap" data-cargado="0"><p class="hint">${s.es_interior ? '🏠 Sesión de interior — toca para ver desacople/espejo (no hay mapa, sin GPS)' : 'Toca para cargar el mapa del recorrido…'}</p></div>` : ''}
+        ${s.tiene_track ? `<div class="mini-mapa-wrap" data-cargado="0"><p class="hint">${s.es_interior ? '<i data-ic=casa></i>Sesión de interior — toca para ver desacople/espejo (no hay mapa, sin GPS)' : 'Toca para cargar el mapa del recorrido…'}</p></div>` : ''}
         ${s.tiene_track ? `<div class="sg-wrap"></div><div class="zonas-sesion-wrap"></div>` : ''}
         ${s.tiene_track && categoriaDisciplina(s.tipo) === 'running' ? `<div class="desacople-wrap"></div>` : ''}
         ${s.tiene_track && categoriaDisciplina(s.tipo) === 'running' ? `<div class="forma-wrap"></div>` : ''}
@@ -12248,9 +12478,9 @@ function renderSesiones() {
           <div>Track GPS <b>${s.es_interior ? 'No (interior)' : s.tiene_track ? 'Sí' : 'No'}</b></div>
         </div>
         ${detalleVientoHtml(s)}
-        ${rm.nota_libre ? `<p class="hint" style="margin-top:8px;">📝 ${rm.nota_libre}</p>` : ''}
-        ${rod.nota_rodilla ? `<p class="hint" style="margin-top:4px;">🦵 ${rod.nota_rodilla}</p>` : ''}
-        ${s.datos_suunto.balance_izq_pct != null ? `<p class="hint" style="margin-top:4px;">⚖️ Balance apoyo: ${s.datos_suunto.balance_izq_pct.toFixed(1)}% / ${s.datos_suunto.balance_dcha_pct.toFixed(1)}%</p>` : ''}
+        ${rm.nota_libre ? `<p class="hint" style="margin-top:8px;"><i data-ic=lapiz></i>${rm.nota_libre}</p>` : ''}
+        ${rod.nota_rodilla ? `<p class="hint" style="margin-top:4px;"><i data-ic=rodilla></i>${rod.nota_rodilla}</p>` : ''}
+        ${s.datos_suunto.balance_izq_pct != null ? `<p class="hint" style="margin-top:4px;"><i data-ic=balanza></i>Balance apoyo: ${s.datos_suunto.balance_izq_pct.toFixed(1)}% / ${s.datos_suunto.balance_dcha_pct.toFixed(1)}%</p>` : ''}
       </div>
     </div>`;
   }).join('') + (todas.length > sesiones.length
@@ -12276,7 +12506,7 @@ function renderSesiones() {
         const svg = generarMiniMapaSvg(puntos);
         const sesMapa = loadSesionesMeta().find(x => x.id === card.dataset.id);
         mapaEl.innerHTML = svg || (sesMapa?.es_interior
-          ? `<p class="hint">🏠 Sesión de interior${sesMapa.es_virtual ? ' (Rouvy: la ruta es virtual, no se dibuja)' : ''} — sin mapa.</p>`
+          ? `<p class="hint"><i data-ic=casa></i>Sesión de interior${sesMapa.es_virtual ? ' (Rouvy: la ruta es virtual, no se dibuja)' : ''} — sin mapa.</p>`
           : '<p class="hint">Este track no tiene coordenadas suficientes para dibujarlo.</p>');
 
         // Gráfico de la sesión y zonas. Las sesiones de antes de esta versión
@@ -12302,9 +12532,9 @@ function renderSesiones() {
             const origenUmbral = umb.personal ? ` <span style="opacity:.7">(por encima de tu umbral de ${umb.moderado}°C)</span>` : '';
             let avisoCalor = '';
             if (temp != null && temp >= umb.alto) {
-              avisoCalor = `<p class="hint" style="margin-top:6px;">🌡️ ${temp}°C ${fuenteTxt}${origenUmbral} — con calor así, parte de este desacople es normal (estrés térmico, no necesariamente pérdida de forma). Tómalo con cautela.</p>`;
+              avisoCalor = `<p class="hint" style="margin-top:6px;"><i data-ic=termometro></i>${temp}°C ${fuenteTxt}${origenUmbral} — con calor así, parte de este desacople es normal (estrés térmico, no necesariamente pérdida de forma). Tómalo con cautela.</p>`;
             } else if (temp != null && temp >= umb.moderado) {
-              avisoCalor = `<p class="hint" style="margin-top:6px;">🌡️ ${temp}°C ${fuenteTxt}${origenUmbral} — algo de calor; puede estar inflando ligeramente este número.</p>`;
+              avisoCalor = `<p class="hint" style="margin-top:6px;"><i data-ic=termometro></i>${temp}°C ${fuenteTxt}${origenUmbral} — algo de calor; puede estar inflando ligeramente este número.</p>`;
             }
             desacopleEl.innerHTML = `<div class="desacople-card ${claseDesacople(d.desacople_pct)}">
                  <span class="desacople-label"><i data-ic=rayo></i>Desacople cardíaco (potencia/FC)</span>
@@ -12312,14 +12542,14 @@ function renderSesiones() {
                  <span class="hint">1ª mitad: ${d.pw1}W / ${d.hr1}ppm · 2ª mitad: ${d.pw2}W / ${d.hr2}ppm (${d.duracion_min} min)</span>
                </div>${avisoCalor}`;
           } else {
-            desacopleEl.innerHTML = `<p class="hint">⚡ ${d.motivo}</p>`;
+            desacopleEl.innerHTML = `<p class="hint"><i data-ic=rayo></i>${d.motivo}</p>`;
           }
         }
 
         if (formaEl) {
           const f = calcularRupturaForma(trackData?.points);
           if (!f.disponible) {
-            formaEl.innerHTML = `<p class="hint">🦵 ${f.motivo}</p>`;
+            formaEl.innerHTML = `<p class="hint"><i data-ic=rodilla></i>${f.motivo}</p>`;
           } else if (!f.rupturaDetectada) {
             formaEl.innerHTML = `<div class="desacople-card forma-card up">
                  <span class="desacople-label"><i data-ic=rodilla></i>Ruptura de forma</span>
@@ -12361,7 +12591,7 @@ function renderSesiones() {
                 <select class="ruta-pred-peso">${opcionesPeso}</select>
                 <select class="ruta-pred-bici">${opcionesBici}</select>
               </div>
-              <button class="primary-btn ruta-pred-btn" style="width:auto; margin-top:6px;">📍 Coincide con "${rutaCoincidente.nombre}" — ${puedeAutocalcular ? 'Recalcular' : 'Comparar'} predicción vs. realidad</button>
+              <button class="primary-btn ruta-pred-btn" style="width:auto; margin-top:6px;"><i data-ic=pin></i>Coincide con "${rutaCoincidente.nombre}" — ${puedeAutocalcular ? 'Recalcular' : 'Comparar'} predicción vs. realidad</button>
               <div class="ruta-pred-resultado"></div>
             `;
 
@@ -12414,7 +12644,7 @@ function renderSesiones() {
                 console.error(err);
                 resEl.innerHTML = `<p class="hint" style="color:var(--red);">Error: ${err.message}</p>`;
               } finally {
-                btn.disabled = false; btn.textContent = `📍 Coincide con "${rutaCoincidente.nombre}" — Recalcular predicción vs. realidad`;
+                btn.disabled = false; btn.innerHTML = `<i data-ic=pin></i>Coincide con "${rutaCoincidente.nombre}" — Recalcular predicción vs. realidad`;
               }
             };
 
@@ -12490,7 +12720,7 @@ async function renderTramos() {
     const filasHtml = filas.map(f => {
       const esMejor = mejorMarca && f.sesionId === mejorMarca.sesionId;
       return `<tr${esMejor ? ' class="fila-record"' : ''}>
-        <td>${esMejor ? '🏆 ' : ''}${f.fecha}</td>
+        <td>${esMejor ? '<i data-ic=trofeo></i>' : ''}${f.fecha}</td>
         <td>${f.duracionMin != null ? formatoMinutos(f.duracionMin) : '—'}</td>
         <td>${f.np ?? '—'}</td>
         <td>${f.fc ?? '—'}</td>
@@ -12500,8 +12730,8 @@ async function renderTramos() {
 
     const mejorMarcaHtml = mejorMarca ? `
       <p class="hint mejor-marca-linea ${mejorMarca.esNueva ? 'nueva' : ''}" style="margin-top:8px;">
-        🏆 Mejor marca: ${formatoMinutos(mejorMarca.duracionMin)} (${formatoRitmo(mejorMarca.ritmo)}) · ${mejorMarca.fecha}
-        ${mejorMarca.esNueva ? ' — ¡nueva marca en tu última salida! 🎉' : ''}
+        <i data-ic=trofeo></i>Mejor marca: ${formatoMinutos(mejorMarca.duracionMin)} (${formatoRitmo(mejorMarca.ritmo)}) · ${mejorMarca.fecha}
+        ${mejorMarca.esNueva ? ' — ¡nueva marca en tu última salida! <i data-ic=destello></i>' : ''}
       </p>
       ${notaVientoMejorMarca(mejorMarca, sesionesDelTramo)}
     ` : '';
@@ -12526,7 +12756,7 @@ async function renderTramos() {
         }
       });
       if (comparaciones.length) {
-        comparativaHtml = `<p class="hint" style="margin-top:8px;">📊 Última salida vs. tu media en esta ruta (${historicas.length} anteriores): ${comparaciones.join(' · ')}</p>`;
+        comparativaHtml = `<p class="hint" style="margin-top:8px;"><i data-ic=barras></i>Última salida vs. tu media en esta ruta (${historicas.length} anteriores): ${comparaciones.join(' · ')}</p>`;
       }
     }
 
@@ -12535,8 +12765,8 @@ async function renderTramos() {
         <h3><i data-ic=pin></i>${tramo.nombre}</h3>
         <p class="hint">${sesionesDelTramo.length} salida(s) · ${(tramo.distanciaTotal / 1000).toFixed(1)} km</p>
         <div class="mini-mapa-wrap" id="mapa-${tramo.id}">${tramo.huella ? generarMiniMapaSvg(tramo.huella, { alto: 100 }) : ''}</div>
-        ${sesionesDelTramo.length >= MAPA_CALOR_MIN_SALIDAS ? `<button class="primary-btn tramo-calor-btn" data-tramo-id="${tramo.id}" style="margin-top:8px; width:auto;">🔥 Ver mapa de rendimiento</button><p class="hint tramo-calor-estado" data-tramo-id="${tramo.id}" style="margin-top:4px;"></p>` : ''}
-        ${sesionesDelTramo.length >= MAPA_CALOR_MIN_SALIDAS ? `<button class="primary-btn tramo-debil-btn" data-tramo-id="${tramo.id}" style="margin-top:6px; width:auto;">🧭 Buscar punto débil crónico</button><p class="hint tramo-debil-estado" data-tramo-id="${tramo.id}" style="margin-top:4px;"></p>` : ''}
+        ${sesionesDelTramo.length >= MAPA_CALOR_MIN_SALIDAS ? `<button class="primary-btn tramo-calor-btn" data-tramo-id="${tramo.id}" style="margin-top:8px; width:auto;"><i data-ic=llama></i>Ver mapa de rendimiento</button><p class="hint tramo-calor-estado" data-tramo-id="${tramo.id}" style="margin-top:4px;"></p>` : ''}
+        ${sesionesDelTramo.length >= MAPA_CALOR_MIN_SALIDAS ? `<button class="primary-btn tramo-debil-btn" data-tramo-id="${tramo.id}" style="margin-top:6px; width:auto;"><i data-ic=radar></i>Buscar punto débil crónico</button><p class="hint tramo-debil-estado" data-tramo-id="${tramo.id}" style="margin-top:4px;"></p>` : ''}
         ${mejorMarcaHtml}
         ${comparativaHtml}
         <table>
@@ -12568,7 +12798,7 @@ async function renderTramos() {
         } else {
           const colores = coloresPorRendimiento(mapaCalor);
           mapaEl.innerHTML = generarMiniMapaSvg(mapaCalor.trackReferencia, { alto: 100, coloresSegmento: colores });
-          estadoEl.innerHTML = `Basado en ${mapaCalor.nSalidas} salidas · trazado de tu sesión más reciente (${mapaCalor.sesionReferenciaFecha}) coloreado según cómo fue ahí frente a tu propia mediana en ese punto — <span style="color:var(--teal)">verde</span> mejor de lo habitual, <span style="color:var(--red)">rojo</span> peor, ámbar dentro de lo normal.<br><button class="link-btn mapa-calor-zoom-btn" type="button" style="margin-top:6px;">🔍 Ver en grande</button>`;
+          estadoEl.innerHTML = `Basado en ${mapaCalor.nSalidas} salidas · trazado de tu sesión más reciente (${mapaCalor.sesionReferenciaFecha}) coloreado según cómo fue ahí frente a tu propia mediana en ese punto — <span style="color:var(--teal)">verde</span> mejor de lo habitual, <span style="color:var(--red)">rojo</span> peor, ámbar dentro de lo normal.<br><button class="link-btn mapa-calor-zoom-btn" type="button" style="margin-top:6px;"><i data-ic=lupa></i>Ver en grande</button>`;
           const zoomBtn = estadoEl.querySelector('.mapa-calor-zoom-btn');
           zoomBtn.addEventListener('click', () => {
             const modal = document.getElementById('mapaCalorModal');
@@ -12581,7 +12811,7 @@ async function renderTramos() {
         console.error(err);
         estadoEl.textContent = 'Error calculando el mapa: ' + err.message;
       } finally {
-        btn.disabled = false; btn.textContent = '🔥 Ver mapa de rendimiento';
+        btn.disabled = false; btn.innerHTML = '<i data-ic=llama></i>Ver mapa de rendimiento';
       }
     });
   });
@@ -12608,13 +12838,13 @@ async function renderTramos() {
           const rango = resultado.kmInicio != null
             ? `entre el km ${resultado.kmInicio} y el km ${resultado.kmFin} (${resultado.pctInicio}%-${resultado.pctFin}% del recorrido)`
             : `entre el ${resultado.pctInicio}% y el ${resultado.pctFin}% del recorrido`;
-          estadoEl.innerHTML = `📍 <strong>Punto débil recurrente:</strong> ${rango} has rendido notablemente por debajo de tu nivel general de esos días en ${resultado.nRojo} de ${resultado.nConDato} salidas ahí — no explicado por lo duro que sea el tramo, ni por si esos días fueron buenos o malos en general.`;
+          estadoEl.innerHTML = `<i data-ic=pin></i><strong>Punto débil recurrente:</strong> ${rango} has rendido notablemente por debajo de tu nivel general de esos días en ${resultado.nRojo} de ${resultado.nConDato} salidas ahí — no explicado por lo duro que sea el tramo, ni por si esos días fueron buenos o malos en general.`;
         }
       } catch (err) {
         console.error(err);
         estadoEl.textContent = 'Error calculando el punto débil: ' + err.message;
       } finally {
-        btn.disabled = false; btn.textContent = '🧭 Buscar punto débil crónico';
+        btn.disabled = false; btn.innerHTML = '<i data-ic=radar></i>Buscar punto débil crónico';
       }
     });
   });
@@ -12650,7 +12880,7 @@ function renderObjetivoPronostico() {
   if (!el) return;
   const obj = objetivoDesdeCarrera();
   el.textContent = obj
-    ? `🎯 Objetivo: ${obj}. Se cambia en la tarjeta Carrera objetivo.`
+    ? `Objetivo: ${obj}. Se cambia en la tarjeta Carrera objetivo.`
     : 'Sin carrera objetivo futura: el pronóstico proyecta las próximas 1-2 semanas. Puedes fijar una en la tarjeta Carrera objetivo.';
 }
 renderObjetivoPronostico();
@@ -12787,10 +13017,10 @@ document.getElementById('generarBtn').addEventListener('click', async () => {
     const texto = await generarDebrief(modoActual, objetivo, criticoActivo);
     outEl.innerHTML = `
       <div class="ai-tag ${modoActual === 'pronostico' ? 'forecast' : 'analyst'}">
-        <span class="bar"></span> ${modoActual === 'pronostico' ? 'PRONÓSTICO' : 'ANÁLISIS'}${criticoActivo ? ' · 🔴 CRÍTICO' : ''}
+        <span class="bar"></span> ${modoActual === 'pronostico' ? 'PRONÓSTICO' : 'ANÁLISIS'}${criticoActivo ? ' · <span class="dot-ic" style="background:var(--red)"></span>CRÍTICO' : ''}
       </div>
       <p>${texto.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>
-      <button class="copy-btn" id="copyDebriefBtn">📋 Copiar</button>
+      <button class="copy-btn" id="copyDebriefBtn"><i data-ic=portapapeles></i>Copiar</button>
     `;
     outEl.style.display = 'block';
     statusEl.textContent = '';
@@ -12823,10 +13053,10 @@ document.getElementById('generarSemanalBtn').addEventListener('click', async () 
     const texto = await generarDebriefSemanal(criticoActivo);
     outEl.innerHTML = `
       <div class="ai-tag weekly">
-        <span class="bar"></span> 🗓️ RESUMEN SEMANAL${criticoActivo ? ' · 🔴 CRÍTICO' : ''}
+        <span class="bar"></span> <i data-ic=calendario></i>RESUMEN SEMANAL${criticoActivo ? ' · <span class="dot-ic" style="background:var(--red)"></span>CRÍTICO' : ''}
       </div>
       <p>${texto.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>
-      <button class="copy-btn" id="copyDebriefSemanalBtn">📋 Copiar</button>
+      <button class="copy-btn" id="copyDebriefSemanalBtn"><i data-ic=portapapeles></i>Copiar</button>
     `;
     outEl.style.display = 'block';
     statusEl.textContent = '';
@@ -12875,16 +13105,16 @@ function renderHistorialDebriefs() {
     <div class="debrief-hist-item" data-id="${d.id}">
       <div class="debrief-hist-top">
         <div class="debrief-hist-badges">
-          <span class="debrief-hist-badge ${d.modo === 'pronostico' ? 'forecast' : d.modo === 'semanal' ? 'weekly' : 'analyst'}">${d.modo === 'pronostico' ? 'Pronóstico' : d.modo === 'semanal' ? '🗓️ Semanal' : 'Análisis'}</span>
-          ${d.critico ? `<span class="debrief-hist-badge critico">🔴 Crítico</span>` : ''}
+          <span class="debrief-hist-badge ${d.modo === 'pronostico' ? 'forecast' : d.modo === 'semanal' ? 'weekly' : 'analyst'}">${d.modo === 'pronostico' ? 'Pronóstico' : d.modo === 'semanal' ? '<i data-ic=calendario></i>Semanal' : 'Análisis'}</span>
+          ${d.critico ? `<span class="debrief-hist-badge critico"><span class="dot-ic" style="background:var(--red)"></span>Crítico</span>` : ''}
         </div>
         <span class="debrief-hist-meta">${fechaCorta} · ${horaCorta}</span>
         <button class="debrief-hist-del" data-id="${d.id}" title="Borrar">✕</button>
       </div>
-      ${d.objetivo ? `<div class="hint" style="margin-top:6px;">🎯 ${d.objetivo}</div>` : ''}
+      ${d.objetivo ? `<div class="hint" style="margin-top:6px;"><i data-ic=objetivo></i>${d.objetivo}</div>` : ''}
       <div class="debrief-hist-body">
         <p>${d.texto.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p>
-        <button class="copy-btn hist-copy-btn" data-id="${d.id}">📋 Copiar</button>
+        <button class="copy-btn hist-copy-btn" data-id="${d.id}"><i data-ic=portapapeles></i>Copiar</button>
       </div>
     </div>`;
   }).join('');
@@ -13057,7 +13287,7 @@ function renderChequeoFtp() {
   else {
     const est = `tu FTP estimado es <b>${r.estimado.valor} W</b> (${r.estimado.via === '20 min' ? '95' : '93'} % de tus ${r.estimado.base} W en ${r.estimado.via} del ${formatoFechaCorta(r.estimado.fecha)})`;
     if (r.estado === 'ok') html = `<p class="hint" style="color:var(--teal);">✓ ${_mayus(textoDispositivoFtp(r.dispositivo))} y ${est}: están de acuerdo (${r.deltaPct > 0 ? '+' : ''}${String(r.deltaPct).replace('.', ',')} %).</p>`;
-    else if (r.estado === 'bajo') html = `<p class="hint" style="color:var(--amber);">⚠️ ${_mayus(textoDispositivoFtp(r.dispositivo))}, pero ${est}. Con un FTP un ${String(r.deltaPct).replace('.', ',')} % bajo, tu TSS de bici sale un ~${r.errorTssPct} % alto, y con él tu CTL y tu fatiga. Actualiza el FTP en el Garmin (y en Rouvy si lo usas).</p>`;
+    else if (r.estado === 'bajo') html = `<p class="hint" style="color:var(--amber);"><i data-ic=aviso></i>${_mayus(textoDispositivoFtp(r.dispositivo))}, pero ${est}. Con un FTP un ${String(r.deltaPct).replace('.', ',')} % bajo, tu TSS de bici sale un ~${r.errorTssPct} % alto, y con él tu CTL y tu fatiga. Actualiza el FTP en el Garmin (y en Rouvy si lo usas).</p>`;
     else html = `<p class="hint">${_mayus(textoDispositivoFtp(r.dispositivo))} y ${est}, un ${String(Math.abs(r.deltaPct)).replace('.', ',')} % menos. Puede que simplemente no hayas apretado 20 min a tope en estos ${FTPCHK_VENTANA_DIAS} días; si lo has hecho, el FTP del aparato estaría alto y tu TSS de bici saldría bajo.</p>`;
   }
   el.innerHTML = html ? `<div class="ftp-chequeo">${html}</div>` : '';
@@ -13077,7 +13307,7 @@ function renderAvisoFtp() {
   const r = calcularChequeoFtp(loadSesionesMeta());
   if (r.estado !== 'bajo') { el.innerHTML = ''; return; }
   el.innerHTML = `<div class="aviso-backup aviso-ftp">
-      <span>🚴 El FTP de tu aparato (${r.dispositivo.valor} W) está por debajo del que has demostrado (${r.estimado.valor} W): tu TSS de bici sale un ~${r.errorTssPct} % alto. Actualízalo en el Garmin.</span>
+      <span><i data-ic=bici></i>El FTP de tu aparato (${r.dispositivo.valor} W) está por debajo del que has demostrado (${r.estimado.valor} W): tu TSS de bici sale un ~${r.errorTssPct} % alto. Actualízalo en el Garmin.</span>
       <button class="link-btn" type="button" id="avisoFtpBtn">Ver</button>
     </div>`;
   document.getElementById('avisoFtpBtn').addEventListener('click', () => {
@@ -13550,12 +13780,12 @@ function calcularRecords(sesiones) {
 // en el minigrid de debajo.
 function generarHtmlRecordsHero(records) {
   const candidatos = [
-    { key: 'distanciaRunning', label: 'Mayor distancia (running)', emoji: '🏃', unidad: ' km', decimales: 1 },
-    { key: 'distanciaCycling', label: 'Mayor distancia (bici)', emoji: '🚴', unidad: ' km', decimales: 1 },
-    { key: 'ascensoRunning', label: 'Mayor desnivel (running)', emoji: '⛰️', unidad: ' m', decimales: 0 },
-    { key: 'ascensoCycling', label: 'Mayor desnivel (bici)', emoji: '⛰️', unidad: ' m', decimales: 0 },
-    { key: 'tss', label: 'Mayor carga (TSS)', emoji: '🔥', unidad: '', decimales: 0 },
-    { key: 'vo2max', label: 'Mejor VO2max est.', emoji: '🫁', unidad: ' mL/kg/min', decimales: 1 }
+    { key: 'distanciaRunning', label: 'Mayor distancia (running)', emoji: '<i data-ic=correr></i>', unidad: ' km', decimales: 1 },
+    { key: 'distanciaCycling', label: 'Mayor distancia (bici)', emoji: '<i data-ic=bici></i>', unidad: ' km', decimales: 1 },
+    { key: 'ascensoRunning', label: 'Mayor desnivel (running)', emoji: '<i data-ic=montana></i>', unidad: ' m', decimales: 0 },
+    { key: 'ascensoCycling', label: 'Mayor desnivel (bici)', emoji: '<i data-ic=montana></i>', unidad: ' m', decimales: 0 },
+    { key: 'tss', label: 'Mayor carga (TSS)', emoji: '<i data-ic=llama></i>', unidad: '', decimales: 0 },
+    { key: 'vo2max', label: 'Mejor VO2max est.', emoji: '<i data-ic=pulmon></i>', unidad: ' mL/kg/min', decimales: 1 }
   ].map(c => ({ ...c, record: records[c.key] })).filter(c => c.record);
 
   if (!candidatos.length) {
@@ -13573,7 +13803,7 @@ function generarHtmlRecordsHero(records) {
 
   return `
     <div class="card card-hero up">
-      <div class="hero-eyebrow">🏆 Récord más reciente</div>
+      <div class="hero-eyebrow"><i data-ic=trofeo></i>Récord más reciente</div>
       <div class="hero-num up">${fmt(hero)}<span style="font-size:20px;">${hero.unidad}</span></div>
       <p class="hint" style="margin-top:4px;">${hero.emoji} ${hero.label} · ${hero.record.sesion.fecha}</p>
       ${minigridHtml ? `<div class="hero-minigrid wrap">${minigridHtml}</div>` : ''}
@@ -13601,8 +13831,8 @@ function calcularRachaSemanas(sesiones) {
 }
 
 const NOMBRES_ZONA = {
-  piernas: '🦵 Piernas', tren_superior: '💪 Tren sup.', full_body: '🔁 Full body',
-  running: '🏃 Running', bici: '🚴 Bici', descanso_activo: '🌿 Descanso activo'
+  piernas: 'Piernas', tren_superior: 'Tren sup.', full_body: 'Full body',
+  running: 'Running', bici: 'Bici', descanso_activo: 'Descanso activo'
 };
 
 function distribucionZona(sesiones) {
@@ -13650,7 +13880,7 @@ function formatoMinutos(min) {
   return h > 0 ? `${h}h ${m}min` : `${m}min`;
 }
 
-const COLOR_DISCIPLINA = { running: 'var(--teal)', cycling: 'var(--amber)', gym: 'var(--red)', otros: 'var(--text-dim)' };
+const COLOR_DISCIPLINA = { running: 'var(--teal)', cycling: 'var(--amber)', gym: 'var(--violet)', otros: 'var(--text-dim)' };
 const LABEL_PERIODO = { semana: 'esta semana', mes: 'este mes', año: 'este año' };
 
 // ============================================================
@@ -14421,7 +14651,7 @@ function renderQueCambioWidget() {
 }
 
 // ---------- Comparador de meses: UI ----------
-const NOMBRES_DISCIPLINA_COMPMES = { running: '🏃 Running', cycling: '🚴 Ciclismo', gym: '💪 Gym' };
+const NOMBRES_DISCIPLINA_COMPMES = { running: 'Running', cycling: 'Ciclismo', gym: 'Gym' };
 let compmesSeleccionA = null;
 let compmesSeleccionB = null;
 
@@ -14636,11 +14866,11 @@ function renderCurvaPotenciaWidget() {
     <div class="card">
       <h3><i data-ic=${cpDisciplinaActual === 'cycling' ? 'bici' : 'zapatilla'}></i>Curva de potencia <span class="beta-tag">beta</span></h3>
       <div class="stats-period">
-        <button class="stats-period-btn ${cpDisciplinaActual === 'cycling' ? 'active' : ''}" data-disciplina="cycling">🚴 Bici</button>
-        <button class="stats-period-btn ${cpDisciplinaActual === 'running' ? 'active' : ''}" data-disciplina="running">🏃 Running</button>
+        <button class="stats-period-btn ${cpDisciplinaActual === 'cycling' ? 'active' : ''}" data-disciplina="cycling"><i data-ic=bici></i>Bici</button>
+        <button class="stats-period-btn ${cpDisciplinaActual === 'running' ? 'active' : ''}" data-disciplina="running"><i data-ic=correr></i>Running</button>
       </div>
       <p class="hint" style="margin-top:8px;">Mejor potencia media sostenida por duración, calculada solo con sesiones ${lbl.nombrePlural}, sin mezclar con la otra disciplina. ${lbl.refLarga.charAt(0).toUpperCase() + lbl.refLarga.slice(1)} estimada como 95% de tu mejor 20 min.</p>
-      ${cpDisciplinaActual === 'running' ? `<p class="hint" style="color:var(--amber); margin-top:4px;">⚠️ ${CP_LABELS_DISCIPLINA.running.refLarga.charAt(0).toUpperCase()}${CP_LABELS_DISCIPLINA.running.refLarga.slice(1)} viene de potencia estimada por acelerómetro, no de un potenciómetro dedicado — trátala como orientativa, es más ruidosa que la de bici.</p>` : ''}
+      ${cpDisciplinaActual === 'running' ? `<p class="hint" style="color:var(--amber); margin-top:4px;"><i data-ic=aviso></i>${CP_LABELS_DISCIPLINA.running.refLarga.charAt(0).toUpperCase()}${CP_LABELS_DISCIPLINA.running.refLarga.slice(1)} viene de potencia estimada por acelerómetro, no de un potenciómetro dedicado — trátala como orientativa, es más ruidosa que la de bici.</p>` : ''}
       <div class="stats-period" style="margin-top:10px;">
         <button class="stats-period-btn ${cpVentanaActual === 90 ? 'active' : ''}" data-ventana="90">90 días</button>
         <button class="stats-period-btn ${cpVentanaActual === null ? 'active' : ''}" data-ventana="siempre">De siempre</button>
@@ -14718,7 +14948,7 @@ function renderCurvaPotenciaWidget() {
         `).join('');
         const tendenciaSvg = generarSvgTendenciaFTP(r.tendenciaMensual);
         const frescura = evaluarFrescuraEsfuerzosCortos(r);
-        const frescuraHtml = frescura.obsoleta ? `<p class="hint" style="margin-top:6px; color:var(--amber);">⚠️ Tu último esfuerzo corto registrado (${frescura.duracionUltimoEsfuerzoCorto}) fue hace ${frescura.semanas} semanas — los tramos cortos de esta curva (y el W' que se calcula de ellos) pueden no reflejar tu capacidad anaeróbica actual.</p>` : '';
+        const frescuraHtml = frescura.obsoleta ? `<p class="hint" style="margin-top:6px; color:var(--amber);"><i data-ic=aviso></i>Tu último esfuerzo corto registrado (${frescura.duracionUltimoEsfuerzoCorto}) fue hace ${frescura.semanas} semanas — los tramos cortos de esta curva (y el W' que se calcula de ellos) pueden no reflejar tu capacidad anaeróbica actual.</p>` : '';
         resEl.innerHTML = `
           ${ftpHtml}
           ${comparacionHtml}
@@ -14761,8 +14991,8 @@ function renderDurabilityWidget() {
       <h3><i data-ic=bateria></i>Durability <span class="beta-tag">beta</span></h3>
       <p class="hint">Cuánto conservas de tu capacidad de esfuerzo corto (1 y 5 min) cuando ya llevas mucho trabajo acumulado en la propia sesión, frente a cuando empiezas fresco. Solo con sesiones ${lbl.nombrePlural} de ${minMin}+ min continuos — necesitas al menos ${DURABILITY_MIN_SESIONES} para que el widget diga algo.</p>
       <div class="stats-period">
-        <button class="stats-period-btn ${durabilityDisciplinaActual === 'cycling' ? 'active' : ''}" data-disciplina="cycling">🚴 Bici</button>
-        <button class="stats-period-btn ${durabilityDisciplinaActual === 'running' ? 'active' : ''}" data-disciplina="running">🏃 Running</button>
+        <button class="stats-period-btn ${durabilityDisciplinaActual === 'cycling' ? 'active' : ''}" data-disciplina="cycling"><i data-ic=bici></i>Bici</button>
+        <button class="stats-period-btn ${durabilityDisciplinaActual === 'running' ? 'active' : ''}" data-disciplina="running"><i data-ic=correr></i>Running</button>
       </div>
       <div class="stats-period" style="margin-top:10px;">
         <button class="stats-period-btn ${durabilityVentanaActual === 180 ? 'active' : ''}" data-ventana="180">180 días</button>
@@ -14793,9 +15023,9 @@ function renderDurabilityWidget() {
       if (!r.disponible) {
         resEl.innerHTML = `${estadoVacioHtml(r.motivo)}`;
       } else {
-        const avisoHtml = r.avisoFiabilidad ? `<p class="hint" style="color:var(--amber);">⚠️ ${r.avisoFiabilidad}</p>` : '';
+        const avisoHtml = r.avisoFiabilidad ? `<p class="hint" style="color:var(--amber);"><i data-ic=aviso></i>${r.avisoFiabilidad}</p>` : '';
         const frescura = evaluarFrescuraDurability(sesiones, disciplinaCalculo);
-        const frescuraHtml = frescura.obsoleta ? `<p class="hint" style="color:var(--amber);">⚠️ Tu última sesión ${lbl.nombrePlural} de ${DURABILITY_MIN_MINUTOS[disciplinaCalculo]}+ min fue hace ${frescura.semanas} semanas — este ratio puede no reflejar tu resistencia a la fatiga actual.</p>` : '';
+        const frescuraHtml = frescura.obsoleta ? `<p class="hint" style="color:var(--amber);"><i data-ic=aviso></i>Tu última sesión ${lbl.nombrePlural} de ${DURABILITY_MIN_MINUTOS[disciplinaCalculo]}+ min fue hace ${frescura.semanas} semanas — este ratio puede no reflejar tu resistencia a la fatiga actual.</p>` : '';
         const filasHtml = r.porDuracion.map(d => {
           if (!d.disponible) {
             return `<div class="record-item"><span class="record-label">${d.label}</span><span class="record-val" style="color:var(--text-dim); font-size:12px;">solo ${d.n}/${DURABILITY_MIN_SESIONES} sesiones con dato en este tramo</span></div>`;
@@ -14857,10 +15087,10 @@ function renderPatronMinutoWidget() {
       } else {
         const lineas = [];
         if (r.cadencia.encontrado) {
-          lineas.push(`<p class="hint" style="color:var(--amber);">🦶 <strong>Cadencia:</strong> a partir del minuto ${r.cadencia.minutoInicio} (hasta el ${r.cadencia.minutoFin}), cae de forma notable en ${r.cadencia.nRojo} de ${r.cadencia.nConDato} sesiones analizadas ahí.</p>`);
+          lineas.push(`<p class="hint" style="color:var(--amber);"><i data-ic=zapatilla></i><strong>Cadencia:</strong> a partir del minuto ${r.cadencia.minutoInicio} (hasta el ${r.cadencia.minutoFin}), cae de forma notable en ${r.cadencia.nRojo} de ${r.cadencia.nConDato} sesiones analizadas ahí.</p>`);
         }
         if (r.eficiencia.encontrado) {
-          lineas.push(`<p class="hint" style="color:var(--amber);">⚡ <strong>Eficiencia (potencia/FC):</strong> a partir del minuto ${r.eficiencia.minutoInicio} (hasta el ${r.eficiencia.minutoFin}), cae de forma notable en ${r.eficiencia.nRojo} de ${r.eficiencia.nConDato} sesiones analizadas ahí.</p>`);
+          lineas.push(`<p class="hint" style="color:var(--amber);"><i data-ic=rayo></i><strong>Eficiencia (potencia/FC):</strong> a partir del minuto ${r.eficiencia.minutoInicio} (hasta el ${r.eficiencia.minutoFin}), cae de forma notable en ${r.eficiencia.nRojo} de ${r.eficiencia.nConDato} sesiones analizadas ahí.</p>`);
         }
         if (!lineas.length) {
           lineas.push(`<p class="hint" style="color:var(--teal);">Sin ningún patrón recurrente detectado en cadencia ni eficiencia.</p>`);
@@ -14914,7 +15144,7 @@ function generarSvgTendenciaEF(serie) {
 }
 
 function renderEspejoBoton(el, sessionId) {
-  el.innerHTML = `<button class="primary-btn espejo-btn" data-id="${sessionId}" style="width:auto;">🪞 Comparar con histórico similar</button><div class="espejo-resultado"></div>`;
+  el.innerHTML = `<button class="primary-btn espejo-btn" data-id="${sessionId}" style="width:auto;"><i data-ic=espejo></i>Comparar con histórico similar</button><div class="espejo-resultado"></div>`;
   el.querySelector('.espejo-btn').addEventListener('click', async (e) => {
     e.stopPropagation(); // no colapsar la ficha de sesión al tocar el botón
     const btn = e.currentTarget;
@@ -14926,8 +15156,8 @@ function renderEspejoBoton(el, sessionId) {
       const sesiones = loadSesionesMeta();
       const r = await calcularEspejo(sesiones, sessionId, {});
       if (!r.disponible) {
-        resEl.innerHTML = `<p class="hint">🪞 ${r.motivo}</p>`;
-        btn.textContent = '🪞 Comparar con histórico similar';
+        resEl.innerHTML = `<p class="hint"><i data-ic=espejo></i>${r.motivo}</p>`;
+        btn.innerHTML = '<i data-ic=espejo></i>Comparar con histórico similar';
         btn.disabled = false;
         return;
       }
@@ -14946,7 +15176,7 @@ function renderEspejoBoton(el, sessionId) {
     } catch (err) {
       console.error(err);
       resEl.innerHTML = `<p class="hint" style="color:var(--red);">Error calculando el espejo: ${err.message}</p>`;
-      btn.textContent = '🪞 Comparar con histórico similar';
+      btn.innerHTML = '<i data-ic=espejo></i>Comparar con histórico similar';
       btn.disabled = false;
     }
   });
@@ -14996,7 +15226,7 @@ function renderPruebaFijaWidget() {
     btn.disabled = true; btn.textContent = 'Buscando pruebas…'; resEl.innerHTML = '';
     try {
       const pruebas = await recalcularPruebasFijas();
-      renderSesiones(); // refleja la etiqueta 🧪 en las tarjetas
+      renderSesiones(); // refleja la etiqueta <i data-ic=matraz></i>en las tarjetas
       if (!pruebas.length) {
         resEl.innerHTML = estadoVacioHtml(`Todavía no hay ninguna prueba: hace falta una sesión de bici de interior con al menos ${Math.round(PRUEBA_FIJA_MIN_SEG / 60)} min seguidos a ${PRUEBA_FIJA_W} W (±${Math.round(PRUEBA_FIJA_MARGEN * 100)}%).`);
         return;
@@ -15005,7 +15235,7 @@ function renderPruebaFijaWidget() {
       const filas = pruebas.slice().reverse().map(p => {
         const pf = p.prueba_fija;
         const avisoCad = ref.cadencia_media != null && pf.cadencia_media != null && Math.abs(pf.cadencia_media - ref.cadencia_media) > PRUEBA_FIJA_CADENCIA_DIFF
-          ? ` <span title="Cadencia distinta a la primera prueba (${ref.cadencia_media} rpm): el pulso no es del todo comparable">⚠️</span>` : '';
+          ? ` <span title="Cadencia distinta a la primera prueba (${ref.cadencia_media} rpm): el pulso no es del todo comparable"><i data-ic=aviso></i></span>` : '';
         return `<div class="sess-detail-grid" style="margin-top:6px;"><div>${p.fecha}</div><div>FC <b>${pf.fc_media}</b> · deriva <b>${pf.deriva_ppm != null ? (pf.deriva_ppm > 0 ? '+' : '') + pf.deriva_ppm : '—'}</b></div><div>${pf.potencia_media} W · ${pf.duracion_min} min</div><div>${pf.cadencia_media ?? '—'} rpm${avisoCad}</div></div>`;
       }).join('');
       let lectura;
@@ -15014,7 +15244,7 @@ function renderPruebaFijaWidget() {
       } else {
         const d = Math.round((ult.fc_media - ref.fc_media) * 10) / 10;
         const clase = d <= -2 ? 'up' : d >= 2 ? 'down' : 'warn';
-        lectura = `<div class="aclimatacion-delta"><div class="valor ${clase}">${d > 0 ? '+' : ''}${d} ppm</div><p class="hint">${d <= -2 ? 'Mismos vatios con menos pulso que en tu primera prueba: tu base aeróbica ha mejorado.' : d >= 2 ? 'Más pulso que en tu primera prueba para los mismos vatios: puede ser fatiga, calor, peor descanso… o pérdida de forma. Mira la tendencia, no una sola prueba.' : 'Prácticamente igual que en tu primera prueba (±2 ppm entra dentro del ruido normal del pulso).'}${ref.cadencia_media != null && ult.cadencia_media != null && Math.abs(ult.cadencia_media - ref.cadencia_media) > PRUEBA_FIJA_CADENCIA_DIFF ? ` ⚠️ Ojo: en la última fuiste a ${ult.cadencia_media} rpm y en la primera a ${ref.cadencia_media}; con otra cadencia el pulso cambia, así que la comparación es menos fiable.` : ''}</p></div>`;
+        lectura = `<div class="aclimatacion-delta"><div class="valor ${clase}">${d > 0 ? '+' : ''}${d} ppm</div><p class="hint">${d <= -2 ? 'Mismos vatios con menos pulso que en tu primera prueba: tu base aeróbica ha mejorado.' : d >= 2 ? 'Más pulso que en tu primera prueba para los mismos vatios: puede ser fatiga, calor, peor descanso… o pérdida de forma. Mira la tendencia, no una sola prueba.' : 'Prácticamente igual que en tu primera prueba (±2 ppm entra dentro del ruido normal del pulso).'}${ref.cadencia_media != null && ult.cadencia_media != null && Math.abs(ult.cadencia_media - ref.cadencia_media) > PRUEBA_FIJA_CADENCIA_DIFF ? ` <i data-ic=aviso></i>Ojo: en la última fuiste a ${ult.cadencia_media} rpm y en la primera a ${ref.cadencia_media}; con otra cadencia el pulso cambia, así que la comparación es menos fiable.` : ''}</p></div>`;
       }
       resEl.innerHTML = `${lectura}${pruebas.length >= 2 ? graficoPruebasFijasSvg(pruebas) : ''}${filas}
         <p class="hint" style="margin-top:8px; opacity:.75">FC = media del bloque sin sus 5 primeros minutos. Deriva = cuánto sube el pulso de la primera a la segunda mitad. Comparado siempre con tu primera prueba (${pruebas[0].fecha}).</p>`;
@@ -15081,10 +15311,10 @@ function htmlFactorRodilloCalle(rc) {
     return `<tr><td>${_rcEtiquetaSeg(p.seg)}</td><td style="color:var(--text)">${p.interior} W</td><td style="color:var(--text)">${p.exterior} W</td><td class="${Math.abs(pct) < 3 ? '' : pct < 0 ? 'warn' : 'up'}">${pct > 0 ? '+' : ''}${pct}%</td></tr>`;
   }).join('');
   let estado;
-  if (rc.aplicar) estado = `✅ Diferencia clara y coherente: el estimador de puertos convierte tus récords de rodillo a su equivalente en la calle (÷${rc.factor}).`;
+  if (rc.aplicar) estado = `<i data-ic=check></i>Diferencia clara y coherente: el estimador de puertos convierte tus récords de rodillo a su equivalente en la calle (÷${rc.factor}).`;
   else if (!rc.relevante) estado = `Diferencia pequeña (menos de ±${Math.round(RC_UMBRAL_APLICAR * 100)}%): rindes prácticamente igual en los dos sitios y los récords se usan tal cual.`;
-  else if (!rc.coherente) estado = `⏳ Las duraciones no cuentan la misma historia (varían ${rc.dispersionPct} puntos; máximo ${Math.round(RC_MAX_DISPERSION * 100)}): seguramente no apretaste igual en todos esos esfuerzos. No se aplica todavía.`;
-  else estado = `⚠️ La diferencia sale fuera de lo razonable (${rc.diferenciaPct}%). Revisa la calibración del rodillo o del potenciómetro; no se aplica.`;
+  else if (!rc.coherente) estado = `<i data-ic=crono></i>Las duraciones no cuentan la misma historia (varían ${rc.dispersionPct} puntos; máximo ${Math.round(RC_MAX_DISPERSION * 100)}): seguramente no apretaste igual en todos esos esfuerzos. No se aplica todavía.`;
+  else estado = `<i data-ic=aviso></i>La diferencia sale fuera de lo razonable (${rc.diferenciaPct}%). Revisa la calibración del rodillo o del potenciómetro; no se aplica.`;
   return `
     <div class="aclimatacion-delta">
       <div class="valor ${rc.aplicar ? (rc.diferenciaPct < 0 ? 'warn' : 'up') : ''}">${rc.diferenciaPct > 0 ? '+' : ''}${rc.diferenciaPct}%</div>
@@ -15106,8 +15336,8 @@ function htmlGemelos(g) {
     const dif = p.ratioPotencia != null ? Math.round((p.ratioPotencia - 1) * 1000) / 10 : null;
     return `<div class="record-item" style="flex-direction:column; align-items:stretch; gap:4px;">
       <span class="record-label"><b>${p.nombre}</b> <span class="hint">${(p.distM / 1000).toFixed(1).replace('.', ',')} km · ${p.desnivelM} m · ${String(p.pendienteMediaPct).replace('.', ',')}%</span></span>
-      <span class="hint">🏠 Rouvy: ${formatoDuracionHhMm(p.rouvy.tiempoSeg / 60)} · ${p.rouvy.pw ?? '—'} W · ${p.rouvy.hr ?? '—'} ppm <span style="opacity:.6">(${p.rouvy.fecha})</span></span>
-      <span class="hint">⛰️ Calle: ${formatoDuracionHhMm(p.calle.tiempoSeg / 60)} · ${p.calle.pw ?? '—'} W · ${p.calle.hr ?? '—'} ppm <span style="opacity:.6">(${p.calle.fecha})</span></span>
+      <span class="hint"><i data-ic=casa></i>Rouvy: ${formatoDuracionHhMm(p.rouvy.tiempoSeg / 60)} · ${p.rouvy.pw ?? '—'} W · ${p.rouvy.hr ?? '—'} ppm <span style="opacity:.6">(${p.rouvy.fecha})</span></span>
+      <span class="hint"><i data-ic=montana></i>Calle: ${formatoDuracionHhMm(p.calle.tiempoSeg / 60)} · ${p.calle.pw ?? '—'} W · ${p.calle.hr ?? '—'} ppm <span style="opacity:.6">(${p.calle.fecha})</span></span>
       ${dif != null ? `<span class="hint">En la calle moviste un <b>${dif > 0 ? '+' : ''}${dif}%</b> de vatios en este mismo puerto.</span>` : ''}
     </div>`;
   }).join('') + `<p class="hint" style="margin-top:6px; opacity:.75">Mismo perfil (longitud ±${Math.round(PV_TOL_DIST * 100)}%, desnivel parecido y forma superpuesta). Compara vatios y pulso más que tiempo: en Rouvy la velocidad la pone su propia física, y en la calle mandan el viento y el asfalto.</p>`;
@@ -15119,7 +15349,7 @@ function renderRodilloCalleWidget() {
   el.dataset.built = '1';
   el.innerHTML = `
     <div class="card">
-      <h3><i data-ic=casa></i>⛰️ Rodillo ↔ calle <span class="beta-tag">beta</span></h3>
+      <h3><i data-ic=casa></i><i data-ic=montana></i>Rodillo ↔ calle <span class="beta-tag">beta</span></h3>
       <p class="hint">Cuánto rindes en el rodillo frente a la calle, y los puertos que has subido en los dos sitios. Si la diferencia es clara, el estimador de puertos deja de tratar tus récords de Rouvy como si fueran de la calle.</p>
       <button class="primary-btn" id="calcularRodilloCalleBtn" style="margin-top:10px;">Calcular</button>
       <div id="rodilloCalleResultado" class="simulador-resultado"></div>
@@ -15193,17 +15423,17 @@ function htmlResultadoCdA(r) {
   const clase = r.fiable ? 'up' : 'warn';
   let estado;
   if (r.fiable) {
-    estado = `<p class="hint" style="margin-top:8px;">✅ Fiable: el simulador de puertos y rutas puede usarlo.</p>
+    estado = `<p class="hint" style="margin-top:8px;"><i data-ic=check></i>Fiable: el simulador de puertos y rutas puede usarlo.</p>
       <label class="hint" style="display:flex; gap:8px; align-items:center; margin-top:6px;">
         <input type="checkbox" id="cdaUsarCheck" ${usarCdAEnSimulador() ? 'checked' : ''}> Usar mi CdA en simulaciones y puertos
       </label>
       <p class="hint" style="margin-top:4px; opacity:.75">Al cambiar de física, tu histórico de precisión empieza de nuevo: el sesgo medido con el CdA de libro no sirve para corregir predicciones hechas con el tuyo.</p>`;
   } else if (r.plausible && r.coherenteConCalma === false) {
-    estado = `<p class="hint" style="margin-top:8px;">⚠️ Tu CdA de los días con poco viento (${r.cdaCalma}, ${r.nCalma} salidas) no cuadra con el de todas tus salidas (${r.cda}): señal de que el viento de Open-Meteo se aleja del que te encuentras de verdad. El simulador sigue con el CdA de libro hasta que cuadren.</p>`;
+    estado = `<p class="hint" style="margin-top:8px;"><i data-ic=aviso></i>Tu CdA de los días con poco viento (${r.cdaCalma}, ${r.nCalma} salidas) no cuadra con el de todas tus salidas (${r.cda}): señal de que el viento de Open-Meteo se aleja del que te encuentras de verdad. El simulador sigue con el CdA de libro hasta que cuadren.</p>`;
   } else if (!r.plausible) {
-    estado = `<p class="hint" style="margin-top:8px;">⚠️ Salen valores fuera de lo físicamente razonable (CdA ${CDA_RANGO[0]}–${CDA_RANGO[1]}, Crr ${CRR_RANGO[0]}–${CRR_RANGO[1]}). Suele deberse a salidas a rueda en grupo, a un potenciómetro descalibrado o a un peso guardado que no es el actual. El simulador sigue con el CdA de libro.</p>`;
+    estado = `<p class="hint" style="margin-top:8px;"><i data-ic=aviso></i>Salen valores fuera de lo físicamente razonable (CdA ${CDA_RANGO[0]}–${CDA_RANGO[1]}, Crr ${CRR_RANGO[0]}–${CRR_RANGO[1]}). Suele deberse a salidas a rueda en grupo, a un potenciómetro descalibrado o a un peso guardado que no es el actual. El simulador sigue con el CdA de libro.</p>`;
   } else {
-    estado = `<p class="hint" style="margin-top:8px;">⏳ Aún impreciso (el intervalo es más ancho que ±${Math.round(CDA_IC_MAX_REL * 100)}%). El simulador sigue con el CdA de libro hasta que tengas más salidas variadas.</p>`;
+    estado = `<p class="hint" style="margin-top:8px;"><i data-ic=crono></i>Aún impreciso (el intervalo es más ancho que ±${Math.round(CDA_IC_MAX_REL * 100)}%). El simulador sigue con el CdA de libro hasta que tengas más salidas variadas.</p>`;
   }
   const kTxt = r.kSupuesto
     ? `supuesto ${CDA_K_SUPUESTO} (tus datos no permiten medirlo; perfil de viento de campo abierto)`
@@ -15289,7 +15519,7 @@ function notaVientoMejorMarca(mejorMarca, sesionesDelTramo) {
   const mediana = otros[Math.floor(otros.length / 2)];
   const ayuda = Math.round((mediana - netoMejor) * 10) / 10; // + = más a favor (o menos de cara) que lo habitual
   if (ayuda < VIENTO_DIFF_COMPARABLE_KMH) return '';
-  return `<p class="hint" style="margin-top:2px;">💨* Esa marca tuvo ${ayuda} km/h más de viento a favor que tus otras ${otros.length} salidas por aquí (viento neto sobre tu marcha, Open-Meteo). Sigue siendo tu marca; el asterisco es para que sepas con qué la comparas.</p>`;
+  return `<p class="hint" style="margin-top:2px;"><i data-ic=viento></i>* Esa marca tuvo ${ayuda} km/h más de viento a favor que tus otras ${otros.length} salidas por aquí (viento neto sobre tu marcha, Open-Meteo). Sigue siendo tu marca; el asterisco es para que sepas con qué la comparas.</p>`;
 }
 
 // ---------- Tu coste térmico (UI) ----------
@@ -15439,7 +15669,7 @@ function renderTsbOptimoWidget() {
     </div>`;
   }).join('');
   const veredicto = r.fiable
-    ? `<div class="aclimatacion-delta"><div class="valor up">TSB ${r.mejor.lbl}</div><p class="hint">Ahí rindes de media un ${r.ventaja.toString().replace('.', ',')} % mejor que en el resto de tramos. 🎯 Tu taper ya apunta a este rango.</p></div>`
+    ? `<div class="aclimatacion-delta"><div class="valor up">TSB ${r.mejor.lbl}</div><p class="hint">Ahí rindes de media un ${r.ventaja.toString().replace('.', ',')} % mejor que en el resto de tramos. <i data-ic=objetivo></i>Tu taper ya apunta a este rango.</p></div>`
     : `<div class="aclimatacion-delta"><div class="valor warn">Sin rango claro</div><p class="hint">${r.motivoNoFiable} El taper sigue con el rango de referencia (+${TSB_OBJETIVO_MIN} a +${TSB_OBJETIVO_MAX}).</p></div>`;
   el.innerHTML = `<div class="card">${titulo}${explica}
     ${veredicto}
@@ -15486,7 +15716,7 @@ function renderCalorWidget() {
 }
 
 function htmlCosteTermicoDisciplina(r, disciplina) {
-  const titulo = disciplina === 'running' ? '🏃 Carrera' : '🚴 Bici';
+  const titulo = disciplina === 'running' ? 'Carrera' : 'Bici';
   if (!r) return `<h4 class="ct-disciplina">${titulo}</h4><p class="hint">Sin calcular todavía.</p>`;
   if (!r.disponible) {
     const extra = r.sinMeteo ? ` ${r.sinMeteo} sesiones exteriores aún no tienen tiempo real (Ajustes → Completar tiempo).` : '';
@@ -15506,7 +15736,7 @@ function htmlCosteTermicoDisciplina(r, disciplina) {
   }
   let umbrales;
   if (r.umbralFiable) {
-    umbrales = `🎯 Tus avisos de calor ${disciplina === 'running' ? 'en carrera' : 'en bici'} ya usan <b>tus umbrales</b>: algo de calor desde <b>${r.moderado}°C</b>, calor alto desde <b>${r.alto != null ? r.alto + '°C' : Math.max(UMBRAL_CALOR_ALTO, r.moderado + CT_ALTO_MIN_SOBRE_T0) + '°C'}</b>${r.alto != null ? ' (donde el coste supera el doble de tu variación normal entre sesiones)' : ' — este último sigue siendo de referencia: aún no has registrado calor suficiente para medirlo'}.`;
+    umbrales = `<i data-ic=objetivo></i>Tus avisos de calor ${disciplina === 'running' ? 'en carrera' : 'en bici'} ya usan <b>tus umbrales</b>: algo de calor desde <b>${r.moderado}°C</b>, calor alto desde <b>${r.alto != null ? r.alto + '°C' : Math.max(UMBRAL_CALOR_ALTO, r.moderado + CT_ALTO_MIN_SOBRE_T0) + '°C'}</b>${r.alto != null ? ' (donde el coste supera el doble de tu variación normal entre sesiones)' : ' — este último sigue siendo de referencia: aún no has registrado calor suficiente para medirlo'}.`;
   } else if (r.efecto) {
     umbrales = `El calor te cuesta, pero el punto donde empieza aún es impreciso (más de ${CT_IC_T0_MAX_ANCHO}°C de margen), así que los avisos siguen con los umbrales de referencia (${UMBRAL_CALOR_MODERADO}/${UMBRAL_CALOR_ALTO}°C).`;
   } else {
@@ -15535,7 +15765,9 @@ function renderForma() {
   renderRecordsPersonales();
   renderQueHacerHoyWidget();
   if (!sesiones.length) {
-    el.innerHTML = estadoVacioHtml('Sin datos suficientes todavía para calcular tu forma (CTL/ATL/TSB).');
+    el.innerHTML = `<div class="card"><div class="hero-eyebrow" style="margin-bottom:10px;">Forma · TSB</div>${estadoVacioHtml('Sin datos suficientes todavía para calcular tu forma (CTL/ATL/TSB).')}</div>`;
+    const extrasVacio = document.getElementById('formaExtrasWidget');
+    if (extrasVacio) extrasVacio.innerHTML = '';
     renderModeloRiesgo();
     renderEstancamientoWidget();
     renderSimulador();
@@ -15557,6 +15789,12 @@ function renderForma() {
   else if (tsb < TSB_UMBRAL_ACUMULANDO) { tsbClase = 'warn'; tsbTexto = 'Acumulando carga'; }
 
   const acwrInfo = clasificarACWR(acwr);
+  // Banda de zonas del héroe: escala fija de FH_MIN a FH_MAX; el marcador
+  // se recorta a los extremos si el TSB se sale de la escala.
+  const FH_MIN = -40, FH_MAX = 30;
+  const fhPos = Math.max(1.5, Math.min(98.5, (tsb - FH_MIN) / (FH_MAX - FH_MIN) * 100)).toFixed(1);
+  const hace7 = pmc.serie.length > 7 ? pmc.serie[pmc.serie.length - 8] : null;
+  const ctlDelta7 = hace7 ? Number((pmc.actual.ctl - hace7.ctl).toFixed(1)) : null;
   const svgPmc = generarSvgPMC(pmc.serie);
   const heatmapHtml = generarHeatmapCarga(pmc.serie, heatmapSemanasActual);
   const proyeccionPmc = calcularProyeccionPMC(sesiones);
@@ -15575,15 +15813,30 @@ function renderForma() {
   ` : '';
 
   el.innerHTML = `
-    <div class="card card-hero ${tsbClase}">
-      <div class="hero-eyebrow">Forma actual · TSB</div>
-      <div class="hero-num ${tsbClase}">${tsb > 0 ? '+' : ''}${tsb}</div>
-      <p class="hint pmc-status ${tsbClase}" style="margin-top:6px;">${tsbTexto}</p>
-      <p class="hint pmc-status ${acwrInfo.clase}">🦵 ${acwrInfo.texto}</p>
-      <div class="hero-minigrid">
-        <div><span class="label">CTL</span><span class="val">${pmc.actual.ctl}</span></div>
-        <div><span class="label">ATL</span><span class="val">${pmc.actual.atl}</span></div>
-        <div><span class="label">ACWR</span><span class="val ${acwrInfo.clase}">${acwr ?? '—'}</span></div>
+    <div class="card forma-hero ${tsbClase}">
+      <div class="fh-top">
+        <span class="hero-eyebrow">Forma · TSB</span>
+        <span class="fh-pill ${tsbClase}">${tsbTexto}</span>
+      </div>
+      <div class="fh-main">
+        <div class="fh-num ${tsbClase}">${tsb > 0 ? '+' : ''}${String(tsb).replace('.', ',')}</div>
+        <div class="fh-side">
+          ${ctlDelta7 != null ? `<span>${ctlDelta7 > 0 ? 'Subes' : ctlDelta7 < 0 ? 'Bajas' : 'Mantienes'} ${ctlDelta7 !== 0 ? String(Math.abs(ctlDelta7)).replace('.', ',') + ' de CTL' : 'el CTL'} en 7 días.</span>` : ''}
+          <span class="${acwrInfo.clase}">${acwrInfo.texto}</span>
+        </div>
+      </div>
+      <div class="fh-banda" role="img" aria-label="Tu TSB (${tsb}) dentro de las zonas de forma">
+        <div class="fh-seg down" style="flex:${TSB_UMBRAL_FATIGA_ALTA - FH_MIN}"></div>
+        <div class="fh-seg warn" style="flex:${TSB_UMBRAL_ACUMULANDO - TSB_UMBRAL_FATIGA_ALTA}"></div>
+        <div class="fh-seg neutral" style="flex:${TSB_UMBRAL_FRESCO - TSB_UMBRAL_ACUMULANDO}"></div>
+        <div class="fh-seg up" style="flex:${FH_MAX - TSB_UMBRAL_FRESCO}"></div>
+        <div class="fh-marca" style="left:${fhPos}%"></div>
+      </div>
+      <div class="fh-banda-lbl"><span>Fatiga alta</span><span>Acumulando</span><span>Equilibrado</span><span>Fresco</span></div>
+      <div class="fh-grid">
+        <div><span class="label">CTL</span><span class="val">${String(pmc.actual.ctl).replace('.', ',')}</span><span class="sub">forma</span></div>
+        <div><span class="label">ATL</span><span class="val">${String(pmc.actual.atl).replace('.', ',')}</span><span class="sub">fatiga</span></div>
+        <div><span class="label">ACWR</span><span class="val ${acwrInfo.clase}">${acwr != null ? String(acwr).replace('.', ',') : '—'}</span><span class="sub ${acwrInfo.clase}">carga</span></div>
       </div>
       ${acwrDisciplinaHtml}
       ${htmlMonotoniaHoy(sesiones)}
@@ -15594,6 +15847,9 @@ function renderForma() {
       </div>
       ${svgPmc}
     </div>
+  `;
+  const extrasEl = document.getElementById('formaExtrasWidget');
+  if (extrasEl) extrasEl.innerHTML = `
     <div class="card">
       <h3><i data-ic=proyeccion></i>Proyección de forma (próximos ${proyeccionPmc.disponible ? proyeccionPmc.diasFuturos : 21} días)</h3>
       ${proyeccionHtml}
@@ -15742,7 +15998,7 @@ function _renderCarreraObjetivoBase() {
       const pmcHoy = calcularPMC(sesionesHoy);
       renderPrediccionCarrera(pmcHoy.serie, pmcHoy.actual.tsb);
     }
-    el.innerHTML = countdownHtml + '<p class="hint" style="margin-top:8px;">¡Es hoy! 🏁</p>';
+    el.innerHTML = countdownHtml + '<p class="hint" style="margin-top:8px;">¡Es hoy! <i data-ic=bandera></i></p>';
     return;
   }
 
@@ -16007,9 +16263,9 @@ function renderPlanCarga() {
   if (!el) return;
   const plan = planCargaActual();
   if (!plan) { el.innerHTML = ''; return; }
-  if (!plan.disponible) { el.innerHTML = plan.motivo ? `<p class="hint" style="margin-top:10px;">📅 ${plan.motivo}</p>` : ''; return; }
+  if (!plan.disponible) { el.innerHTML = plan.motivo ? `<p class="hint" style="margin-top:10px;"><i data-ic=calendario></i>${plan.motivo}</p>` : ''; return; }
 
-  const TIPOS = { carga: '🔺 Carga', descarga: '🔻 Descarga', taper: '🪶 Taper', carrera: '🏁 Carrera' };
+  const TIPOS = { carga: '<i data-ic=sube></i>Carga', descarga: '<i data-ic=baja></i>Descarga', taper: '<i data-ic=baja></i>Taper', carrera: '<i data-ic=bandera></i>Carrera' };
   const filaPasada = s => {
     const pct = s.objetivo > 0 ? Math.round(s.hecho / s.objetivo * 100) : null;
     const clase = pct == null ? '' : pct >= 85 && pct <= 115 ? 'up' : pct > 115 ? 'warn' : 'down';
@@ -16021,12 +16277,12 @@ function renderPlanCarga() {
     let progreso = '';
     if (s.esActual) {
       const pct = s.objetivo > 0 ? Math.min(100, Math.round(s.hecho / s.objetivo * 100)) : 0;
-      progreso = `<div class="plan-progreso"><div style="width:${pct}%"></div></div><div class="hint plan-progreso-txt">Llevas ${s.hecho} de ${s.objetivo} TSS esta semana${plan.cuotaRun > 0.05 ? ` · 🏃 mínimo ${s.runMin} de running` : ''}</div>`;
+      progreso = `<div class="plan-progreso"><div style="width:${pct}%"></div></div><div class="hint plan-progreso-txt">Llevas ${s.hecho} de ${s.objetivo} TSS esta semana${plan.cuotaRun > 0.05 ? ` · <i data-ic=correr></i>mínimo ${s.runMin} de running` : ''}</div>`;
     }
     return `<div class="plan-fila ${s.tipo}${s.esActual ? ' actual' : ''}">
       <span class="sem">${s.esActual ? 'Esta sem.' : _fechaCortaPlan(s.lunes)}</span>
       <span class="tipo">${TIPOS[s.tipo]}</span>
-      <span class="tss">${min}–${max}${parcial}${s.limitadoAcwr ? ' <span title="Recortado para no pasar de ACWR ' + PLAN_ACWR_MAX + '">⚠︎</span>' : ''}</span>
+      <span class="tss">${min}–${max}${parcial}${s.limitadoAcwr ? ' <span title="Recortado para no pasar de ACWR ' + PLAN_ACWR_MAX + '"><i data-ic=aviso></i></span>' : ''}</span>
       <span class="extra">CTL ${Math.round(s.ctlFin)} · TSB ${fmtTsb(Math.round(s.tsbFin))}</span>
       ${progreso}
     </div>`;
@@ -16043,7 +16299,7 @@ function renderPlanCarga() {
       <p class="hint pmc-status ${plan.alcanza ? 'up' : 'warn'}" style="margin:2px 0 8px;">${resumen}</p>
       ${plan.pasadas.length ? `<div class="plan-tabla">${plan.pasadas.map(filaPasada).join('')}</div>` : ''}
       <div class="plan-tabla">${filas}</div>
-      <p class="hint" style="margin-top:8px; opacity:.75">TSS por semana (lunes a domingo) para que el CTL suba ~${PLAN_RAMPA_CTL_SEMANA} por semana sin pasar de un ACWR de ${String(PLAN_ACWR_MAX).replace('.', ',')}; 1 semana de descarga (${Math.round(PLAN_DESCARGA_PCT * 100)} %) cada ${PLAN_CICLO_SEMANAS}, y taper al ${Math.round(PLAN_TAPER_PCT * 100)} %. Se recalcula cada día con lo que realmente haces; ⚠︎ = recortado por ACWR. El mínimo de running sigue tu reparto de las últimas ${PLAN_RUN_VENTANA_DIAS / 7} semanas (${Math.round(plan.cuotaRun * 100)} %), para no llegar a la carrera sin piernas de correr. Modelo simplificado: orienta, no sustituye a cómo te encuentres.</p>
+      <p class="hint" style="margin-top:8px; opacity:.75">TSS por semana (lunes a domingo) para que el CTL suba ~${PLAN_RAMPA_CTL_SEMANA} por semana sin pasar de un ACWR de ${String(PLAN_ACWR_MAX).replace('.', ',')}; 1 semana de descarga (${Math.round(PLAN_DESCARGA_PCT * 100)} %) cada ${PLAN_CICLO_SEMANAS}, y taper al ${Math.round(PLAN_TAPER_PCT * 100)} %. Se recalcula cada día con lo que realmente haces; <i data-ic=aviso></i> = recortado por ACWR. El mínimo de running sigue tu reparto de las últimas ${PLAN_RUN_VENTANA_DIAS / 7} semanas (${Math.round(plan.cuotaRun * 100)} %), para no llegar a la carrera sin piernas de correr. Modelo simplificado: orienta, no sustituye a cómo te encuentres.</p>
     </details>`;
   const det = el.querySelector('details');
   det.addEventListener('toggle', () => { try { localStorage.setItem('wattly_plan_abierto', det.open ? '1' : '0'); } catch (e) { /* nada */ } });
@@ -16220,7 +16476,7 @@ function renderConstruirFormaWidget() {
   const plan = calcularPlanConstruccion(sesiones);
   if (!plan.disponible) { el.innerHTML = `<div class="card">${titulo}${estadoVacioHtml(plan.motivo)}</div>`; return; }
 
-  const TIPOS = { carga: '🔺 Carga', descarga: '🔻 Descarga' };
+  const TIPOS = { carga: '<i data-ic=sube></i>Carga', descarga: '<i data-ic=baja></i>Descarga' };
   const enRango = (v, r) => v >= r.min && v <= r.max;
   const act = plan.semanas[0];
   const rTxt = r => `${fmtTsb(r.min)} a ${fmtTsb(r.max)}`;
@@ -16235,7 +16491,7 @@ function renderConstruirFormaWidget() {
     return `<div class="plan-fila ${s.tipo}">
       <span class="sem">${_fechaCortaPlan(s.lunes)}</span>
       <span class="tipo">${TIPOS[s.tipo]}</span>
-      <span class="tss">${min}–${max}${s.limitadoAcwr ? ' <span title="Recortado para no pasar de ACWR ' + PLAN_ACWR_MAX + '">⚠︎</span>' : ''}</span>
+      <span class="tss">${min}–${max}${s.limitadoAcwr ? ' <span title="Recortado para no pasar de ACWR ' + PLAN_ACWR_MAX + '"><i data-ic=aviso></i></span>' : ''}</span>
       <span class="extra">TSB medio ${rTxt(s.rangoTsb)} · CTL → ${Math.round(s.ctlFin)}</span>
     </div>`;
   }).join('');
@@ -16243,9 +16499,9 @@ function renderConstruirFormaWidget() {
   const z = plan.rangos.zona;
   let zonaHtml;
   if (plan.rangos.personal) {
-    zonaHtml = `🎯 Tu zona productiva: TSB medio <b>${rTxt(plan.rangos.carga)}</b> en semanas de carga, sacada de ${z.n} semanas tuyas (ahí te subió el CTL sin dolor relevante después).${z.recortada ? ` Recortada a ${fmtTsb(CONSTR_TSB_CARGA.min)} como máximo de carga: más allá no se planifica aunque te haya ido bien.` : ''}`;
+    zonaHtml = `<i data-ic=objetivo></i>Tu zona productiva: TSB medio <b>${rTxt(plan.rangos.carga)}</b> en semanas de carga, sacada de ${z.n} semanas tuyas (ahí te subió el CTL sin dolor relevante después).${z.recortada ? ` Recortada a ${fmtTsb(CONSTR_TSB_CARGA.min)} como máximo de carga: más allá no se planifica aunque te haya ido bien.` : ''}`;
   } else {
-    zonaHtml = `🎯 Zona de referencia en carga: ${rTxt(CONSTR_TSB_CARGA)}, no la tuya todavía. ${z.motivo || z.motivoNoFiable || ''}`;
+    zonaHtml = `<i data-ic=objetivo></i>Zona de referencia en carga: ${rTxt(CONSTR_TSB_CARGA)}, no la tuya todavía. ${z.motivo || z.motivoNoFiable || ''}`;
   }
   const tramosHtml = z.tramos ? z.tramos.filter(t => t.n).map(t => {
     const valido = t.n >= ZPROD_MIN_POR_TRAMO;
@@ -16262,7 +16518,7 @@ function renderConstruirFormaWidget() {
         <span class="sem">Esta sem.</span><span class="tipo">${TIPOS[act.tipo]}</span>
         <span class="tss">${Math.round(act.objetivo * (1 - PLAN_MARGEN))}–${Math.round(act.objetivo * (1 + PLAN_MARGEN))}</span>
         <div class="plan-progreso"><div style="width:${pct}%"></div></div>
-        <div class="hint plan-progreso-txt">Llevas ${act.hecho} de ${act.objetivo} TSS${plan.cuotaRun > 0.05 ? ` · 🏃 mínimo ${act.runMin} de running` : ''}</div>
+        <div class="hint plan-progreso-txt">Llevas ${act.hecho} de ${act.objetivo} TSS${plan.cuotaRun > 0.05 ? ` · <i data-ic=correr></i>mínimo ${act.runMin} de running` : ''}</div>
         <div class="plan-progreso-txt constr-tsb ${estadoTsb}">TSB medio ${act.tsbMedioReal != null ? '' : 'previsto '}${fmtTsb(Math.round(tsbVer))} · objetivo ${rTxt(act.rangoTsb)} — ${leyendaTsb}</div>
       </div>
       ${filas}
@@ -16276,9 +16532,9 @@ function renderConstruirFormaWidget() {
 }
 
 function lineaTsbOptimoHtml(rango) {
-  if (rango.personal) return `<p class="hint" style="margin-top:6px;">🎯 Tu TSB óptimo: <b>${fmtTsb(rango.min)} a ${fmtTsb(rango.max)}</b>, sacado de ${rango.n} carreras y tests tuyos. El taper apunta ahí.</p>`;
+  if (rango.personal) return `<p class="hint" style="margin-top:6px;"><i data-ic=objetivo></i>Tu TSB óptimo: <b>${fmtTsb(rango.min)} a ${fmtTsb(rango.max)}</b>, sacado de ${rango.n} carreras y tests tuyos. El taper apunta ahí.</p>`;
   const faltan = Math.max(0, TSBOPT_MIN_ESFUERZOS - (rango.n || 0));
-  return `<p class="hint" style="margin-top:6px;">🎯 Objetivo de referencia (+${TSB_OBJETIVO_MIN} a +${TSB_OBJETIVO_MAX}), no el tuyo todavía${faltan ? `: faltan ${faltan} carreras o tests comparables para calcularlo` : ''}. Detalle en Stats → Récords y capacidad.</p>`;
+  return `<p class="hint" style="margin-top:6px;"><i data-ic=objetivo></i>Objetivo de referencia (+${TSB_OBJETIVO_MIN} a +${TSB_OBJETIVO_MAX}), no el tuyo todavía${faltan ? `: faltan ${faltan} carreras o tests comparables para calcularlo` : ''}. Detalle en Stats → Récords y capacidad.</p>`;
 }
 
 // ---------- Simulador de sesión ----------
@@ -16425,7 +16681,7 @@ function actualizarListaParones() {
     return `
       <div class="record-item">
         <span class="record-label">${p.motivo} · ${p.fechaInicio} → ${p.fechaFin} <span class="hint">(${estado})</span></span>
-        <span class="record-val" style="font-size:12px;">CTL ${p.ctlInicio}→${p.ctlFin} <button class="del-btn paron-del-btn" data-id="${p.id}" title="Eliminar">🗑️</button></span>
+        <span class="record-val" style="font-size:12px;">CTL ${p.ctlInicio}→${p.ctlFin} <button class="del-btn paron-del-btn" data-id="${p.id}" title="Eliminar"><i data-ic=papelera></i></button></span>
       </div>
     `;
   }).join('');
@@ -16447,9 +16703,9 @@ function renderSimulador() {
       <div class="simulador-inputs">
         <input type="date" id="simFechaInput">
         <select id="simDisciplinaInput">
-          <option value="running">🏃 Running</option>
-          <option value="cycling">🚴 Bici</option>
-          <option value="gym">💪 Gym</option>
+          <option value="running">Running</option>
+          <option value="cycling">Bici</option>
+          <option value="gym">Gym</option>
         </select>
         <input type="number" id="simTssInput" placeholder="TSS estimado" min="0" step="1">
       </div>
@@ -16682,7 +16938,7 @@ function renderComparadorWidget() {
               `).join('')}
             </tbody>
           </table>
-          ${mostrarBotonTramo ? `<button class="primary-btn" id="tramoATramoBtn" style="margin-top:10px;">📉 Ver tramo a tramo</button><div id="tramoATramoResultado"></div>` : ''}
+          ${mostrarBotonTramo ? `<button class="primary-btn" id="tramoATramoBtn" style="margin-top:10px;"><i data-ic=baja></i>Ver tramo a tramo</button><div id="tramoATramoResultado"></div>` : ''}
         `;
         if (mostrarBotonTramo) {
           document.getElementById('tramoATramoBtn').addEventListener('click', async (ev) => {
@@ -16701,7 +16957,7 @@ function renderComparadorWidget() {
               console.error(err);
               resEl2.innerHTML = `<p class="hint" style="color:var(--red); margin-top:8px;">Error: ${err.message}</p>`;
             } finally {
-              btn2.disabled = false; btn2.textContent = '📉 Ver tramo a tramo';
+              btn2.disabled = false; btn2.innerHTML = '<i data-ic=baja></i>Ver tramo a tramo';
             }
           });
         }
@@ -16754,7 +17010,7 @@ function renderAvisoBackup() {
   if (!avisar) { el.innerHTML = ''; return; }
   el.innerHTML = `
     <div class="aviso-backup">
-      <span>💾 ${dias == null ? 'Nunca has hecho backup' : `Último backup ${textoDiasBackup(dias)}`} — tus ${nSesiones} sesiones solo están en este móvil.</span>
+      <span><i data-ic=guardar></i>${dias == null ? 'Nunca has hecho backup' : `Último backup ${textoDiasBackup(dias)}`} — tus ${nSesiones} sesiones solo están en este móvil.</span>
       <button class="link-btn" id="avisoBackupBtn" type="button">Hacer backup</button>
     </div>`;
   document.getElementById('avisoBackupBtn').addEventListener('click', () => document.getElementById('exportBtn').click());
@@ -16815,7 +17071,7 @@ document.getElementById('confirmImportBtn').addEventListener('click', async () =
     const res = await restaurarBackupCompleto(window._backupPendiente);
     window._backupPendiente = null;
     if (res.problemas.length) {
-      statusEl.textContent = `⚠️ Restaurado pero NO cuadra con el fichero: ${res.problemas.join('; ')}. No borres el backup ni la app antigua.`;
+      statusEl.textContent = `Restaurado pero NO cuadra con el fichero: ${res.problemas.join('; ')}. No borres el backup ni la app antigua.`;
       statusEl.className = 'status err';
       return;
     }
@@ -16891,16 +17147,16 @@ function _htmlComparacion(g, idxHoy) {
 }
 
 function _htmlDetallePuerto(g, gi) {
-  const filas = g.intentos.slice().reverse().map(x => `<tr><td>${x === g.mejor ? '🏆 ' : ''}${x.fecha}</td><td>${_fmtMinSeg(x.tiempoSeg)}</td><td>${x.pw ?? '—'}</td><td>${x.wkg != null ? x.wkg.toFixed(2) : '—'}</td><td>${x.hr ?? '—'}</td><td>${x.vam}</td></tr>`).join('');
+  const filas = g.intentos.slice().reverse().map(x => `<tr><td>${x === g.mejor ? '<i data-ic=trofeo></i>' : ''}${x.fecha}</td><td>${_fmtMinSeg(x.tiempoSeg)}</td><td>${x.pw ?? '—'}</td><td>${x.wkg != null ? x.wkg.toFixed(2) : '—'}</td><td>${x.hr ?? '—'}</td><td>${x.vam}</td></tr>`).join('');
   let comp = '';
   if (g.intentos.length >= 2) {
     const idxDef = g.intentos.length - 1;
-    const opciones = g.intentos.map((x, i) => `<option value="${i}" ${i === idxDef ? 'selected' : ''}>${x.fecha} · ${_fmtMinSeg(x.tiempoSeg)}${x === g.mejor ? ' 🏆' : ''}</option>`).join('');
-    comp = `<div class="pv-sub">⏱️ Contra tu mejor intento</div>
+    const opciones = g.intentos.map((x, i) => `<option value="${i}" ${i === idxDef ? 'selected' : ''}>${x.fecha} · ${_fmtMinSeg(x.tiempoSeg)}${x === g.mejor ? ' (mejor)' : ''}</option>`).join('');
+    comp = `<div class="pv-sub"><i data-ic=crono></i>Contra tu mejor intento</div>
       <select class="pv-sel-intento" data-g="${gi}" style="margin-top:6px;">${opciones}</select>
       <div class="pv-comparacion">${_htmlComparacion(g, idxDef)}</div>`;
   } else {
-    comp = `<div class="pv-sub">⏱️ Contra tu mejor intento</div><p class="hint">Cuando repitas este puerto verás aquí la comparación kilómetro a kilómetro.</p>`;
+    comp = `<div class="pv-sub"><i data-ic=crono></i>Contra tu mejor intento</div><p class="hint">Cuando repitas este puerto verás aquí la comparación kilómetro a kilómetro.</p>`;
   }
   const pesos = loadPesos().filter(p => p.kg > 0).sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
   const bicis = loadBicis().filter(b => b.kg > 0);
@@ -16910,7 +17166,7 @@ function _htmlDetallePuerto(g, gi) {
     : `<p class="hint">Guarda tu peso y el de la bici en Ajustes para calcular el plan.</p>`;
   return `<table class="pv-tabla"><tr><th>Fecha</th><th>Tiempo</th><th>W</th><th>W/kg</th><th>FC</th><th>VAM</th></tr>${filas}</table>
     ${comp}
-    <div class="pv-sub">🎯 Plan de ritmo</div>
+    <div class="pv-sub"><i data-ic=objetivo></i>Plan de ritmo</div>
     <p class="hint" style="margin-top:4px;">Vatios por kilómetro para subirlo lo más rápido posible según tu modelo de potencia: un poco más en las rampas, un poco menos en los descansos.</p>
     ${plan}`;
 }
@@ -16925,17 +17181,17 @@ function _pintarPuertosVirtuales(resEl) {
       <div><div class="etiqueta">Desnivel Rouvy</div><div class="valor">${Math.round(r.desnivelTotalM).toLocaleString('es-ES')} m</div></div>
       <div><div class="etiqueta">Everest</div><div class="valor">${r.everest.toFixed(2).replace('.', ',')}</div></div>
     </div>
-    <p class="hint" style="margin-top:6px;">🛂 Pasaporte: ${r.kmSubida.toFixed(1).replace('.', ',')} km de subida en ${r.sesionesVirtuales} ${r.sesionesVirtuales === 1 ? 'sesión' : 'sesiones'} de Rouvy. El Everest son ${PV_EVEREST_M.toLocaleString('es-ES')} m.</p>`;
+    <p class="hint" style="margin-top:6px;"><i data-ic=portapapeles></i>Pasaporte: ${r.kmSubida.toFixed(1).replace('.', ',')} km de subida en ${r.sesionesVirtuales} ${r.sesionesVirtuales === 1 ? 'sesión' : 'sesiones'} de Rouvy. El Everest son ${PV_EVEREST_M.toLocaleString('es-ES')} m.</p>`;
   let evol = '';
   if (!r.hayPeso) evol = `<p class="hint" style="margin-top:8px;">Añade tu peso en Ajustes para ver tus vatios por kilo en subida.</p>`;
-  else if (r.evolucion.length >= 2) evol = `<div class="pv-sub">📈 Rendimiento en subida (mejor W/kg del mes)</div>${_svgEvolucionWkg(r.evolucion)}<p class="hint">Solo subidas de ${PV_MIN_SEG_WKG / 60} min o más. Ojo: una subida corta permite más W/kg que una larga, compara meses con puertos parecidos.</p>`;
-  else if (r.evolucion.length === 1) evol = `<div class="pv-sub">📈 Rendimiento en subida</div><p class="hint">Este mes tu mejor subida (≥${PV_MIN_SEG_WKG / 60} min) fue a <b>${r.evolucion[0].mejor.toFixed(2)} W/kg</b>. La evolución aparece a partir del segundo mes.</p>`;
+  else if (r.evolucion.length >= 2) evol = `<div class="pv-sub"><i data-ic=sube></i>Rendimiento en subida (mejor W/kg del mes)</div>${_svgEvolucionWkg(r.evolucion)}<p class="hint">Solo subidas de ${PV_MIN_SEG_WKG / 60} min o más. Ojo: una subida corta permite más W/kg que una larga, compara meses con puertos parecidos.</p>`;
+  else if (r.evolucion.length === 1) evol = `<div class="pv-sub"><i data-ic=sube></i>Rendimiento en subida</div><p class="hint">Este mes tu mejor subida (≥${PV_MIN_SEG_WKG / 60} min) fue a <b>${r.evolucion[0].mejor.toFixed(2)} W/kg</b>. La evolución aparece a partir del segundo mes.</p>`;
   const tarjetas = r.grupos.map((g, gi) => `
     <div class="pv-card" data-g="${gi}">
-      <h4><span class="pv-nombre">⛰️ ${_escHtml(g.nombre)}</span><button class="del-btn pv-renombrar" data-g="${gi}" title="Cambiar nombre">✎</button></h4>
+      <h4><span class="pv-nombre"><i data-ic=montana></i>${_escHtml(g.nombre)}</span><button class="del-btn pv-renombrar" data-g="${gi}" title="Cambiar nombre">✎</button></h4>
       ${_svgPerfilPuerto(g.mejor.perfilRel)}
       <div class="pv-stats">${(g.distM / 1000).toFixed(1)} km · ${g.desnivelM} m+ · ${g.pendienteMediaPct}% (máx ${g.pendienteMaxPct}%)<br>
-        ${g.intentos.length} ${g.intentos.length === 1 ? 'intento' : 'intentos'} · 🏆 ${_fmtMinSeg(g.mejor.tiempoSeg)} · ${g.mejor.pw ?? '—'} W${g.mejor.wkg != null ? ` · ${g.mejor.wkg.toFixed(2)} W/kg` : ''} · VAM ${g.mejor.vam}</div>
+        ${g.intentos.length} ${g.intentos.length === 1 ? 'intento' : 'intentos'} · <i data-ic=trofeo></i>${_fmtMinSeg(g.mejor.tiempoSeg)} · ${g.mejor.pw ?? '—'} W${g.mejor.wkg != null ? ` · ${g.mejor.wkg.toFixed(2)} W/kg` : ''} · VAM ${g.mejor.vam}</div>
       <div class="pv-detalle"></div>
     </div>`).join('');
   resEl.innerHTML = resumen + evol + avisoPerfil + (r.grupos.length ? tarjetas : `<p class="hint" style="margin-top:10px;">Aún no hay subidas detectadas (hace falta al menos 1 km y 50 m de desnivel al 3% o más).</p>`);
@@ -16983,7 +17239,7 @@ function renderPuertosVirtualesWidget() {
       const nuevo = guardar.closest('h4').querySelector('input').value;
       guardarNombrePuerto(g.clave, nuevo);
       g.nombre = (nuevo && nuevo.trim()) || g.nombre;
-      guardar.closest('h4').innerHTML = `<span class="pv-nombre">⛰️ ${_escHtml(g.nombre)}</span><button class="del-btn pv-renombrar" data-g="${gi}" title="Cambiar nombre">✎</button>`;
+      guardar.closest('h4').innerHTML = `<span class="pv-nombre"><i data-ic=montana></i>${_escHtml(g.nombre)}</span><button class="del-btn pv-renombrar" data-g="${gi}" title="Cambiar nombre">✎</button>`;
       return;
     }
     const planBtn = e.target.closest('.pv-plan-btn');
@@ -17066,8 +17322,8 @@ document.getElementById('completarMeteoBtn').addEventListener('click', async (e)
       .then((ya) => ya || navigator.storage.persist())
       .then((ok) => {
         estadoEl.textContent = ok
-          ? '🔒 Almacenamiento protegido: Android no borrará tus datos por falta de espacio.'
-          : '⚠️ Almacenamiento no protegido todavía (se suele activar al instalar la app). Haz backups.';
+          ? 'Almacenamiento protegido: Android no borrará tus datos por falta de espacio.'
+          : 'Almacenamiento no protegido todavía (se suele activar al instalar la app). Haz backups.';
       })
       .catch(() => {});
   }
@@ -17161,7 +17417,7 @@ function abrirRegistroModal(sessionId) {
     const activas = loadZapatillas().filter(z => !z.retirada);
     const grupo = document.getElementById('zapatillaChipGroup');
     grupo.innerHTML = activas.length
-      ? activas.map(z => `<div class="chip" data-value="${z.id}">👟 ${z.nombre}</div>`).join('')
+      ? activas.map(z => `<div class="chip" data-value="${z.id}"><i data-ic=zapatilla></i>${z.nombre}</div>`).join('')
       : '<p class="hint">Sin zapatillas dadas de alta (Ajustes → Zapatillas).</p>';
     grupo.querySelectorAll('.chip').forEach(chip => {
       chip.addEventListener('click', () => seleccionarChip('zapatilla', chip.dataset.value));
