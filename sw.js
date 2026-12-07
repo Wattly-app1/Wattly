@@ -3,7 +3,7 @@
 //   si no hay conexión o tarda más de 3 s, se usa la copia guardada.
 // - Iconos, manifest y fuentes: se sirven de la copia guardada.
 // - Las llamadas a la API de IA nunca se guardan.
-const CACHE = 'wattly-v3'; // solo borra cachés antiguas de Wattly, nunca las de otras apps
+const CACHE = 'wattly-v4'; // solo borra cachés antiguas de Wattly, nunca las de otras apps
 const BASICOS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
