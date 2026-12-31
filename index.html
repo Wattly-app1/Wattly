@@ -1642,6 +1642,10 @@
       </div>
       <div class="range-anchors"><span>1 · muy suave</span><span>10 · al límite</span></div>
 
+      <span class="field-label">TSS manual (opcional)</span>
+      <input type="number" id="tssManualInput" min="0" max="1000" step="any" inputmode="decimal" placeholder="Vacío = automático" style="margin-bottom:4px;">
+      <p class="hint" id="tssManualHint" style="margin:0 0 12px;"></p>
+
       <span class="field-label">Sensación general</span>
       <div class="chip-group" data-group="sensacion">
         <div class="chip" data-value="buena">Buena</div>
@@ -1709,6 +1713,9 @@
         <span class="field-label">Distancia (km, opcional)</span>
         <input type="number" id="manualSesionDistancia" min="0" step="0.1" placeholder="ej. 8.5">
       </div>
+
+      <span class="field-label">TSS (opcional)</span>
+      <input type="number" id="manualSesionTss" min="0" max="1000" step="any" inputmode="decimal" placeholder="Vacío = estimado con el RPE">
 
       <div class="modal-actions">
         <button id="cerrarManualSesionBtn">Cerrar</button>
@@ -7100,7 +7107,7 @@ async function compararSesiones(idA, idB) {
 
   const filas = [
     { etiqueta: 'Disciplina', a: nombreCategoriaDisciplina(categoriaDisciplina(sA.tipo)), b: nombreCategoriaDisciplina(categoriaDisciplina(sB.tipo)) },
-    { etiqueta: 'TSS', a: sA.datos_suunto.tss ?? '—', b: sB.datos_suunto.tss ?? '—' },
+    { etiqueta: 'TSS', a: textoTss(sA) ?? '—', b: textoTss(sB) ?? '—' },
     { etiqueta: 'Duración', a: sA.datos_suunto.duracion_min != null ? sA.datos_suunto.duracion_min + ' min' : '—', b: sB.datos_suunto.duracion_min != null ? sB.datos_suunto.duracion_min + ' min' : '—' },
     { etiqueta: 'Ritmo', a: ritmoA, b: ritmoB },
     { etiqueta: 'RPE', a: sA.registro_manual.rpe ?? '—', b: sB.registro_manual.rpe ?? '—' },
@@ -7633,7 +7640,36 @@ const ATL_DIAS = 7;
 // TSS real de Suunto (1h a umbral ≈ TSS 100). Es una aproximación declarada,
 // no una medición — se marca como estimado en toda la UI y en los datos que
 // recibe la IA para que nadie la confunda con el dato del reloj.
+//
+// Prioridad: manual (registro_manual.tss_manual) → dispositivo → sRPE. El
+// manual se guarda aparte y nunca pisa datos_suunto.tss: al vaciarlo vuelve
+// el automático, y el chequeo de FTP sigue deduciendo del dato del aparato.
+const TSS_MANUAL_MAX = 1000;
+
 function tssEfectivo(s) {
+  const manual = s.registro_manual?.tss_manual;
+  if (manual != null) return { valor: manual, estimado: false, manual: true };
+  return tssAutomatico(s);
+}
+
+// TSS en texto corto con su procedencia: «85», «~62» (sRPE) o «85 (manual)».
+function textoTss(s) {
+  const t = tssEfectivo(s);
+  if (t.valor == null) return null;
+  const v = String(t.valor).replace('.', ',');
+  return t.manual ? `${v} (manual)` : t.estimado ? `~${v}` : v;
+}
+
+// Lee un campo de TSS manual: { ok, valor } con valor null si está vacío.
+function leerTssManual(input) {
+  const txt = input.value.trim();
+  if (txt === '' && !input.validity?.badInput) return { ok: true, valor: null };
+  const v = txt === '' ? NaN : Number(txt);
+  if (!Number.isFinite(v) || v < 0 || v > TSS_MANUAL_MAX) return { ok: false, valor: null };
+  return { ok: true, valor: Math.round(v * 10) / 10 };
+}
+
+function tssAutomatico(s) {
   if (s.datos_suunto.tss != null) return { valor: s.datos_suunto.tss, estimado: false };
   const dur = s.datos_suunto.duracion_min;
   const rpe = s.registro_manual?.rpe;
@@ -10804,6 +10840,7 @@ Contexto sobre Javi:
 - Además de atleta, es entrenador de un equipo de fútbol 7 (esto puede añadir carga de estrés/tiempo, aunque no tengas datos fisiológicos de ello).
 - Los datos vienen de su reloj Suunto: TSS, potencia normalizada, PTE (Training Effect), EPOC, VO2max estimado, FC. Algunos campos pueden venir vacíos (null) — no los inventes ni asumas valores.
 - Cuando Suunto no da TSS para una sesión (típico en gimnasio) pero sí hay RPE y duración, el campo "tss" viene relleno con una estimación (RPE × duración / 6) y "tss_estimado" en true. Trátalo con menos certeza que un TSS real del reloj — es una aproximación razonable, no una medición.
+- Si "tss_manual" es true, el TSS lo ha escrito Javi a mano (por ejemplo, porque salió sin potenciómetro): úsalo como la carga de esa sesión, pero no lo presentes como medido por el dispositivo.
 - También recibes su CTL (fitness de fondo, media de ~42 días de TSS), ATL (fatiga reciente, ~7 días) y TSB (frescura = CTL - ATL), calculados igual que en TrainingPeaks. Interpreta el TSB con criterio: muy negativo sostenido = riesgo de sobrecarga; muy positivo sostenido durante mucho tiempo = podría estar perdiendo forma por poca carga. No te limites a citar el número, di qué implica para él ahora mismo.
 - Además recibes el ACWR (ratio de carga aguda de 7 días entre carga crónica de 28 días, la métrica estándar de ciencia del deporte). <0.8 = carga baja/posible pérdida de forma; 0.8-1.3 = zona segura; 1.3-1.5 = precaución; >1.5 = riesgo alto de lesión por subida brusca de carga. Dado el historial de LCA, si el ACWR se sale de la zona segura, dilo explícitamente y con prioridad.
 - El ACWR también viene desglosado por disciplina en "acwr_por_disciplina" (running/cycling/gym/otros), calculado solo cuando hay suficiente carga reciente en esa disciplina como para que el ratio signifique algo. Esto importa porque el ACWR global puede parecer seguro mientras una disciplina concreta (típicamente running, la de más impacto articular) sube de golpe y queda diluida por las demás. Si el global está bien pero una disciplina está fuera de la zona segura, dilo explícitamente — es exactamente el tipo de señal que un dashboard agregado no vería.
@@ -10838,6 +10875,7 @@ function construirDatosParaIA() {
       tipo: nombreTipo(s.tipo),
       tss: tssInfo.valor,
       tss_estimado: tssInfo.estimado,
+      tss_manual: !!tssInfo.manual,
       pte: s.datos_suunto.pte,
       epoc: s.datos_suunto.epoc,
       vo2max_estimado: s.datos_suunto.vo2max_estimado,
@@ -10971,6 +11009,8 @@ function construirDatosSemanales() {
       fecha: s.fecha,
       tipo: nombreTipo(s.tipo),
       tss: tssEfectivo(s).valor,
+      tss_estimado: tssEfectivo(s).estimado,
+      tss_manual: !!tssEfectivo(s).manual,
       rpe: s.registro_manual.rpe,
       sensacion: s.registro_manual.sensacion,
       dolor_rodilla_0_10: s.rodilla.dolor_0_10,
@@ -12496,6 +12536,7 @@ document.getElementById('abrirManualSesionBtn').addEventListener('click', () => 
   document.getElementById('manualSesionHora').value = `${String(ahora.getHours()).padStart(2, '0')}:${String(ahora.getMinutes()).padStart(2, '0')}`;
   document.getElementById('manualSesionDuracion').value = '';
   document.getElementById('manualSesionDistancia').value = '';
+  document.getElementById('manualSesionTss').value = '';
   document.getElementById('manualSesionModal').style.display = 'flex';
 });
 
@@ -12519,14 +12560,16 @@ document.getElementById('guardarManualSesionBtn').addEventListener('click', asyn
 
   if (!fecha) { alert('Falta la fecha.'); return; }
   if (!duracionMin || duracionMin <= 0) { alert('Indica una duración en minutos mayor que 0.'); return; }
+  const tssManual = leerTssManual(document.getElementById('manualSesionTss'));
+  if (!tssManual.ok) { alert(`El TSS tiene que ser un número entre 0 y ${TSS_MANUAL_MAX}, o quedar vacío.`); return; }
 
   const now = new Date(`${fecha}T${hora || '12:00'}:00`);
   const id = 'sess_' + now.toISOString().replace(/[:.]/g, '-') + '_' + Math.random().toString(36).slice(2, 6);
 
   // Misma forma de sesionMeta que el resto de la app (buildSesionFromFit /
   // buildSesionFromSuuntoJson): así ninguna vista o cálculo necesita saber
-  // que esta sesión se dio de alta a mano y no vino de un dispositivo. TSS
-  // queda en null a propósito — cae en el mismo fallback sRPE (duración ×
+  // que esta sesión se dio de alta a mano y no vino de un dispositivo. El
+  // TSS del dispositivo queda en null a propósito: si no pones uno manual — cae en el mismo fallback sRPE (duración ×
   // RPE / 6) que ya usa el resto de la app en cuanto rellenes el RPE en el
   // registro de la sesión, justo después de guardar.
   const sesionMeta = {
@@ -12554,7 +12597,8 @@ document.getElementById('guardarManualSesionBtn').addEventListener('click', asyn
     registro_manual: {
       zona_trabajada: null, rpe: null, sensacion: null,
       nota_libre: 'Sesión sin reloj (alta manual)',
-      carga_articular: null, zapatilla_id: null
+      carga_articular: null, zapatilla_id: null,
+      tss_manual: tssManual.valor
     },
     rodilla: {
       dolor_0_10: null, momento_dolor: 'ninguno', fase_recuperacion: null, nota_rodilla: ''
@@ -12862,7 +12906,7 @@ function renderSesiones() {
       ? '—'
       : tssInfo.estimado
         ? `<span title="Estimado con RPE × duración, Suunto no dio TSS para esta sesión">~${tssInfo.valor}</span>`
-        : tssInfo.valor;
+        : String(tssInfo.valor).replace('.', ',');
     const epocAlto = epocMediaGlobal != null && s.datos_suunto.epoc > 0 && s.datos_suunto.epoc >= epocMediaGlobal * EPOC_UMBRAL_MULTIPLICADOR;
     return `
     ${cabeceraDia}<div class="sess-card disc-${cat} ${epocAlto ? 'sess-epoc-alto' : ''}" data-id="${s.id}">
@@ -12872,7 +12916,7 @@ function renderSesiones() {
           <strong>${nombreTipo(s.tipo)}</strong>
           <span class="sess-sub">${s.hora}${s.origen === 'suunto_fit' ? ' Suunto' : s.origen === 'rouvy' ? ' Rouvy' : s.origen === 'manual_sin_reloj' ? ' a mano' : ''}</span>
         </div>
-        <div class="sess-tss"><b>${tssHtml}</b> TSS</div>
+        <div class="sess-tss"><b>${tssHtml}</b> TSS${tssInfo.manual ? ' · manual' : ''}</div>
       </div>
       <div class="sess-tags">
           ${epocAlto ? `<span class="sensor-warn-tag" title="EPOC ${s.datos_suunto.epoc} — al menos ${EPOC_UMBRAL_MULTIPLICADOR}x tu media reciente (${Math.round(epocMediaGlobal)}, últimos ${VENTANA_ESTIMACION_DIAS} días o todo tu histórico si no hay suficientes). Esfuerzo metabólicamente muy exigente."><i data-ic=llama></i>EPOC alto</span>` : ''}
@@ -14275,11 +14319,12 @@ function generarHtmlRecordsHero(records) {
 
   const hero = candidatos.slice().sort((a, b) => b.record.sesion.fecha.localeCompare(a.record.sesion.fecha))[0];
   const resto = candidatos.filter(c => c !== hero);
+  const hayTssManual = records.tss && tssEfectivo(records.tss.sesion).manual;
   const hayTssEstimado = records.tss && tssEfectivo(records.tss.sesion).estimado;
   const fmt = c => c.record.valor.toLocaleString('es-ES', { minimumFractionDigits: c.decimales, maximumFractionDigits: c.decimales, useGrouping: 'min2' });
 
   const minigridHtml = resto.map(c => `
-    <div><span class="label">${c.emoji} ${c.label}</span><span class="val">${fmt(c)}${c.unidad}${c.key === 'tss' && hayTssEstimado ? ' *' : ''}</span></div>
+    <div><span class="label">${c.emoji} ${c.label}</span><span class="val">${fmt(c)}${c.unidad}${c.key === 'tss' && (hayTssEstimado || hayTssManual) ? ' *' : ''}</span></div>
   `).join('');
 
   return `
@@ -14289,6 +14334,7 @@ function generarHtmlRecordsHero(records) {
       <p class="hint" style="margin-top:4px;">${hero.label}, ${fechaEs(hero.record.sesion.fecha)}</p>
       ${minigridHtml ? `<div class="hero-minigrid wrap">${minigridHtml}</div>` : ''}
       ${hayTssEstimado ? '<p class="hint" style="margin-top:8px;">* TSS estimado por sRPE, no medido por el reloj.</p>' : ''}
+      ${hayTssManual ? '<p class="hint" style="margin-top:8px;">* TSS introducido a mano, no medido por el dispositivo.</p>' : ''}
     </div>
   `;
 }
@@ -17392,7 +17438,7 @@ function renderComparadorWidget() {
 
   const opciones = sesiones.map(s => {
     const tipo = nombreCategoriaDisciplina(categoriaDisciplina(s.tipo));
-    const tss = s.datos_suunto.tss != null ? ` · TSS ${s.datos_suunto.tss}` : '';
+    const tss = textoTss(s) != null ? ` · TSS ${textoTss(s)}` : '';
     return `<option value="${s.id}">${fechaEs(s.fecha)}, ${tipo}${tss}</option>`;
   }).join('');
 
@@ -17900,7 +17946,24 @@ document.querySelectorAll('.chip-group').forEach(grupo => {
 
 document.getElementById('rpeRange').addEventListener('input', (e) => {
   document.getElementById('rpeValue').textContent = e.target.value;
+  actualizarHintTssManual();
 });
+document.getElementById('tssManualInput').addEventListener('input', actualizarHintTssManual);
+
+// Debajo del campo se ve qué TSS se usaría sin valor manual, con el RPE que
+// marca el deslizador en ese momento.
+function actualizarHintTssManual() {
+  const s = loadSesionesMeta().find(x => x.id === sessionIdEnEdicion);
+  if (!s) return;
+  const auto = tssAutomatico({ ...s, registro_manual: { ...s.registro_manual, rpe: Number(document.getElementById('rpeRange').value) } });
+  const hayManual = document.getElementById('tssManualInput').value.trim() !== '';
+  const desc = auto.valor == null
+    ? 'sin dato: contaría como 0'
+    : auto.estimado ? `~${auto.valor}, estimado con RPE × duración` : `${String(auto.valor).replace('.', ',')}, del dispositivo`;
+  document.getElementById('tssManualHint').textContent = hayManual
+    ? `Este valor manda sobre el automático (${desc}). Vacíalo para volver a él.`
+    : `Automático: ${desc}.`;
+}
 document.getElementById('dolorRange').addEventListener('input', (e) => {
   document.getElementById('dolorValue').textContent = e.target.value;
 });
@@ -17951,6 +18014,8 @@ function abrirRegistroModal(sessionId) {
 
   document.getElementById('rpeRange').value = s.registro_manual.rpe || 5;
   document.getElementById('rpeValue').textContent = s.registro_manual.rpe || 5;
+  document.getElementById('tssManualInput').value = s.registro_manual.tss_manual ?? '';
+  actualizarHintTssManual();
   document.getElementById('notaLibreInput').value = s.registro_manual.nota_libre || '';
 
   document.getElementById('dolorRange').value = s.rodilla.dolor_0_10 ?? 0;
@@ -17963,15 +18028,20 @@ function abrirRegistroModal(sessionId) {
 
 document.getElementById('guardarRegistroBtn').addEventListener('click', () => {
   if (!sessionIdEnEdicion) return;
+  const tssManual = leerTssManual(document.getElementById('tssManualInput'));
+  if (!tssManual.ok) { alert(`El TSS tiene que ser un número entre 0 y ${TSS_MANUAL_MAX}, o quedar vacío.`); return; }
+  const sesionAntes = loadSesionesMeta().find(x => x.id === sessionIdEnEdicion);
+  const tssAntes = sesionAntes ? tssEfectivo(sesionAntes).valor : null;
   const fase = document.getElementById('faseInput').value.trim() || null;
   if (fase) localStorage.setItem(LS_FASE_ACTUAL, fase);
 
   const marcaCarrera = valorChipSeleccionado('es_carrera');
-  actualizarSesion(sessionIdEnEdicion, {
+  const sesionDespues = actualizarSesion(sessionIdEnEdicion, {
     ...(marcaCarrera ? { es_carrera: marcaCarrera === 'si' } : {}),
     registro_manual: {
       zona_trabajada: valorChipSeleccionado('zona'),
       rpe: Number(document.getElementById('rpeRange').value),
+      tss_manual: tssManual.valor,
       sensacion: valorChipSeleccionado('sensacion'),
       carga_articular: valorChipSeleccionado('carga_articular'),
       nota_libre: document.getElementById('notaLibreInput').value.trim(),
@@ -17992,7 +18062,10 @@ document.getElementById('guardarRegistroBtn').addEventListener('click', () => {
   renderSesiones();
   renderEstadisticas();
   renderZapatillas();
-  if (marcaCarrera) renderForma(); // el TSB óptimo puede mover el objetivo del taper
+  // El TSB óptimo puede mover el objetivo del taper; el TSS (manual o por RPE) mueve toda la forma
+  const cambiaTss = !!sesionDespues && tssEfectivo(sesionDespues).valor !== tssAntes;
+  if (marcaCarrera || cambiaTss) renderForma();
+  if (cambiaTss) renderHeaderRio();
 });
 document.getElementById('cerrarRegistroBtn').addEventListener('click', () => {
   document.getElementById('registroModal').style.display = 'none';
